@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-11-28",
+  "nouveautes": [],
+  "correctifs": [
+   "La cloche ne remonte plus tout en haut quand tu fais défiler la liste (en ouvrant « Nouveautés et correctifs » ou quand une notification arrive). Merci ASMFCB."
+  ]
+ },
+ {
   "date": "2026-11-26",
   "nouveautes": [
    "Le coffre du clan (onglet Clan) : tout le monde y dépose des lingots, chacun peut en retirer 15 par jour après 48 h dans le clan. Le journal montre qui dépose et qui retire, et le chef peut bloquer les retraits. Idée de Bonjean.",

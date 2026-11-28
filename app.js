@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '74c47b327ab2';
+const VERSION_JEU = 'da7d0ceeed2e';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -26934,6 +26934,10 @@ document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && NC.ouvert
 function ncRendre(){
   const el = document.getElementById('ncPanneau');
   if(!el) return;
+  // patch560 : on garde la position de défilement quand la même vue se redessine
+  const vueAvant = el.dataset.vue, corpsAvant = el.querySelector('.nc-corps'), yAvant = vueAvant === NC.vue && corpsAvant ? corpsAvant.scrollTop : 0;
+  el.dataset.vue = NC.vue;
+  if(yAvant) requestAnimationFrame(() => { const c = el.querySelector('.nc-corps'); if(c) c.scrollTop = yAvant; });
   if(NC.vue === 'reglages') return ncRendreReglages(el);
   if(NC.vue === 'sourdine') return ncRendreSourdine(el);
   el.setAttribute('aria-label', 'Notifications');

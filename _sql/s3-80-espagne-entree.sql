@@ -78,6 +78,9 @@ end $$;
 -- 4. le catalogue de la carte
 select public.carte_catalogue_refaire();
 
+-- s3-95 : les prix des paquets de département (les provinces chères comptent)
+select public.paquet_departement_prix_maj();
+
 commit;
 
 select (select count(*) from public.communes where public.est_province_es(departement) or public.est_micro_etat(departement))::integer as communes,

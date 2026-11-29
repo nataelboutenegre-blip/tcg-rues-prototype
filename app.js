@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '758971d48cb3';
+const VERSION_JEU = '60bef6b89229';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -18625,8 +18625,7 @@ function psxVisuel(r){
   return `<span class="psx-qte">${PS_ICO[t] || ''}<b>${t === 'energie' ? '+' : ''}${Number(r.quantite)}</b></span>`;
 }
 function psxDepSelect(){
-  const deps = Object.keys(DEPT_NAMES).filter(d => !estEtrangerDep(d)).sort((x, y) => x.localeCompare(y, 'fr', { numeric: true }));
-  return `<select class="psx-dep" aria-label="Département"><option value="">Choisis un département</option>${deps.map(d => `<option value="${d}">${d} · ${echapperTexte(DEPT_NAMES[d])}</option>`).join('')}</select>`;
+  return `<select class="psx-dep" aria-label="Département"><option value="">Choisis un département</option>${depsPaquetOptions(d => `<option value="${d}">${d} · ${echapperTexte(DEPT_NAMES[d])}</option>`)}</select>`;   // patch563
 }
 // le bouton d'une récompense prête : un paquet s'ouvre, le reste se réclame
 const psxBouton = (r, cls) => r.type === 'paquet'
@@ -20488,7 +20487,7 @@ function renderBoutique(){
   paq.innerHTML = quota + b.articles.filter(a => a.type === 'paquet').map(a => {
     const choixDep = a.id === 'paquet-departement'
       ? `<select class="bq-dep" id="bqDep" aria-label="Département"><option value="">Choisis un département</option>${
-          deps.filter(d => !estEtrangerDep(d)).map(optDep).join('')}</select>` : '';   // patch463 : pas de canton ni de province (le serveur les refuse)
+          depsPaquetOptions(optDep)}</select>` : '';   // patch563 : tous les pays ouverts (s3-95)
     const bouton = restants < 1
       ? `<button class="bq-btn" disabled>Revient demain</button>`
       : `<button class="bq-btn" data-bq-paquet="${a.id}" data-prix="${a.prix}"${b.solde < a.prix ? ' data-court="1"' : ''}>${bqPrix(a.prix)}</button>`;
@@ -36566,10 +36565,9 @@ function trlChoixAfficher(zone){
   zone = zone || document.getElementById('packZone');
   if(!zone) return;
   paquetEnCours = true;
-  const deps = Object.keys(DEPT_NAMES).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
   zone.innerHTML = `<div class="trl-dep"><p class="tpr-t">🎯 Choisis ton département</p>
-    <label class="trl-dep-l"><span>Le paquet donnera 5 communes de ce département.</span>
-    <select id="trlDep">${deps.map(d => `<option value="${d}">${d} · ${echapperTexte(DEPT_NAMES[d])}</option>`).join('')}</select></label>
+    <label class="trl-dep-l"><span>Le paquet donnera 5 communes de ce département, en France ou chez nos voisins.</span>
+    <select id="trlDep">${depsPaquetOptions(d => `<option value="${d}">${d} · ${echapperTexte(DEPT_NAMES[d])}</option>`)}</select></label>
     <button type="button" class="open-btn" data-trl="ouvrir-dep">Ouvrir ce paquet</button>
     <button type="button" class="trl-tard" data-trl="plus-tard">Plus tard</button></div>`;
   renderPackStatus();
@@ -36662,3 +36660,23 @@ document.addEventListener('click', (ev) => {
   else if(q === 'plus-tard') paquetSansCarte(document.getElementById('packZone'));
 });
 document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && document.getElementById('ttoFond')) ttoFermer(); });
+
+
+// ---------- patch563 : le paquet de département pour tous les pays ouverts (s3-95) ----------
+// 5 communes au moins (Glaris, Bâle-Ville et Vianden n'en ont que 3) ; l'Espagne et l'Andorre le jour de leur ouverture
+function depsPaquet(){
+  return Object.keys(DEPT_NAMES).filter(d => (COMMUNES_PAR_DEPT[d] || 0) >= 5
+    && ((!estProvinceEs(d) && d !== 'AND') || ESPAGNE_OUVERTE));
+}
+function depPaysNom(d){
+  return estCanton(d) ? 'Suisse' : estProvinceBe(d) ? 'Belgique' : estCantonLu(d) ? 'Luxembourg'
+    : (estProvinceEs(d) || d === 'AND') ? 'Espagne et Andorre' : 'France';
+}
+function depsPaquetOptions(opt){
+  const ordre = ['France', 'Belgique', 'Luxembourg', 'Suisse', 'Espagne et Andorre'], groupes = {};
+  for(const d of depsPaquet()) (groupes[depPaysNom(d)] = groupes[depPaysNom(d)] || []).push(d);
+  return ordre.filter(p => groupes[p]).map(p => {
+    const ds = groupes[p].sort((x, y) => p === 'France' ? x.localeCompare(y, 'fr', { numeric: true }) : String(DEPT_NAMES[x]).localeCompare(String(DEPT_NAMES[y]), 'fr'));
+    return `<optgroup label="${p}">${ds.map(opt).join('')}</optgroup>`;
+  }).join('');
+}

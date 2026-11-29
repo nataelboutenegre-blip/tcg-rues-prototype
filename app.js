@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '97449fe5e436';
+const VERSION_JEU = '9fe7b839e2b9';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -9359,6 +9359,7 @@ async function loadPackStatusTerra(){
   majBascule();
   renderPackStatus();
   if(!packStatusInterval) packStatusInterval = setInterval(renderPackStatus, 5000);
+  trlCharger();   // patch562 : la roue Terra
 }
 
 async function loadPackStatus(){
@@ -9382,9 +9383,9 @@ function minParPaquet(){ return enTerra() ? MIN_PAQUET_TERRA : MIN_PAQUET_FRONT;
 function liveJetons(){
   if(!packStatusCache) return 0;
   const elapsedMin = (Date.now() - packStatusFetchedAt) / 60000;
-  const j = Number(packStatusCache.jetons_actuels);
-  if(j >= 3) return j;   // patch152 : un paquet offert peut faire depasser la reserve de 3
-  return Math.min(3, j + elapsedMin / minParPaquet());
+  const j = Number(packStatusCache.jetons_actuels), cap = capJetons();   // patch562
+  if(j >= cap) return j;   // patch152 : un paquet offert peut faire depasser la reserve
+  return Math.min(cap, j + elapsedMin / minParPaquet());
 }
 
 function renderPackStatus(){
@@ -9394,8 +9395,9 @@ function renderPackStatus(){
   const achetesJour = (packStatusCache.paquets_achetes_date === new Date().toISOString().slice(0,10))
     ? packStatusCache.paquets_achetes_jour : 0;
 
-  const puces = [`<span class="puce"><b>${dispo > 3 ? dispo : dispo + ' sur 3'}</b> paquets gratuits</span>`];
-  if(dispo < 3){
+  const cap = capJetons();   // patch562
+  const puces = [`<span class="puce"><b>${dispo > cap ? dispo : dispo + ' sur ' + cap}</b> paquets gratuits</span>`];
+  if(dispo < cap){
     const minutes = Math.ceil((1 - (live % 1)) * minParPaquet());
     puces.push(`<span class="puce">Prochain dans <b>${minutes} min</b></span>`);
   }
@@ -9426,7 +9428,8 @@ function renderPackStatus(){
       texte: toursRoue > 1 ? `Tu en as ${toursRoue} en réserve. Touche ici pour tourner la roue du Front.` : 'Touche ici pour tourner la roue du Front.',
       aller: () => { ncAller('front', 'tirage'); window.scrollTo({ top: 0 }); }
     });
-  } else if(dispoPrecedente !== null && dispo > dispoPrecedente && !paquetEnCours && !raBloque() && !roueRemplace()){   // patch322, patch445
+  } else if(dispoPrecedente !== null && dispo > dispoPrecedente && !paquetEnCours && !raBloque() && !roueRemplace()
+            && (cap <= 3 || dispoPrecedente === 0)){   // patch322, patch445 ; patch562 : avec 20 en réserve, seulement le premier
     notifier({
       type: 'succes',
       titre: 'Un paquet gratuit t\'attend',
@@ -9447,7 +9450,7 @@ function renderPackStatus(){
   const consigne = document.querySelector('#packZone .paquet[data-pret] .coupe-consigne');
   const pucePaquets = document.querySelector('#packStatus .puce');
   if(consigne){
-    consigne.innerHTML = `<b>${dispo > 3 ? dispo : dispo + ' / 3'} gratuit${dispo > 1 ? 's' : ''}</b> · touche le paquet ou coupe les pointillés`;
+    consigne.innerHTML = `<b>${dispo > cap ? dispo : dispo + ' / ' + cap} gratuit${dispo > 1 ? 's' : ''}</b> · touche le paquet ou coupe les pointillés`;
     if(pucePaquets) pucePaquets.remove();
   }
   const ps = document.getElementById('packStatus');
@@ -9456,6 +9459,7 @@ function renderPackStatus(){
   renderRoue();   // patch343
   renderZoneDepart();   // patch348
   tpRendre();   // patch407
+  trlRendre();   // patch562
 }
 function paquetPretAffiche(){
   return !!document.querySelector('#packZone .paquet[data-pret]');
@@ -26559,7 +26563,7 @@ function ncConstruire(){
       s: `${nb(d.recolte.pretes)} légendaire${nb(d.recolte.pretes) > 1 ? 's' : ''} tenue${nb(d.recolte.pretes) > 1 ? 's' : ''} depuis 24 h`,
       a: 'Récolter', aller: () => ncAller('front', 'combat') });
   }
-  if(p.jeu.paquet && typeof packStatusCache !== 'undefined' && packStatusCache && Number(packStatusCache.jetons_actuels) >= 3){
+  if(p.jeu.paquet && typeof packStatusCache !== 'undefined' && packStatusCache && Number(packStatusCache.jetons_actuels) >= capJetons()){   // patch562
     items.push({ cle: `pq|${SAISON2 ? modeJeu : ''}|${new Date().toLocaleDateString('fr-CA')}`, sec: 'afaire', c: 'quete', i: '📦', mode: SAISON2 ? modeJeu : null,
       t: 'Ta réserve de <b>paquets gratuits</b> est pleine', s: 'Ouvre-en un pour qu’elle se recharge', a: 'Ouvrir', aller: () => ncAller(null, 'tirage') });
   }
@@ -33931,11 +33935,11 @@ function tpPays(){ return SUISSE ? tpPaysValide(tpLire('tf-terra-pays')) : 'FR';
 function tcPays(){ return SUISSE ? tpPaysValide(tpLire('tf-coll-pays')) : 'FR'; }
 // patch500 : la roue des paquets (s3-53)
 var TPR_CFG = null, TPR = null, TPR_LECTURE = null;
-function tprOuverte(){ return !!(TPR_CFG && Number(TPR_CFG.ouverte) === 1 && SUISSE); }
+function tprOuverte(){ return !!(TPR_CFG && Number(TPR_CFG.ouverte) === 1 && SUISSE && !TPR_CFG.lots); }   // patch562
 function tpChoix(){ return tprOuverte() && tpLire('tf-terra-pays') === 'ROUE' ? 'ROUE' : tpPays(); }
 function tprCharger(){
   if(TPR_CFG || TPR_LECTURE) return;
-  TPR_LECTURE = sb.rpc('terra_roue_reglages').then(({ data, error }) => { TPR_CFG = error ? { ouverte: 0 } : (data || { ouverte: 0 }); TPR_LECTURE = null; const z = document.getElementById('tpPays'); if(z) z.dataset.etat = ''; tpRendre(); }).catch(() => { TPR_LECTURE = null; });
+  TPR_LECTURE = sb.rpc('terra_roue_reglages').then(({ data, error }) => { TPR_CFG = error ? { ouverte: 0 } : (data || { ouverte: 0 }); TPR_LECTURE = null; const z = document.getElementById('tpPays'); if(z) z.dataset.etat = ''; tpRendre(); if(packStatusCache) renderPackStatus(); }).catch(() => { TPR_LECTURE = null; });
 }
 function tprPoidsTexte(){
   const P = (TPR_CFG && TPR_CFG.poids) || {}, ps = tpPaysOuverts().filter(p => Number(P[p]) > 0), tot = ps.reduce((s, p) => s + Number(P[p]), 0) || 1;
@@ -36430,3 +36434,231 @@ document.addEventListener('click', async (e) => {
     COF.etat = r.data; COF.lu = Date.now(); s3MajClan();
   }
 });
+
+
+// ---------- patch562 : Terra — réserve de 20, « Tout ouvrir », roue Terra à lots (s3-93, idée de Maroli) ----------
+function capJetons(){
+  const c = typeof TPR_CFG !== 'undefined' && TPR_CFG ? Number(TPR_CFG.reserve) : 0;
+  return enTerra() && c > 3 ? c : 3;
+}
+var TRL = null, TRL_LECTURE = null;
+const TRL_LOTS = {
+  garanti:     { i: '⭐', c: 'vio', court: 'Garanti',      long: 'Paquet garanti',               sous: 'au moins une rare, épique ou légendaire' },
+  departement: { i: '🗺️', c: 'ble', court: 'Département',  long: 'Paquet d’un département',      sous: 'le département est tiré au hasard' },
+  choix:       { i: '🎯', c: 'or',  court: 'Au choix',     long: 'Paquet du département de ton choix', sous: 'tu choisis le département' },
+  tp:          { i: '🪙', c: 'or',  court: 'TP',           long: 'TP',                           sous: 'sur ton solde' },
+  jetons:      { i: '📦', c: '',    court: 'Paquets',      long: 'Paquets gratuits',             sous: 'dans ta réserve' },
+};
+function trlActive(){ return !!(TRL && TRL.active && enTerra()); }
+function trlCourt(k){ return k === 'tp' ? `+${TRL ? TRL.tp : 100} TP` : k === 'jetons' ? `+${TRL ? TRL.jetons : 2} paquets` : (TRL_LOTS[k] || { court: k }).court; }
+function trlLong(k){ return k === 'tp' ? `${TRL ? TRL.tp : 100} TP` : k === 'jetons' ? `${TRL ? TRL.jetons : 2} paquets gratuits` : (TRL_LOTS[k] || { long: k }).long; }
+function trlCharger(){
+  if(TRL_LECTURE || typeof sb === 'undefined') return;
+  TRL_LECTURE = sb.rpc('terra_roue_etat').then(({ data, error }) => {
+    TRL_LECTURE = null;
+    if(!error && data){ TRL = data; const z = document.getElementById('terraPlus'); if(z) z.dataset.etat = ''; trlRendre(); }
+  }).catch(() => { TRL_LECTURE = null; });
+}
+function trlPct(){
+  const L = (TRL && TRL.lots) || {}, tot = Object.values(L).reduce((s, w) => s + Math.max(0, Number(w) || 0), 0) || 1;
+  return Object.keys(TRL_LOTS).filter(k => Number(L[k]) > 0).map(k => ({ k, pc: Math.round(100 * Number(L[k]) / tot) }));
+}
+// sous les boutons du Tirage : « Tout ouvrir » et la roue Terra
+function trlRendre(){
+  const panel = document.getElementById('panel-tirage');
+  if(!panel) return;
+  let z = document.getElementById('terraPlus');
+  if(!enTerra() || (!trlActive() && capJetons() <= 3)){ if(z) z.remove(); return; }
+  const btns = panel.querySelector('.pack-buttons');
+  if(!btns) return;
+  if(!z){ z = document.createElement('div'); z.id = 'terraPlus'; z.className = 'trl-zone'; btns.insertAdjacentElement('afterend', z); }
+  const dispo = Math.floor(liveJetons()), n = Math.min(20, dispo), pays = tpPays();
+  const tout = capJetons() > 3 && n >= 2;
+  const etat = [tout ? n : 0, pays, paquetEnCours ? 1 : 0, trlActive() ? `${TRL.restants}/${TRL.par_jour}/${TRL.attente}` : '-'].join('|');
+  if(z.dataset.etat === etat) return;
+  z.dataset.etat = etat;
+  let h = '';
+  if(tout) h += `<button type="button" class="tto-btn" data-tto ${paquetEnCours ? 'disabled' : ''}><span class="tto-ic" aria-hidden="true">📦</span><span><b>Tout ouvrir</b><small>${n} paquets ${pays === 'FR' ? 'France' : TP_NOMS[pays] || ''} d’un coup</small></span></button>`;
+  if(trlActive()){
+    const r = Number(TRL.restants) || 0, att = Number(TRL.attente) || 0;
+    h += `<div class="trl">
+      <div class="trl-h"><span class="trl-ic" aria-hidden="true">🎡</span><div class="trl-t"><b>Roue Terra</b><small>${r ? `${r} tour${r > 1 ? 's' : ''} sur ${TRL.par_jour} aujourd’hui` : 'Plus de tour aujourd’hui, reviens demain'}</small></div>
+        <button type="button" class="trl-go" data-trl="tourner" ${!r || paquetEnCours ? 'disabled' : ''}>${r ? 'Tourner' : 'Demain'}</button></div>
+      ${att ? `<button type="button" class="trl-att" data-trl="choix" ${paquetEnCours ? 'disabled' : ''}>🎯 Choisis ton département${att > 1 ? ` (${att})` : ''}</button>` : ''}
+      <details class="trl-lots"><summary>Les lots</summary><ul>${trlPct().map(({ k, pc }) => `<li><span aria-hidden="true">${TRL_LOTS[k].i}</span><span>${trlLong(k)}<small>${TRL_LOTS[k].sous}</small></span><b>${pc} %</b></li>`).join('')}</ul>
+        <p class="trl-note">Les tours de roue ne coûtent pas de jeton de paquet. Ses paquets ne comptent pas pour les quêtes.</p></details>
+    </div>`;
+  }
+  z.innerHTML = h;
+}
+
+// la bande des lots qui défile et s'arrête sur le lot tiré
+function trlAnimer(zone, r, suite){
+  const ks = trlPct().map(x => x.k), N = 26, CIBLE = 22, L = 110;
+  const poids = trlPct(), tot = poids.reduce((s, x) => s + x.pc, 0) || 1;
+  const auHasard = () => { let x = Math.random() * tot; for(const p of poids){ if(x < p.pc) return p.k; x -= p.pc; } return ks[0] || 'garanti'; };
+  const items = Array.from({ length: N }, (_, i) => i === CIBLE ? r.lot : auHasard());
+  const it = k => `<span class="tpr-i trl-i ${(TRL_LOTS[k] || {}).c || ''}"><span class="trl-gros" aria-hidden="true">${(TRL_LOTS[k] || { i: '🎁' }).i}</span><b>${trlCourt(k)}</b></span>`;
+  zone.innerHTML = `<div class="tpr trl-roue"><p class="tpr-t">🎡 La roue Terra tourne…</p>
+    <div class="tpr-fen trl-fen"><div class="tpr-bande">${items.map(it).join('')}</div><i class="tpr-curseur trl-curseur" aria-hidden="true"></i></div>
+    <div class="trl-res" role="status"></div></div>`;
+  const bande = zone.querySelector('.tpr-bande'), fen = zone.querySelector('.tpr-fen');
+  const rapide = REDUCED_MOTION || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const fin = () => {
+    const res = zone.querySelector('.trl-res'), t = zone.querySelector('.tpr-t');
+    if(t) t.textContent = '🎡 La roue Terra a choisi';
+    const dep = r.departement ? (DEPT_NAMES[r.departement] || r.departement) : '';
+    const titre = r.lot === 'departement' ? `Paquet ${echapperTexte(dep)} !` : r.lot === 'tp' ? `+${Number(r.tp) || 0} TP !` : r.lot === 'jetons' ? `+${Number(r.jetons) || 0} paquets gratuits !` : `${trlLong(r.lot)} !`;
+    const sous = r.lot === 'departement' ? `5 communes de ce département (${echapperTexte(r.departement)}).` : r.lot === 'garanti' ? 'Au moins une rare, épique ou légendaire dedans.'
+      : r.lot === 'choix' ? 'Choisis le département, puis ouvre le paquet.' : r.lot === 'jetons' ? 'Ils sont dans ta réserve.' : 'Ajoutés à ton solde.';
+    if(res) res.innerHTML = `<b class="trl-gr">${titre}</b><p>${sous}</p>`;
+    const g = bande && bande.children[CIBLE]; if(g) g.classList.add('gagne');
+    setTimeout(suite, r.lot === 'tp' || r.lot === 'jetons' ? 1900 : 1300);
+  };
+  requestAnimationFrame(() => {
+    const w = fen ? fen.clientWidth : 300;
+    bande.style.transition = `transform ${rapide ? 0.25 : 2.6}s cubic-bezier(.12,.62,.1,1)`;
+    bande.style.transform = `translateX(${Math.round(w / 2 - (CIBLE + 0.5) * L)}px)`;
+    setTimeout(fin, rapide ? 300 : 2700);
+  });
+}
+function trlHabiller(zone, titre, bande){
+  const pack = zone && zone.querySelector('.paquet');
+  if(!pack) return;
+  pack.classList.add('paquet-roue');
+  const et = pack.querySelector('.paquet-etiquette'); if(et) et.innerHTML = `<span class="tpr-emb" aria-hidden="true">🎡</span><span class="paquet-titre">${titre}</span>`;
+  const bd = pack.querySelector('.paquet-bande'); if(bd) bd.textContent = bande;
+}
+// un paquet de la roue : les cartes sont déjà tirées, il reste à le déchirer
+function trlPaquet(zone, r){
+  terraPaquet = Array.isArray(r.cartes) ? r.cartes : [];
+  tpPaquetPaye = 'FR'; terraPaquetBloque = false;
+  viderBilanTerra();
+  afficherPaquetATirer('gratuit', 5);
+  const dep = r.departement ? (DEPT_NAMES[r.departement] || r.departement) : '';
+  if(r.lot === 'garanti') trlHabiller(zone, 'Paquet garanti', 'Au moins une rare');
+  else trlHabiller(zone, 'Paquet ' + echapperTexte(dep), '5 communes · ' + echapperTexte(r.departement || ''));
+}
+async function trlTourner(){
+  if(paquetEnCours || !trlActive() || !(Number(TRL.restants) > 0)) return;
+  const zone = document.getElementById('packZone');
+  if(!zone) return;
+  paquetEnCours = true;
+  renderPackStatus();
+  const { data, error } = await sb.rpc('terra_roue_tourner');
+  if(error || !data || !data.lot){
+    paquetEnCours = false;
+    notifier({ type: 'erreur', titre: 'Roue Terra', texte: messageLisible(error ? error.message : 'La roue n’a pas répondu') });
+    TRL_LECTURE = null; trlCharger(); renderPackStatus();
+    return;
+  }
+  TRL.restants = Number(data.restants) || 0;
+  if(data.lot === 'choix') TRL.attente = (Number(TRL.attente) || 0) + 1;
+  trlRendre();
+  trlAnimer(zone, data, () => {
+    if(data.lot === 'garanti' || data.lot === 'departement') return trlPaquet(zone, data);
+    if(data.lot === 'choix') return trlChoixAfficher(zone);
+    notifier({ type: 'succes', titre: '🎡 Roue Terra', texte: data.lot === 'tp' ? `+${Number(data.tp) || 0} TP sur ton solde.` : `+${Number(data.jetons) || 0} paquets gratuits dans ta réserve.` });
+    paquetSansCarte(zone);
+  });
+}
+function trlChoixAfficher(zone){
+  zone = zone || document.getElementById('packZone');
+  if(!zone) return;
+  paquetEnCours = true;
+  const deps = Object.keys(DEPT_NAMES).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+  zone.innerHTML = `<div class="trl-dep"><p class="tpr-t">🎯 Choisis ton département</p>
+    <label class="trl-dep-l"><span>Le paquet donnera 5 communes de ce département.</span>
+    <select id="trlDep">${deps.map(d => `<option value="${d}">${d} · ${echapperTexte(DEPT_NAMES[d])}</option>`).join('')}</select></label>
+    <button type="button" class="open-btn" data-trl="ouvrir-dep">Ouvrir ce paquet</button>
+    <button type="button" class="trl-tard" data-trl="plus-tard">Plus tard</button></div>`;
+  renderPackStatus();
+}
+async function trlChoixOuvrir(){
+  const zone = document.getElementById('packZone'), sel = document.getElementById('trlDep');
+  if(!zone || !sel) return;
+  const b = zone.querySelector('[data-trl="ouvrir-dep"]'); if(b) b.disabled = true;
+  const { data, error } = await sb.rpc('terra_roue_choisir', { p_dep: sel.value });
+  if(error || !data){
+    if(b) b.disabled = false;
+    notifier({ type: 'erreur', titre: 'Roue Terra', texte: messageLisible(error ? error.message : 'Pas de réponse') });
+    return;
+  }
+  TRL.attente = Math.max(0, (Number(TRL.attente) || 0) - 1);
+  trlRendre();
+  trlPaquet(zone, data);
+}
+
+// « Tout ouvrir » : tous les paquets gratuits d'un coup (20 au plus), pensé pour le stream
+async function ttoOuvrir(){
+  if(paquetEnCours) return;
+  const pays = tpPays();
+  paquetEnCours = true;
+  renderPackStatus();
+  const { data, error } = await sb.rpc('terra_ouvrir_tout', { p_pays: pays });
+  paquetEnCours = false;
+  if(error || !data || !Array.isArray(data.cartes)){
+    notifier({ type: 'erreur', titre: 'Impossible d’ouvrir les paquets', texte: messageLisible(error ? error.message : 'Pas de réponse') });
+    loadPackStatus();
+    return;
+  }
+  terraPaquetBloque = false;
+  const draws = data.cartes.map(row => {
+    const e = terraCollection.get(row.code);
+    const d = { code: row.code, nom: row.nom, dept: row.departement, pop: row.population,
+      lat: row.latitude, lon: row.longitude, tier: TIERS.find(t => t.id === row.tier) || TIERS[0],
+      rank: row.rang, tierSize: row.palier_total, terraNouvelle: !!row.nouvelle,
+      terraExemplaires: (e ? Number(e.exemplaires) || 0 : 0) + 1, aurore: !!row.aurore, brillante: Number(row.brillante) || 0 };
+    if(terraCharge) terraCarteRetournee(d);
+    return d;
+  });
+  onbMarque('paquet_terra');
+  ttoAfficher(Number(data.paquets) || 0, data.pays || pays, draws);
+  loadPackStatus();
+}
+function ttoAfficher(n, pays, draws){
+  const vieux = document.getElementById('ttoFond'); if(vieux) vieux.remove();
+  const tries = trierPourRevelation(draws);
+  const nb = id => draws.filter(d => d.tier && d.tier.id === id).length;
+  const nouv = draws.filter(d => d.terraNouvelle).length, bri = draws.filter(d => d.brillante).length, aur = draws.filter(d => d.aurore).length;
+  const puces = [`<span><b>${draws.length}</b> cartes</span>`, `<span><b>${nouv}</b> nouvelle${nouv > 1 ? 's' : ''}</span>`]
+    .concat(nb('rare') ? [`<span class="r-rare"><b>${nb('rare')}</b> rare${nb('rare') > 1 ? 's' : ''}</span>`] : [])
+    .concat(nb('epique') ? [`<span class="r-epique"><b>${nb('epique')}</b> épique${nb('epique') > 1 ? 's' : ''}</span>`] : [])
+    .concat(nb('legendaire') ? [`<span class="r-legendaire"><b>${nb('legendaire')}</b> légendaire${nb('legendaire') > 1 ? 's' : ''}</span>`] : [])
+    .concat(bri ? [`<span><b>${bri}</b> brillante${bri > 1 ? 's' : ''} ✨</span>`] : [])
+    .concat(aur ? [`<span><b>${aur}</b> Aurore${aur > 1 ? 's' : ''}</span>`] : []);
+  const fond = document.createElement('div');
+  fond.id = 'ttoFond';
+  fond.className = 'tto' + (REDUCED_MOTION ? ' vite' : '');
+  fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-modal', 'true'); fond.setAttribute('aria-label', `${n} paquets ouverts`);
+  fond.innerHTML = `<div class="tto-boite">
+    <div class="tto-tete"><h2>${n} paquet${n > 1 ? 's' : ''} ${pays === 'FR' ? 'France' : TP_NOMS[pays] || ''} ouvert${n > 1 ? 's' : ''}</h2><button type="button" class="tto-x" data-tto-fermer aria-label="Fermer">×</button></div>
+    <p class="tto-sous">Les cartes arrivent des moins rares aux plus rares. Touche la grille pour tout voir d’un coup.</p>
+    <div class="tto-grille">${tries.map((d, i) => `<div class="tt-c tto-c" style="--i:${i}"><span class="tt-tag ${d.terraNouvelle ? 'neuf' : 'dbl'}">${d.terraNouvelle ? 'NOUVELLE' : 'DOUBLON'}</span>${miniTerra({ code: d.code, nom: d.nom, dept: d.dept, tier: d.tier, brillante: d.brillante || 0, exemplaires: d.terraExemplaires, rank: d.rank, tierSize: d.tierSize, aurore: d.aurore ? 1 : 0, atelier: atlPour(d.code, 0) })}</div>`).join('')}</div>
+    <div class="tto-bilan" style="--i:${tries.length}">${puces.join('')}</div>
+    <button type="button" class="open-btn tto-ok" data-tto-fermer style="--i:${tries.length}">Continuer</button>
+  </div>`;
+  document.body.appendChild(fond);
+  document.body.classList.add('tto-ouvert');
+  const grille = fond.querySelector('.tto-grille');
+  grille.addEventListener('click', () => fond.classList.add('vite'));
+  const ok = fond.querySelector('.tto-ok'); if(ok) setTimeout(() => ok.focus({ preventScroll: true }), 50);
+}
+function ttoFermer(){
+  const f = document.getElementById('ttoFond'); if(f) f.remove();
+  document.body.classList.remove('tto-ouvert');
+  const ouvert = document.querySelector('.tab.active[data-tab]');
+  if(ouvert && ouvert.dataset.tab === 'collection' && enTerra()) ouvrirCollectionTerra();
+}
+document.addEventListener('click', (ev) => {
+  if(ev.target.closest('[data-tto-fermer]')){ ttoFermer(); return; }
+  if(ev.target.closest('[data-tto]')){ ttoOuvrir(); return; }
+  const b = ev.target.closest('[data-trl]');
+  if(!b || b.disabled) return;
+  const q = b.dataset.trl;
+  if(q === 'tourner') trlTourner();
+  else if(q === 'choix'){ if(!paquetEnCours) trlChoixAfficher(); }
+  else if(q === 'ouvrir-dep') trlChoixOuvrir();
+  else if(q === 'plus-tard') paquetSansCarte(document.getElementById('packZone'));
+});
+document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && document.getElementById('ttoFond')) ttoFermer(); });

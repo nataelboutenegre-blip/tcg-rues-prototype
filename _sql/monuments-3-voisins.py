@@ -55,7 +55,7 @@ LISTE = [
     ("CH5891", "Château de Chillon", "château de Chillon", "château fort", "fort"),
     ("CH5586", "Cathédrale Notre-Dame de Lausanne", "cathédrale de Lausanne", "cathédrale", "cathedrale"),
     ("CH3203", "Abbaye de Saint-Gall", "abbaye de Saint-Gall", "abbaye", "abbaye"),
-    ("CH351", "Palais fédéral (Suisse)", "Palais fédéral", "parlement", "dome"),
+    ("CH351", "Palais fédéral", "Palais fédéral", "parlement", "dome"),
     ("CH261", "Grossmünster", "Grossmünster", "église", "abbaye"),
     ("CH6621", "Cathédrale Saint-Pierre de Genève", "cathédrale Saint-Pierre de Genève", "cathédrale", "cathedrale"),
     ("CH2135", "Château de Gruyères", "château de Gruyères", "château", "chateau"),
@@ -67,10 +67,10 @@ LISTE = [
     ("CH5401", "Château d'Aigle", "château d'Aigle", "château", "chateau"),
     ("CH2196", "Cathédrale Saint-Nicolas de Fribourg", "cathédrale Saint-Nicolas de Fribourg", "cathédrale", "cathedrale"),
     ("CH6266", "Basilique de Valère", "basilique de Valère", "église fortifiée", "fort"),
-    ("CH3847", "Couvent Saint-Jean-Baptiste de Müstair", "couvent Saint-Jean de Müstair", "monastère", "abbaye"),
+    ("CH3847", "Couvent Saint-Jean-des-Sœurs de Müstair", "couvent Saint-Jean de Müstair", "monastère", "abbaye"),
     ("CH5561", "Château de Grandson", "château de Grandson", "château fort", "fort"),
     # Luxembourg
-    ("LU0304", "Palais grand-ducal de Luxembourg", "palais grand-ducal", "palais", "palais"),
+    ("LU0304", "Palais grand-ducal", "palais grand-ducal", "palais", "palais"),
     ("LU0903", "Château de Vianden", "château de Vianden", "château fort", "fort"),
     ("LU1005", "Abbaye d'Echternach", "abbaye d'Echternach", "abbaye", "abbaye"),
     ("LU0602", "Château de Bourscheid", "château de Bourscheid", "château fort", "fort"),
@@ -110,7 +110,7 @@ def main():
 
     # 1. titre -> identifiant Wikidata (en suivant les redirections)
     titres = [l[1] for l in LISTE]
-    qid = {}
+    qid, trouve = {}, {}
     for i in range(0, len(titres), 40):
         corps = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "pageprops",
                                         "ppprop": "wikibase_item", "redirects": "1",
@@ -127,6 +127,18 @@ def main():
             for _ in range(3):
                 u = vers.get(u, u)
             qid[t] = par_titre.get(u)
+            trouve[t] = u
+        time.sleep(0.5)
+
+    # 1 bis. titre introuvable : la recherche de fr.wikipedia donne le premier article (a verifier dans --montrer)
+    for t in [t for t in titres if not qid.get(t)]:
+        corps = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
+                                        "gsrsearch": t, "gsrlimit": "1", "prop": "pageprops",
+                                        "ppprop": "wikibase_item"}).encode("utf-8")
+        d = http("https://fr.wikipedia.org/w/api.php", donnees=corps)
+        for pg in ((d.get("query") or {}).get("pages") or {}).values():
+            qid[t] = (pg.get("pageprops") or {}).get("wikibase_item")
+            trouve[t] = pg.get("title")
         time.sleep(0.5)
 
     # 2. notoriete et image
@@ -155,6 +167,8 @@ def main():
         langues, img = ent[q]
         lignes.append({"commune_code": code, "nom": nom, "type": typ, "langues": langues,
                        "image": img, "wikidata": q, "dessin": dessin, "taille": taille(langues)})
+        if trouve.get(titre) and trouve[titre] != titre:
+            print("  %s : « %s » -> article « %s »" % (code, titre, trouve[titre]))
 
     print("\n%-8s %-38s %4s  %-6s %-10s %s" % ("commune", "monument", "lang", "taille", "dessin", "image"))
     for l in sorted(lignes, key=lambda x: -x["langues"]):

@@ -4375,6 +4375,14 @@ function ouvrirPanneau(code, xCss, yCss){
       echInter = `<button class="pc-action pc-ech-inter" data-pc="ech-inter"${raison ? ` disabled title="${echapperHtml(raison)}"` : ''}><span aria-hidden="true">🤝</span>Proposer un échange <small>· 1 par jour avec chaque clan</small></button>${raison ? `<p class="pc-note">${echapperHtml(raison)}.</p>` : ''}`;
     }
   }
+  let echSolo = '';   // patch561 : échange sans clan (s3-92, idée de Panours)
+  if(!allie && !mienne && c.joueurId && !echInter && enFrontClan() && CLANS){
+    const e = clanEch.etat, so = e && e.solo;
+    if(so && so.ouvert && (e.clan === false || !clansCarte.get(c.joueurId))){
+      const raison = so.raison || '';
+      echSolo = `<button class="pc-action pc-ech-inter" data-pc="ech-solo"${raison ? ` disabled title="${echapperHtml(raison)}"` : ''}><span aria-hidden="true">🤝</span>Proposer un échange <small>· 1 par jour sans clan</small></button>${raison ? `<p class="pc-note">${echapperHtml(raison)}</p>` : ''}`;
+    }
+  }
   if(allie && enFrontClan()){}   // la suite des notes, comme avant
   else if(!mienne && protegee) note = 'Protégée par un bouclier : impossible de l’attaquer pour l’instant.';
   else if(immunisee) note = SIEGE ? (sgMonSiege(code) ? '' : 'Prise il y a moins de 3 heures : pas de nouveau siège pour l’instant.') : 'Prise il y a moins de 3 heures : encore immunisée.';   // patch406
@@ -4397,7 +4405,7 @@ function ouvrirPanneau(code, xCss, yCss){
     ${bombeNoteFiche(code, c, !!mienne)}
     ${echClan}${note ? `<p class="pc-note">${note}</p>` : ''}
     ${actions.length ? `<div class="pc-actions">${actions.map(([cl, ic, txt, titre]) =>
-      `<button class="pc-action ${cl}" data-pc="${ic}" title="${echapperHtml(titre)}">${ICONES_PC[ic]}${txt}</button>`).join('')}</div>` : ''}${echInter}${btActions}${typeof s3ActionsFiche === 'function' ? s3ActionsFiche(code, c, !!mienne, !!allie) : ''}${libBloc}`;
+      `<button class="pc-action ${cl}" data-pc="${ic}" title="${echapperHtml(titre)}">${ICONES_PC[ic]}${txt}</button>`).join('')}</div>` : ''}${echInter}${echSolo}${btActions}${typeof s3ActionsFiche === 'function' ? s3ActionsFiche(code, c, !!mienne, !!allie) : ''}${libBloc}`;
 
   el.classList.toggle('pc-allie', allie && !!clanP);   // patch268 : liseré aux couleurs du clan
   if(allie && clanP) el.style.setProperty('--clan', clanP.couleur || '#4C9BE8'); else el.style.removeProperty('--clan');
@@ -5081,6 +5089,7 @@ document.getElementById('mapPanneau').addEventListener('click', (e) => {
   if(libClicPanneau(quoi, code)) return;   // patch273
   if(quoi === 'ech-clan'){ const o = othersMap.get(code); if(o && o.joueurId) eccDemarrer(o, code); return; }   // patch316, lot 8/11 : sans quitter la carte
   if(quoi === 'ech-inter'){ const o = othersMap.get(code); if(o && o.joueurId) eccDemarrer(o, code, true); return; }   // patch398
+  if(quoi === 'ech-solo'){ const o = othersMap.get(code); if(o && o.joueurId) eccDemarrer(o, code, 'solo'); return; }   // patch561
   if(quoi === 'ecc-proposer'){ eccProposer(code, b); return; }   // lot 8/11
   if(quoi === 'gn-plus'){ gnRetraitArme = null; garnisonAction(code, Number(b.dataset.n) || 1); return; }
   if(quoi === 'gn-poser'){
@@ -21528,6 +21537,24 @@ function majListesCe(){
     : ceTier(mienne.tier).label.toLowerCase() + (clanEch.qui ? ' (écart de rareté déjà utilisé aujourd\'hui)' : ''));
   if(rc) rc.innerHTML = ceRecapHtml();
 }
+function blocEchangesSolo(){   // patch561 : les échanges sans clan (s3-92)
+  const e = clanEch.etat, so = e && e.solo;
+  if(!enFrontClan() || !e || e.clan !== false || !so || !so.ouvert) return '';
+  const prop = (x, recu) => `<div class="ce-prop"><div>
+      <div class="ce-qui">${recu ? `<b>${echapperTexte(x.pseudo)}</b> te propose` : `à <b>${echapperTexte(x.pseudo)}</b> · en attente`} · ${ceDans(x.expire_le)}</div>
+      <div class="ce-troc">${ceCommune(recu ? x.recoit : x.donne, x.tier)}<span class="ce-fl" aria-hidden="true">⇄</span>${ceCommune(recu ? x.donne : x.recoit, x.tier)}</div>
+      ${recu ? `<div class="ce-attente">Tu donnes ${echapperTexte(x.donne.nom)}, tu reçois ${echapperTexte(x.recoit.nom)}.</div>` : ''}</div>
+    <div class="ce-actions">${recu ? `<button type="button" class="bq-btn" data-ce-accepter="${Number(x.id)}">Accepter</button><button type="button" class="bq-btn secondaire" data-ce-refuser="${Number(x.id)}">Refuser</button>`
+                                  : `<button type="button" class="bq-btn secondaire" data-ce-annuler="${Number(x.id)}">Annuler</button>`}</div></div>`;
+  const recus = e.recus || [], envoyes = e.envoyes || [];
+  return `<div class="clan-carte ce-bloc ce-solo"><div class="ce-tete"><h2>Échanges sans clan</h2><span class="puce">${so.fait ? 'fait aujourd’hui' : '<b>1</b> par jour'}</span></div>
+    ${recus.length ? `<h3 class="ce-h3">Reçus</h3>${recus.map(x => prop(x, true)).join('')}` : ''}
+    <h3 class="ce-h3">Proposer un échange</h3>
+    <p class="clan-note">${so.raison ? echapperTexte(so.raison) : 'Sur la carte du Front, touche une commune d’un autre joueur puis « Proposer un échange », et choisis une de tes communes de même rareté.'}</p>
+    ${envoyes.length ? `<h3 class="ce-h3">Envoyés</h3>${envoyes.map(x => prop(x, false)).join('')}` : ''}
+    <ul class="clan-regles"><li>Sans clan, tu peux échanger avec n’importe quel joueur : un autre joueur sans clan, ou un membre de clan. <b>Un échange par jour</b>, remis à zéro à minuit.</li><li>Une commune contre une commune <b>de même rareté</b>. Pas de commune en garnison, prise il y a moins de 24 h ou échangée il y a moins de 48 h.</li><li>L’autre joueur a 24 h pour répondre ; 2 propositions en attente au plus.</li></ul>
+  </div>`;
+}
 function blocEchangesClan(){
   const e = clanEch.etat;
   if(!enFrontClan() || !e || !e.clan) return '';
@@ -21536,7 +21563,7 @@ function blocEchangesClan(){
   const restant = parMembre ? ((e.membres || []).some(m => resteAvec(m) > 0) ? maxEch : 0)
                             : Math.max(0, maxEch - (e.faits || 0));   // patch250
   const prop = (x, recu) => `<div class="ce-prop"><div>
-      <div class="ce-qui">${recu ? `<b>${echapperTexte(x.pseudo)}</b> te propose` : `à <b>${echapperTexte(x.pseudo)}</b> · en attente`}${x.inter ? ' · <span class="ce-inter">entre clans</span>' : ''} · ${ceDans(x.expire_le)}</div>
+      <div class="ce-qui">${recu ? `<b>${echapperTexte(x.pseudo)}</b> te propose` : `à <b>${echapperTexte(x.pseudo)}</b> · en attente`}${x.solo ? ' · <span class="ce-inter">sans clan</span>' : x.inter ? ' · <span class="ce-inter">entre clans</span>' : ''} · ${ceDans(x.expire_le)}</div>
       <div class="ce-troc">${ceCommune(recu ? x.recoit : x.donne, x.tier)}<span class="ce-fl" aria-hidden="true">⇄</span>${ceCommune(recu ? x.donne : x.recoit, x.tier)}</div>
       ${recu ? `<div class="ce-attente">Tu donnes ${echapperTexte(x.donne.nom)}, tu reçois ${echapperTexte(x.recoit.nom)}.</div>` : ''}</div>
     <div class="ce-actions">${recu ? `<button type="button" class="bq-btn" data-ce-accepter="${Number(x.id)}">Accepter</button><button type="button" class="bq-btn secondaire" data-ce-refuser="${Number(x.id)}">Refuser</button>`
@@ -21877,7 +21904,7 @@ function renderClan(){
       <div class="clan-couleurs" id="clanCouleurs">${CLAN_COULEURS.map(k => `<button type="button" aria-label="Couleur du clan" data-clan-couleur="${k}" aria-pressed="${k === clanCouleurChoisie}" style="background:${k}"></button>`).join('')}</div>
       <button class="bq-btn" id="clanCreer">Créer le clan</button>`}
       <p class="clan-note">Ou attends qu'un chef t'invite : son invitation apparaîtra ici.</p>
-    </div>`;
+    </div>${blocEchangesSolo()}`;
   } else {
     const act = clanCache.activite;   // patch184 : null si le SQL n'est pas passe
     // patch252 : les bras droits
@@ -26376,6 +26403,7 @@ async function ncCharger(){
     if(prefs === undefined) NC.prefsDispo = false;
     else { NC.prefsDispo = true; NC.prefs = ncPrefsDepuis(prefs); }
   }
+  if(clanE && typeof clanE === 'object') clanEch.etat = clanE;   // patch561 : la carte sait tout de suite si l'échange sans clan est possible
   NC.d = { journal, sieges, ech, clanE, alertes, quetes, recolte: Array.isArray(recolte) ? recolte[0] : recolte, clan, effaces, diplo, merv, siegeAl, sieges3 };   // patch504
   if(diplo !== undefined && diplo !== null){ clanDiplo.etat = diplo; majBadgeClanTotal(); }   // patch400
   NC.charge = Date.now();   // patch262
@@ -26475,7 +26503,7 @@ function ncConstruire(){
   if(p.jeu.clan && d.clanE && Array.isArray(d.clanE.recus)){
     for(const x of d.clanE.recus){
       items.push({ cle: `cle|${x.id}`, sec: 'afaire', c: 'clan', i: '🛡️', mode: 'front',
-        t: `<b>${echapperTexte(x.pseudo || 'Un membre')}</b> te propose un échange ${x.inter ? 'entre clans' : 'de clan'}`,   // patch398
+        t: `<b>${echapperTexte(x.pseudo || 'Un membre')}</b> te propose un échange ${x.solo ? 'sans clan' : x.inter ? 'entre clans' : 'de clan'}`,   // patch398, patch561
         s: `Tu reçois ${echapperTexte((x.donne && x.donne.nom) || '')}, tu donnes ${echapperTexte((x.recoit && x.recoit.nom) || '')}`,
         a: 'Voir', aller: () => ncAller('front', 'clan') });
     }
@@ -33153,7 +33181,7 @@ let echCarte = null;   // { qui, pseudo, recoit, nom, tier, avant }
 const eccTier = (c) => c && c.tier ? (c.tier.id || c.tier) : null;
 const eccLibelle = (t) => ((TIERS.find(x => x.id === t) || {}).label || LIBELLE_TIER[t] || t || '').toLowerCase();
 function eccDemarrer(o, code, inter){
-  echCarte = { qui: o.joueurId, pseudo: o.pseudo || (inter ? 'ce joueur' : 'ton coéquipier'), recoit: code, nom: o.nom, tier: eccTier(o), inter: !!inter, avant: new Set(joueursSurlignes) };   // patch398 : inter
+  echCarte = { qui: o.joueurId, pseudo: o.pseudo || (inter ? 'ce joueur' : 'ton coéquipier'), recoit: code, nom: o.nom, tier: eccTier(o), inter: !!inter, solo: inter === 'solo', avant: new Set(joueursSurlignes) };   // patch398 : inter
   joueursSurlignes = new Set([ID_MOI]);   // tes communes ressortent
   try{ fermerPanneau(); }catch(e){}
   eccBandeau();
@@ -33187,7 +33215,7 @@ function eccBandeau(){
   if(!echCarte){ if(el) el.remove(); return; }
   if(!el){ el = document.createElement('div'); el.id = 'eccBandeau'; el.className = 'ecc-bandeau'; wrap.appendChild(el); }
   const t = echCarte.tier;
-  el.innerHTML = `<span class="ecc-ic">🤝</span><div class="ecc-txt">${echCarte.inter ? 'Échange entre clans' : 'Échange'} avec <b>${echapperHtml(echCarte.pseudo)}</b> : tu reçois <b>${echapperHtml(echCarte.nom)}</b> (${eccLibelle(t)}).<br><span>Seules tes communes <b class="rarete ${t}">${eccLibelle(t)}s</b> ressortent, entourées de jaune : touches-en une pour la proposer.${echCarte.bloquees && echCarte.bloquees.size ? ' Les autres sont grisées : en garnison, prises il y a moins de 24 h ou échangées il y a moins de 48 h.' : ''}${echCarte.inter ? ' Un échange par jour avec chaque clan, remis à zéro à minuit.' : ''}</span></div>
+  el.innerHTML = `<span class="ecc-ic">🤝</span><div class="ecc-txt">${echCarte.solo ? 'Échange sans clan' : echCarte.inter ? 'Échange entre clans' : 'Échange'} avec <b>${echapperHtml(echCarte.pseudo)}</b> : tu reçois <b>${echapperHtml(echCarte.nom)}</b> (${eccLibelle(t)}).<br><span>Seules tes communes <b class="rarete ${t}">${eccLibelle(t)}s</b> ressortent, entourées de jaune : touches-en une pour la proposer.${echCarte.bloquees && echCarte.bloquees.size ? ' Les autres sont grisées : en garnison, prises il y a moins de 24 h ou échangées il y a moins de 48 h.' : ''}${echCarte.solo ? ' Un échange sans clan par jour, remis à zéro à minuit.' : echCarte.inter ? ' Un échange par jour avec chaque clan, remis à zéro à minuit.' : ''}</span></div>
     <div class="ecc-btns">${echCarte.inter ? '' : '<button type="button" data-ecc="clan">Onglet Clan</button>'}<button type="button" data-ecc="annuler">Annuler</button></div>`;   // patch398
 }
 function eccBlocFiche(code, c, mienne){
@@ -33202,7 +33230,7 @@ function eccBlocFiche(code, c, mienne){
 async function eccProposer(code, btn){
   if(!echCarte) return;
   if(btn) btn.disabled = true;
-  const { data, error } = await sb.rpc(echCarte.inter ? 'clan_ech_inter_proposer' : 'clan_ech_proposer', { p_cible: echCarte.qui, p_ma: code, p_sa: echCarte.recoit });   // patch398
+  const { data, error } = await sb.rpc(echCarte.solo ? 'clan_ech_solo_proposer' : echCarte.inter ? 'clan_ech_inter_proposer' : 'clan_ech_proposer', { p_cible: echCarte.qui, p_ma: code, p_sa: echCarte.recoit });   // patch398
   if(error){ notifier({ type: 'erreur', titre: 'Échange impossible', texte: messageLisible(error.message) }); if(btn) btn.disabled = false; return; }
   notifier({ type: 'succes', titre: String(data || 'Proposition envoyée') });
   try{ fermerPanneau(); }catch(e){}

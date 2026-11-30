@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'f2488b79497e';
+const VERSION_JEU = '2dc467ffc813';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -13876,7 +13876,7 @@ function vuesMonuments(){
 let BL_DEP = null, blDepPromesse = null;
 const BL_DEP_IMG = new Map();
 function blDepCharger(){
-  if(!blDepPromesse) blDepPromesse = fetch('data/blasons.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { BL_DEP = d || {}; return BL_DEP; });
+  if(!blDepPromesse) blDepPromesse = fetch('data/blasons.json?v=2').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { BL_DEP = d || {}; return BL_DEP; });
   return blDepPromesse;
 }
 function blDepImg(dep){

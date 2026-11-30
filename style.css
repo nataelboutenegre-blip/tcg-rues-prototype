@@ -11710,3 +11710,7 @@ body.tto-ouvert{ overflow:hidden; }
 .mode-bascule .mb-res .mb-lg.plein b, html.topo .mode-bascule .mb-res .mb-lg.plein b{ color:#FFD772; }
 /* avec les lingots, « énergie » laisse la place au « / 45 » */
 .mode-bascule .mb-res:has(.mb-lg:not([hidden])) .mb-u{ display:none; }
+
+/* patch566 : le filtre par pays d'Attaquer, en drapeaux */
+#combatPays .cbp-dr{ font-size:1.1rem; padding-left:9px; padding-right:9px; line-height:1; }
+#combatPays{ gap:6px; }

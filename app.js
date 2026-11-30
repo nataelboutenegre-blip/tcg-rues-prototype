@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'e1e264c3cb86';
+const VERSION_JEU = 'f2488b79497e';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -11459,6 +11459,8 @@ function renderCombatGrid(){
     const ch = combatTiersChoisis();   // patch361
     cibles = cibles.filter(c => ch.has(c.communes.tier));
   }
+  cbpRendre();   // patch566 : le pays
+  if(CBP.choix !== 'tous') cibles = cibles.filter(c => paysDuDep(c.communes.departement) === CBP.choix);
   if(searchText){
     // patch218 : comme l'Echange — pseudo ET departement ET nom (ET entre categories,
     // OU a l'interieur). « Arkhannou, 63 » = les communes d'Arkhannou DANS le 63.
@@ -36690,3 +36692,36 @@ function depsPaquetOptions(opt){
     return `<optgroup label="${p}">${ds.map(opt).join('')}</optgroup>`;
   }).join('');
 }
+
+
+// ---------- patch566 : filtrer les cibles d'attaque par pays (idée d'Arkhannou) ----------
+function paysDuDep(d){
+  d = String(d || '').toUpperCase();
+  return estCanton(d) ? 'CH' : estProvinceBe(d) ? 'BE' : estCantonLu(d) ? 'LU' : (estProvinceEs(d) || d === 'AND') ? 'ES' : 'FR';
+}
+const CBP = { choix: (() => { try{ return localStorage.getItem('tf-combat-pays') || 'tous'; }catch(e){ return 'tous'; } })() };
+function cbpPays(){
+  return [['FR', '🇫🇷', 'France'], ['BE', '🇧🇪', 'Belgique'], ['LU', '🇱🇺', 'Luxembourg'], ['CH', '🇨🇭', 'Suisse'], ['ES', '🇪🇸', 'Espagne']]
+    .filter(([c]) => c === 'FR' || (c === 'BE' && BELGIQUE) || (c === 'LU' && LUXEMBOURG) || (c === 'CH' && SUISSE) || (c === 'ES' && ESPAGNE));
+}
+function cbpRendre(){
+  const apres = document.getElementById('combatFilters');
+  if(!apres) return;
+  const pays = cbpPays();
+  let z = document.getElementById('combatPays');
+  if(pays.length < 2){ if(z) z.remove(); CBP.choix = 'tous'; return; }
+  if(!pays.some(([c]) => c === CBP.choix)) CBP.choix = 'tous';
+  if(!z){ z = document.createElement('div'); z.id = 'combatPays'; z.className = 'bourse-filters cbp'; z.setAttribute('aria-label', 'Pays'); apres.insertAdjacentElement('afterend', z); }
+  if(z.dataset.etat === CBP.choix) return;
+  z.dataset.etat = CBP.choix;
+  // 30/11 : les drapeaux seuls, pour tenir sur une rangée ; le nom dans l'info-bulle et pour les lecteurs d'écran
+  z.innerHTML = `<button class="filter-pill${CBP.choix === 'tous' ? ' active' : ''}" data-cbp="tous" aria-pressed="${CBP.choix === 'tous'}" title="Tous les pays">Tous</button>`
+    + pays.map(([c, dr, nom]) => `<button class="filter-pill cbp-dr${CBP.choix === c ? ' active' : ''}" data-cbp="${c}" aria-pressed="${CBP.choix === c}" aria-label="${nom}" title="${nom}">${dr}</button>`).join('');
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-cbp]');
+  if(!b) return;
+  CBP.choix = b.dataset.cbp;
+  try{ localStorage.setItem('tf-combat-pays', CBP.choix); }catch(e){}
+  renderCombatGrid();
+});

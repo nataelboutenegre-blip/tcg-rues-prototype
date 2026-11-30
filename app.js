@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '5c79d2c80d16';
+const VERSION_JEU = '0f3a651ef914';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -21476,8 +21476,8 @@ function ceDans(iso){
   return h < 1 ? 'expire dans moins d\'une heure' : `expire dans ${h} h`;
 }
 // patch534 : pays d'un « département » (canton suisse, province belge, canton luxembourgeois, sinon France)
-const CE_PAYS = { FR: '🇫🇷 France', CH: '🇨🇭 Suisse', BE: '🇧🇪 Belgique', LU: '🇱🇺 Luxembourg' };
-function cePays(dep){ return estCanton(dep) ? 'CH' : estProvinceBe(dep) ? 'BE' : estCantonLu(dep) ? 'LU' : 'FR'; }
+const CE_PAYS = { FR: '🇫🇷 France', CH: '🇨🇭 Suisse', BE: '🇧🇪 Belgique', LU: '🇱🇺 Luxembourg', ES: '🇪🇸 Espagne' };   // patch568
+function cePays(dep){ return paysDuDep(dep); }   // patch568 : l'Espagne (et l'Andorre) à part
 function ceFiltresHtml(liste, cote){
   if(!liste || !liste.length) return '';
   const pays = clanEch['p' + cote], dep = clanEch['d' + cote];
@@ -21485,8 +21485,8 @@ function ceFiltresHtml(liste, cote){
   const ld = [...new Set(liste.filter(c => !pays || cePays(c.departement) === pays).map(c => String(c.departement)))]
     .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
   if(lp.length < 2 && ld.length < 2) return '';
-  return `<div class="ce-filtres"><select data-ce-pays="${cote}" aria-label="Pays"><option value="">Tous les pays</option>${['FR', 'CH', 'BE', 'LU'].filter(p => lp.includes(p)).map(p => `<option value="${p}"${p === pays ? ' selected' : ''}>${CE_PAYS[p]}</option>`).join('')}</select>`
-    + `<select data-ce-dep="${cote}" aria-label="Département ou canton"><option value="">${pays && pays !== 'FR' ? (pays === 'BE' ? 'Toutes les provinces' : 'Tous les cantons') : 'Tous les départements'}</option>${ld.map(d => `<option value="${echapperTexte(d)}"${d === dep ? ' selected' : ''}>${echapperTexte(d)} · ${echapperTexte(DEPT_NAMES[d] || '')}</option>`).join('')}</select></div>`;
+  return `<div class="ce-filtres"><select data-ce-pays="${cote}" aria-label="Pays"><option value="">Tous les pays</option>${['FR', 'CH', 'BE', 'LU', 'ES'].filter(p => lp.includes(p)).map(p => `<option value="${p}"${p === pays ? ' selected' : ''}>${CE_PAYS[p]}</option>`).join('')}</select>`
+    + `<select data-ce-dep="${cote}" aria-label="Département ou canton"><option value="">${pays && pays !== 'FR' ? (pays === 'BE' || pays === 'ES' ? 'Toutes les provinces' : 'Tous les cantons') : 'Tous les départements'}</option>${ld.map(d => `<option value="${echapperTexte(d)}"${d === dep ? ' selected' : ''}>${echapperTexte(d)} · ${echapperTexte(DEPT_NAMES[d] || '')}</option>`).join('')}</select></div>`;
 }
 function ceListeHtml(liste, cle, choisi, filtre, cote){
   if(!liste) return '<p class="ce-attente">Chargement…</p>';

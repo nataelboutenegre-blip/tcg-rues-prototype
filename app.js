@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '7e9e271cfbfc';
+const VERSION_JEU = '7fe40a33cbbf';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -4385,7 +4385,10 @@ function ouvrirPanneau(code, xCss, yCss){
   }
   if(allie && enFrontClan()){}   // la suite des notes, comme avant
   else if(!mienne && protegee) note = 'Protégée par un bouclier : impossible de l’attaquer pour l’instant.';
-  else if(immunisee) note = SIEGE ? (sgMonSiege(code) ? '' : 'Prise il y a moins de 3 heures : pas de nouveau siège pour l’instant.') : 'Prise il y a moins de 3 heures : encore immunisée.';   // patch406
+  else if(immunisee){   // patch406 ; patch564 : le temps qui reste (idée d'ASMFCB)
+    const reste = formatDuree(c.acquiredAt + 3 * 3600e3 - maintenant);
+    note = SIEGE ? (sgMonSiege(code) ? '' : `Prise il y a moins de 3 heures : pas de nouveau siège avant <b>${reste}</b>.`) : `Prise il y a moins de 3 heures : encore immunisée <b>${reste}</b>.`;
+  }
 
   el.innerHTML = `
     <div class="pc-tete">
@@ -36273,7 +36276,14 @@ function mbLingotsMaj(){
   if(!el) return;
   if(!BATIMENTS){ el.hidden = true; return; }
   el.hidden = false;
-  const b = el.querySelector('b'); if(b) b.textContent = String(Math.floor(lingotsActuels() || 0));
+  // patch564 : le maximum, comme l'énergie (idée de Saaslil) ; en entier sur grand écran, dans l'info-bulle sur téléphone
+  const n = Math.floor(lingotsActuels() || 0), max = Number(BATIMENTS.max) || 30, plein = n >= max;
+  const b = el.querySelector('b'); if(b) b.textContent = String(n);
+  let s = el.querySelector('.mb-sur');
+  if(!s){ s = document.createElement('span'); s.className = 'mb-sur'; el.appendChild(s); }
+  s.textContent = '/ ' + max;
+  el.classList.toggle('plein', plein);
+  el.title = `Tes lingots : ${n} sur ${max}${plein ? ' (réserve pleine)' : ''}`;
 }
 (function(){
   const avant = chargerBatiments;

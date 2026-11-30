@@ -11704,3 +11704,9 @@ body.tto-ouvert{ overflow:hidden; }
 .tto-bilan b{ color:#FFD772; }
 .tto-bilan .r-rare{ border-color:var(--c-rare); } .tto-bilan .r-epique{ border-color:var(--c-epique); } .tto-bilan .r-legendaire{ border-color:var(--c-legendaire); }
 .tto-ok{ display:block; width:100%; max-width:320px; margin:0 auto; }
+
+/* patch564 : les lingots sur leur maximum ; réserve pleine en doré */
+.mode-bascule .mb-lg .mb-sur{ margin-left:2px; opacity:.75; }
+.mode-bascule .mb-res .mb-lg.plein b, html.topo .mode-bascule .mb-res .mb-lg.plein b{ color:#FFD772; }
+/* avec les lingots, « énergie » laisse la place au « / 45 » */
+.mode-bascule .mb-res:has(.mb-lg:not([hidden])) .mb-u{ display:none; }

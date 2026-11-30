@@ -42,6 +42,9 @@ ISO = {**{c: "FR-" + c for c in FR}, **{c: "CH-" + c for c in CH}, **{c: "BE-" +
        **{c: "LU-" + v for c, v in LU.items()}, **{c: "ES-" + v for c, v in ES.items()},
        "AND": "AD", "MCO": "MC"}   # pays entiers : pas de code ISO 3166-2, des fichiers Commons à essayer (CANDIDATS)
 JEU = {v: k for k, v in ISO.items()}
+# 2e code ISO à essayer : les provinces seules dans leur communauté (le blason est sur la communauté), la Martinique
+ISO_SECOURS = {"ES-IB": "E07", "ES-RI": "E26", "ES-NC": "E31", "ES-AS": "E33", "ES-CB": "E39", "FR-MQ": "972"}
+JEU.update(ISO_SECOURS)
 JEU["FR-75C"] = "75"   # Paris a changé de code ISO en 2023
 
 # 2e passage : pour les codes sans blason sur Wikidata, des noms de fichiers Commons à essayer dans l'ordre
@@ -76,6 +79,7 @@ def main():
             if code not in ISO:
                 del CANDIDATS[code]
         JEU.clear(); JEU.update({v: k for k, v in ISO.items()})
+        JEU.update({iso: c for iso, c in ISO_SECOURS.items() if c in ISO})
         print("--manquants : %d territoires (%s)" % (len(ISO), " ".join(ISO)))
     print("1/3 Wikidata : blasons (P94) par code ISO…")
     valeurs = " ".join('"%s"' % v for v in JEU)
@@ -110,6 +114,16 @@ def main():
                 fichier = urllib.parse.unquote(l["img"].rsplit("/", 1)[-1]).replace("_", " ")
                 par_code[code] = {"fichier": fichier, "nom": "Canton de " + n + " (armoiries de " + n + ")",
                                   "wikidata": l["item"].rsplit("/", 1)[-1]}
+    # Redange : la commune s'appelle « Redange-sur-Attert » ou autrement selon la langue
+    if "LRE" in ISO and not par_code.get("LRE"):
+        for l in sparql("""
+          SELECT ?item ?img WHERE {
+            ?item wdt:P31 wd:Q2919801 ; wdt:P94 ?img ; rdfs:label ?l .
+            FILTER(CONTAINS(LCASE(STR(?l)), "redange"))
+          } LIMIT 1"""):
+            fichier = urllib.parse.unquote(l["img"].rsplit("/", 1)[-1]).replace("_", " ")
+            par_code["LRE"] = {"fichier": fichier, "nom": "Canton de Redange (armoiries de Redange)",
+                               "wikidata": l["item"].rsplit("/", 1)[-1]}
     # départements sans P94 : on essaie des noms de fichiers connus
     for code, liste in CANDIDATS.items():
         if not par_code.get(code):

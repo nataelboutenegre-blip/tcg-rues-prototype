@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '7fe40a33cbbf';
+const VERSION_JEU = 'e1e264c3cb86';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -77,7 +77,7 @@ const PASS_TEST = (() => {
 const CANTONS = {"AG":"Argovie","AI":"Appenzell Rhodes-Intérieures","AR":"Appenzell Rhodes-Extérieures","BE":"Berne","BL":"Bâle-Campagne","BS":"Bâle-Ville","FR":"Fribourg","GE":"Genève","GL":"Glaris","GR":"Grisons","JU":"Jura","LU":"Lucerne","NE":"Neuchâtel","NW":"Nidwald","OW":"Obwald","SG":"Saint-Gall","SH":"Schaffhouse","SO":"Soleure","SZ":"Schwytz","TG":"Thurgovie","TI":"Tessin","UR":"Uri","VD":"Vaud","VS":"Valais","ZG":"Zoug","ZH":"Zurich"};
 const CANTON_RE = /^(AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/;
 const estCanton = (dep) => CANTON_RE.test(String(dep || ''));
-const PROVINCES_BE = {"VAN":"Anvers","VBR":"Brabant flamand","WBR":"Brabant wallon","VWV":"Flandre-Occidentale","VOV":"Flandre-Orientale","WHT":"Hainaut","WLG":"Liège","VLI":"Limbourg","WLX":"Luxembourg","WNA":"Namur","BRU":"Bruxelles-Capitale"};   // patch462
+const PROVINCES_BE = {"VAN":"Anvers","VBR":"Brabant flamand","WBR":"Brabant wallon","VWV":"Flandre-Occidentale","VOV":"Flandre-Orientale","WHT":"Hainaut","WLG":"Liège","VLI":"Limbourg","WLX":"Luxembourg belge","WNA":"Namur","BRU":"Bruxelles-Capitale"};   // patch462
 const PROV_BE_RE = /^(VAN|VBR|WBR|VWV|VOV|WHT|WLG|VLI|WLX|WNA|BRU)$/;
 const estProvinceBe = (dep) => PROV_BE_RE.test(String(dep || ''));
 const CANTONS_LU = {"LCA":"Capellen","LCL":"Clervaux","LDI":"Diekirch","LEC":"Echternach","LES":"Esch-sur-Alzette","LGR":"Grevenmacher","LLU":"Luxembourg","LME":"Mersch","LRE":"Redange","LRM":"Remich","LVI":"Vianden","LWI":"Wiltz"};   // patch467

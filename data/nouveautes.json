@@ -6,6 +6,9 @@
    "🏗️ Bâtiments : chaque niveau d'amélioration rapporte maintenant +40 au classement (au lieu de +20), aussi pour les niveaux déjà faits. Idée de Cairnan217.",
    "🪙 Les lingots s'affichent sur leur maximum à côté de l'énergie (« 12 / 45 » sur ordinateur) et passent en doré quand la réserve est pleine. Idée de Saaslil.",
    "⏱️ Une commune prise il y a moins de 3 heures affiche le temps d'immunité qui lui reste. Idée d'ASMFCB."
+  ],
+  "correctifs": [
+   "La province belge de Luxembourg s'appelle maintenant « Luxembourg belge » : on la confondait avec le canton de Luxembourg-Ville dans la collection et la recherche. Merci Arkhannou."
   ]
  },
  {

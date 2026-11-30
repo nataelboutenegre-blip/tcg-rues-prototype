@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '60bef6b89229';
+const VERSION_JEU = '7e9e271cfbfc';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -54,7 +54,7 @@ const LUXEMBOURG = LUXEMBOURG_OUVERT || (() => {
 })();
 // patch541 : l'Espagne, l'Andorre et Monaco : ESPAGNE_OUVERTE le jour de l'ouverture, ?espagne=test pour essayer.
 // Provinces « E » + code INE (01…52 sont pris par la France), Andorre « AND », Monaco « MCO ».
-const ESPAGNE_OUVERTE = false;
+const ESPAGNE_OUVERTE = true;   // 30/11/2026 : l'Espagne, l'Andorre et Monaco entrent dans le jeu
 const ESPAGNE = ESPAGNE_OUVERTE || (() => {
   try {
     if(/[?&]espagne=test\b/.test(location.search)) sessionStorage.setItem('tf-espagne-test', '1');

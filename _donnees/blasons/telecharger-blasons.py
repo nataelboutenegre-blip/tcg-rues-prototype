@@ -4,6 +4,8 @@ TerraFront — blasons des départements (France), cantons (Suisse), provinces (
 et cantons (Luxembourg), pour l'affichage d'un département complété à 100 % en Terra.
 
   cd ~/Code/tcg-rues-prototype && python3 _donnees/blasons/telecharger-blasons.py
+  … --manquants : seulement les territoires qui n'ont pas encore de blasons/<code>.webp
+                  (30/11 : Redange, les 52 provinces espagnoles, l'Andorre et Monaco)
 
 1. Wikidata : l'image de blason (P94) de chaque territoire, retrouvé par son code ISO 3166-2 (P300).
 2. Commons : auteur et licence de chaque fichier, puis une vignette PNG de 256 px.
@@ -29,8 +31,16 @@ CH = "AG AI AR BE BL BS FR GE GL GR JU LU NE NW OW SG SH SO SZ TG TI UR VD VS ZG
 BE = "VAN VBR WBR VWV VOV WHT WLG VLI WLX WNA BRU".split()
 LU = {"LCA": "CA", "LCL": "CL", "LDI": "DI", "LEC": "EC", "LES": "ES", "LGR": "GR", "LLU": "LU",
       "LME": "ME", "LRE": "RD", "LRM": "RM", "LVI": "VD", "LWI": "WI"}
+# 30/11 : les provinces espagnoles (code INE du jeu -> ISO 3166-2:ES), l'Andorre et Monaco
+ES = {"E01": "VI", "E02": "AB", "E03": "A", "E04": "AL", "E05": "AV", "E06": "BA", "E07": "PM", "E08": "B", "E09": "BU",
+      "E10": "CC", "E11": "CA", "E12": "CS", "E13": "CR", "E14": "CO", "E15": "C", "E16": "CU", "E17": "GI", "E18": "GR",
+      "E19": "GU", "E20": "SS", "E21": "H", "E22": "HU", "E23": "J", "E24": "LE", "E25": "L", "E26": "LO", "E27": "LU",
+      "E28": "M", "E29": "MA", "E30": "MU", "E31": "NA", "E32": "OR", "E33": "O", "E34": "P", "E35": "GC", "E36": "PO",
+      "E37": "SA", "E38": "TF", "E39": "S", "E40": "SG", "E41": "SE", "E42": "SO", "E43": "T", "E44": "TE", "E45": "TO",
+      "E46": "V", "E47": "VA", "E48": "BI", "E49": "ZA", "E50": "Z", "E51": "CE", "E52": "ML"}
 ISO = {**{c: "FR-" + c for c in FR}, **{c: "CH-" + c for c in CH}, **{c: "BE-" + c for c in BE},
-       **{c: "LU-" + v for c, v in LU.items()}}
+       **{c: "LU-" + v for c, v in LU.items()}, **{c: "ES-" + v for c, v in ES.items()},
+       "AND": "AD", "MCO": "MC"}   # pays entiers : pas de code ISO 3166-2, des fichiers Commons à essayer (CANDIDATS)
 JEU = {v: k for k, v in ISO.items()}
 JEU["FR-75C"] = "75"   # Paris a changé de code ISO en 2023
 
@@ -43,6 +53,10 @@ CANDIDATS = {
     "94": ["Blason département fr Val-de-Marne.svg"],
     "2A": ["Blason département fr Corse-du-Sud.svg", "Coat of Arms of Corsica.svg"],
     "2B": ["Blason département fr Haute-Corse.svg", "Coat of Arms of Corsica.svg"],
+    # 30/11 : Redange (le libellé Wikidata de la commune n'est pas « Redange »), Andorre, Monaco
+    "LRE": ["Coat of arms redange luxbrg.svg", "Coat of arms redange sur attert luxbrg.svg", "Wappen Redange.svg"],
+    "AND": ["Coat of arms of Andorra.svg"],
+    "MCO": ["Coat of arms of Monaco.svg"],
 }
 # les cantons luxembourgeois n'ont pas d'armoiries : on prend celles de la commune chef-lieu
 CHEF_LIEU_LU = {"LCA": "Mamer", "LCL": "Clervaux", "LDI": "Diekirch", "LEC": "Echternach", "LES": "Esch-sur-Alzette",
@@ -54,6 +68,15 @@ LIBRES = re.compile(r"^(public domain|pd|cc0|cc[ -]by([ -]sa)?|gfdl|attribution|
 
 
 def main():
+    if "--manquants" in sys.argv:   # seulement ce qui n'a pas encore d'image dans le jeu
+        for code in list(ISO):
+            if os.path.exists(os.path.join(SORTIE, code + ".webp")):
+                del ISO[code]
+        for code in list(CANDIDATS):
+            if code not in ISO:
+                del CANDIDATS[code]
+        JEU.clear(); JEU.update({v: k for k, v in ISO.items()})
+        print("--manquants : %d territoires (%s)" % (len(ISO), " ".join(ISO)))
     print("1/3 Wikidata : blasons (P94) par code ISO…")
     valeurs = " ".join('"%s"' % v for v in JEU)
     lignes = sparql("""
@@ -76,14 +99,14 @@ def main():
     print("   %d codes, %d avec un blason" % (len(ISO), sum(1 for v in par_code.values() if v)))
 
     # cantons luxembourgeois : armoiries de la commune chef-lieu (Wikidata, communes du Luxembourg Q2919801)
-    noms = " ".join('"%s"@fr' % n for n in CHEF_LIEU_LU.values())
+    noms = " ".join('"%s"@fr' % n for c, n in CHEF_LIEU_LU.items() if c in ISO) or '"-"@fr'
     for l in sparql("""
       SELECT ?nom ?item ?img WHERE {
         VALUES ?nom { %s }
         ?item wdt:P31 wd:Q2919801 ; rdfs:label ?nom ; wdt:P94 ?img .
       }""" % noms):
         for code, n in CHEF_LIEU_LU.items():
-            if n == l["nom"] and code != "LRM":   # Remich a ses propres armoiries de canton
+            if n == l["nom"] and code != "LRM" and code in ISO:   # Remich a ses propres armoiries de canton
                 fichier = urllib.parse.unquote(l["img"].rsplit("/", 1)[-1]).replace("_", " ")
                 par_code[code] = {"fichier": fichier, "nom": "Canton de " + n + " (armoiries de " + n + ")",
                                   "wikidata": l["item"].rsplit("/", 1)[-1]}
@@ -140,7 +163,8 @@ def main():
                           "licence": inf["licence"], "licence_url": inf["licence_url"], "page": inf["page"],
                           "wikidata": v["wikidata"]}
 
-    json.dump(resultat, open(os.path.join(ICI, "blasons.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    nom_json = "blasons-manquants.json" if "--manquants" in sys.argv else "blasons.json"
+    json.dump(resultat, open(os.path.join(ICI, nom_json), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(ICI, "a-verifier.txt"), "w", encoding="utf-8").write("\n".join(verifier) + "\n")
     lic = {}
     for r in resultat.values():

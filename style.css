@@ -11714,3 +11714,6 @@ body.tto-ouvert{ overflow:hidden; }
 /* patch566 : le filtre par pays d'Attaquer, en drapeaux */
 #combatPays .cbp-dr{ font-size:1.1rem; padding-left:9px; padding-right:9px; line-height:1; }
 #combatPays{ gap:6px; }
+
+/* patch567 : le minuteur de l'attaquant pendant l'assaut final */
+.sg-minuteur.alerte{ background:rgba(232,85,85,.12); border-color:rgba(232,85,85,.45); color:#FFD0D0; }

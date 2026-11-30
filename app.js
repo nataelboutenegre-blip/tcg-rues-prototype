@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '2dc467ffc813';
+const VERSION_JEU = '5c79d2c80d16';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -33379,9 +33379,12 @@ function sgPlafondMaintenant(){
   return Number(s.plafond) + (r ? r * Math.max(0, Date.now() - (SG.apLe || Date.now())) / 60000 : 0);
 }
 // patch497 : le minuteur sous la jauge
+const SG_ASSAUT_MIN = 30;   // patch567 : siege_n('assaut_min') côté serveur (s3-70)
 function sgMinuteurInfo(){
   const a = SG.ap; if(!a) return null;
   const s = a.siege && !a.siege.resultat ? a.siege : null; if(!s) return null;
+  const assaut = s.assaut_le ? new Date(s.assaut_le).getTime() : 0;   // patch567 : l'assaut final est lancé
+  if(assaut > Date.now()) return { fin: assaut, suffit: true, manque: 0, nuit: false, assaut: true };
   const pts = 10 * (Number(a.mult) || 1), res = Number(s.resistance) || 0, deg = Number(s.degats) || 0, bcl = Number(s.bouclier) || 0;
   const att = Number(s.attente) || 0, resteP = Math.max(0, res - deg + bcl);
   if(resteP <= 0) return null;
@@ -33395,7 +33398,9 @@ function sgMinuteurInfo(){
     min = Math.max(0, (cible - plafond) / r);
   }
   const nuit = suffit && sgNuit() && SG_NUIT_MODE !== 'moitie';   // patch510, patch525
-  return { fin: nuit ? Math.max(Date.now() + min * 60000, Date.now() + sgFinNuitMs()) : Date.now() + min * 60000, suffit, manque: besoin - att, nuit };
+  const plein = nuit ? Math.max(Date.now() + min * 60000, Date.now() + sgFinNuitMs()) : Date.now() + min * 60000;
+  // patch567 : jauge pleine, puis 30 min d'assaut final avant la chute
+  return { fin: suffit ? plein + SG_ASSAUT_MIN * 60000 : plein, suffit, manque: besoin - att, nuit };
 }
 function sgFinNuitMs(){   // patch510 : temps avant 7 h, heure de Paris
   try {
@@ -33406,9 +33411,12 @@ function sgFinNuitMs(){   // patch510 : temps avant 7 h, heure de Paris
 }
 function sgMinuteurTexte(i){
   const ms = i.fin - Date.now();
+  if(i.assaut) return ms > 0   // patch567
+    ? `🚨 Assaut final : elle tombe à <b>${sgHeure(new Date(i.fin).toISOString())}</b> (dans <b class="sg-chrono">${sgChrono(ms)}</b>), si personne ne repousse ta jauge.`
+    : '🚨 Assaut final : elle tombe au prochain passage (toutes les 5 min), si personne ne repousse ta jauge.';
   const t = ms <= 0 ? 'au prochain passage (toutes les 5 min)' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>';
-  if(i.suffit && i.nuit) return `🌙 Elle peut tomber à 7 h (${ms <= 0 ? 'au prochain passage' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>'}), si personne ne renforce.`;   // patch510
-  return i.suffit ? `⏱️ Elle peut tomber ${t}, si personne ne renforce.`
+  if(i.suffit && i.nuit) return `🌙 Elle peut tomber vers 7 h 30 (${ms <= 0 ? 'au prochain passage' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>'}) : jauge pleine à 7 h, puis 30 min d'assaut final, si personne ne renforce.`;   // patch510, patch567
+  return i.suffit ? `⏱️ Elle peut tomber ${t} : ta jauge se remplit, puis l'assaut final dure 30 min, si personne ne renforce.`
     : `⏱️ Ton énergie en attente aura fini de partir ${t}. Il manquera ensuite ≈ <b>${i.manque} ⚡</b>.`;
 }
 function sgChrono(ms){
@@ -33418,12 +33426,12 @@ function sgChrono(ms){
 function sgMinuteurHtml(){
   const i = sgMinuteurInfo(); if(!i) return '';
   if(i.fin == null) return `<p class="sg-minuteur">${i.texte}</p>`;
-  return `<p class="sg-minuteur" data-sg-fin="${Math.round(i.fin)}" data-sg-suffit="${i.suffit ? 1 : 0}" data-sg-nuit="${i.nuit ? 1 : 0}" data-sg-manque="${i.manque}">${sgMinuteurTexte(i)}</p>`;
+  return `<p class="sg-minuteur${i.assaut ? ' alerte' : ''}" data-sg-fin="${Math.round(i.fin)}" data-sg-suffit="${i.suffit ? 1 : 0}" data-sg-nuit="${i.nuit ? 1 : 0}" data-sg-assaut="${i.assaut ? 1 : 0}" data-sg-manque="${i.manque}">${sgMinuteurTexte(i)}</p>`;
 }
 function sgTic(){
   const el = document.querySelector('#sgBoite [data-sg-fin]');
   if(!el){ clearInterval(SG.tic); SG.tic = 0; return; }
-  const i = { fin: Number(el.dataset.sgFin), suffit: el.dataset.sgSuffit === '1', nuit: el.dataset.sgNuit === '1', manque: Number(el.dataset.sgManque) || 0 };
+  const i = { fin: Number(el.dataset.sgFin), suffit: el.dataset.sgSuffit === '1', nuit: el.dataset.sgNuit === '1', assaut: el.dataset.sgAssaut === '1', manque: Number(el.dataset.sgManque) || 0 };
   el.innerHTML = sgMinuteurTexte(i);
   if(Date.now() > i.fin + 60000 && !SG.relu){ SG.relu = true; sgCharger(false).then(() => { SG.relu = false; }); }   // une minute après : on relit
 }
@@ -33431,7 +33439,7 @@ function sgRepartitionHtml(n){
   const r = sgRepartition(n); if(!r) return '';
   if(r.att > 0 && r.besoin <= r.att) return `<p class="sg-repart ok">Tes <b>${r.att} ⚡</b> en attente suffisent pour finir : pas besoin d'en renvoyer. Ce qui sera de trop te reviendra à la fin.</p>`;
   if(!r.attend && !r.trop) return '';
-  const quand = r.minutes >= 1 ? (r.finit ? (sgNuit() && SG_NUIT_MODE !== 'moitie' ? 'elle pourra tomber à 7 h au plus tôt' : `elle peut tomber dans ≈ <b>${sgDuree(r.minutes)}</b> si personne ne renforce`) : `≈ <b>${sgDuree(r.minutes)}</b> pour qu'elles partent toutes`) : '';
+  const quand = r.minutes >= 1 ? (r.finit ? (sgNuit() && SG_NUIT_MODE !== 'moitie' ? 'elle pourra tomber à 7 h au plus tôt' : `elle peut tomber dans ≈ <b>${sgDuree(r.minutes + SG_ASSAUT_MIN)}</b> si personne ne renforce, assaut final compris`) : `≈ <b>${sgDuree(r.minutes)}</b> pour qu'elles partent toutes`) : '';
   const debut = r.maintenant ? `<b>${r.maintenant}</b> part${r.maintenant > 1 ? 'ent' : ''} tout de suite` : 'aucune ne part tout de suite';
   return `<p class="sg-repart">⏳ Sur ces ${n} ⚡ : ${debut}${r.attend ? `, <b>${r.attend}</b> attendront leur tour et partiront toutes seules` : ''}${quand ? ` (${quand})` : ''}.`
     + `${r.trop ? ` <b>${r.trop}</b> de trop${r.att ? ' avec ce qui attend déjà' : ''} : elles te reviendront à la fin du siège.` : ''}</p>`;

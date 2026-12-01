@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'f2f60f5805c9';
+const VERSION_JEU = 'e2e19886d92e';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -343,7 +343,7 @@ function messageLisible(msg){
     [/invalid format|unable to validate email/i, 'Adresse email invalide.'],
     [/load failed|failed to fetch|network/i, 'Connexion interrompue. Vérifie ta connexion, puis réessaie.'],
     [/rate limit|too many requests/i, 'Trop de tentatives. Réessaie dans quelques minutes.'],
-    [/deja achete 3 paquets en boutique/i, 'Tu as déjà acheté 3 paquets en boutique aujourd\'hui. Reviens demain.'],
+    [/deja achete (\d+) paquets en boutique/i, (x) => `Tu as déjà acheté ${x[1]} paquets en boutique aujourd'hui. Reviens demain.`],   // patch571
     [/^Choisis un departement$/i, 'Choisis d\'abord un département.'],
     [/^Tu l'as deja$/i, 'Tu l\'as déjà.'],
     [/^Tu ne l'as pas encore$/i, 'Achète-le d\'abord.'],
@@ -16008,6 +16008,7 @@ document.getElementById('chantiersZone').addEventListener('click', (e) => {
 // ne se perd jamais, meme si la commune est revendue ou conquise par quelqu'un d'autre.
 let succesListe = [];
 let succesTout = false;
+let scOuvert = null; const scManq = new Map();   // patch571
 
 async function loadSucces(){
   const liste = document.getElementById('scListe');
@@ -16031,17 +16032,20 @@ function ligneSucces(d){
   const etat = d.reclame
     ? '<span class="obj-fait">Récupéré</span>'
     : (fini ? `<button class="obj-btn" data-departement="${echapperTexte(d.departement)}">Récupérer</button>` : '');
+  const reste = total - possedees, ouvert = scOuvert === d.departement;   // patch571
   return `
-    <div class="obj ${fini && !d.reclame ? 'pret' : ''} ${d.reclame ? 'fait' : ''}">
+    <div class="obj ${fini && !d.reclame ? 'pret' : ''} ${d.reclame ? 'fait' : ''}${reste > 0 ? ' sc-ouvrable' : ''}"${reste > 0 ? ` data-sc-dep="${echapperTexte(d.departement)}" role="button" tabindex="0" aria-expanded="${ouvert}"` : ''}>
       <div class="obj-texte">
         <b>${echapperTexte(nom)} <span class="sc-num">(${echapperTexte(d.departement)})</span></b>
         <span class="obj-barre"><i style="width:${pct}%"></i></span>
+        ${reste > 0 && !ouvert ? `<span class="sc-voir">▼ voir ${reste > 1 ? `les ${reste.toLocaleString('fr-FR')} qui manquent` : 'celle qui manque'}</span>` : ''}
       </div>
       <div class="obj-droite">
         <span class="obj-chiffres">${possedees.toLocaleString('fr-FR')} / ${total.toLocaleString('fr-FR')}</span>
         <span class="obj-gain gain-points">${Number(d.recompense).toLocaleString('fr-FR')} TP</span>
         ${etat}
       </div>
+      ${ouvert ? scManqHtml(d.departement, reste) : ''}
     </div>`;
 }
 
@@ -16083,6 +16087,25 @@ function renderSucces(){
   }
 }
 
+// patch571 : les communes jamais découvertes d'un département (idée de D.C.A)
+function scManqHtml(dep, reste){
+  const l = scManq.get(dep);
+  if(!l) return '<div class="sc-manq"><span class="sc-manq-t">Chargement…</span></div>';
+  if(l.erreur) return `<div class="sc-manq"><span class="sc-manq-t">${echapperTexte(l.erreur)}</span></div>`;
+  const nomT = (t) => (TIERS.find(x => x.id === t) || {}).label || '';
+  return `<div class="sc-manq"><span class="sc-manq-t">Il te manque ${reste > 1 ? `${reste.toLocaleString('fr-FR')} communes` : '1 commune'}${l.length < reste ? ` (les ${l.length} premières)` : ''} :</span>
+    <div class="sc-manq-l">${l.map(c => `<button type="button" class="sc-manq-c" data-voir-carte="${echapperTexte(String(c.code))}">${echapperTexte(c.nom)} <i class="${echapperTexte(c.tier || '')}">· ${nomT(c.tier).toLowerCase()}</i></button>`).join('')}</div>
+    <span class="sc-manq-p">Touche une commune pour la voir sur la carte · <button type="button" class="sc-replier" data-sc-replier>▲ replier</button></span></div>`;
+}
+async function scBasculer(dep){
+  scOuvert = scOuvert === dep ? null : dep;
+  renderSucces();
+  if(!scOuvert || scManq.has(dep)) return;
+  const { data, error } = await sb.rpc('succes_manquantes', { p_dep: dep });
+  scManq.set(dep, error ? { erreur: messageLisible(error.message) } : (data || []));
+  if(scOuvert === dep) renderSucces();
+}
+
 // le solde s'affiche a trois endroits : on les remet a jour ensemble
 async function rafraichirSoldes(){
   const { data: userData } = await sb.auth.getUser();
@@ -16102,6 +16125,10 @@ document.getElementById('panel-succes').addEventListener('click', async (e) => {
     renderSucces();
     return;
   }
+  if(e.target.closest('[data-sc-replier]')){ scBasculer(scOuvert); return; }   // patch571
+  if(e.target.closest('[data-voir-carte]')) return;
+  const ouv = !e.target.closest('[data-departement]') && e.target.closest('[data-sc-dep]');
+  if(ouv){ scBasculer(ouv.dataset.scDep); return; }
   const btn = e.target.closest('[data-departement]');
   if(!btn) return;
   btn.disabled = true;
@@ -20654,7 +20681,7 @@ function renderBoutiqueTournante(){
       ${autres.length ? `<div class="bqr-grille semaine">${autres.map(item).join('')}</div>` : ''}
       <div class="bqr-rang">Du jour<span class="bqr-minuteur" data-fin="${B.fin_jour}">${BQR_HORLOGE}${bqrReste(B.fin_jour)}</span></div>
       ${jour.length ? `<div class="bqr-grille">${jour.map(item).join('')}</div>` : '<p class="bqr-vide">Tu as déjà toutes ces communes : bravo !</p>'}
-      <p class="bqr-note">Les cartes achetées en TP ne s’échangent pas et ne vont pas à la Bourse. Elles ne comptent pas dans les 3 paquets de boutique par jour.</p>
+      <p class="bqr-note">Les cartes achetées en TP ne s’échangent pas et ne vont pas à la Bourse. Elles ne comptent pas dans les 5 paquets de boutique par jour.</p>
     </div>`;
   } else
   el.innerHTML = `<div class="bqr">
@@ -20663,7 +20690,7 @@ function renderBoutiqueTournante(){
       ${jour.length ? `<div class="bqr-grille">${jour.map(item).join('')}</div>` : '<p class="bqr-vide">Tu as déjà toutes ces communes : bravo !</p>'}
       <div class="bqr-rang">De la semaine<span class="bqr-minuteur" data-fin="${B.fin_semaine}">${BQR_HORLOGE}${bqrReste(B.fin_semaine)}</span></div>
       ${semaine.length ? `<div class="bqr-grille semaine">${semaine.map(item).join('')}</div>` : '<p class="bqr-vide">Tu as déjà toutes ces communes : bravo !</p>'}
-      <p class="bqr-note">Les cartes achetées en TP ne s’échangent pas et ne vont pas à la Bourse. Elles ne comptent pas dans les 3 paquets de boutique par jour.</p>
+      <p class="bqr-note">Les cartes achetées en TP ne s’échangent pas et ne vont pas à la Bourse. Elles ne comptent pas dans les 5 paquets de boutique par jour.</p>
     </div>`;
   clearInterval(bqrMinuteur);
   bqrMinuteur = setInterval(() => {

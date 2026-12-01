@@ -9867,10 +9867,14 @@ html.bte-ouvert, html.bte-ouvert body{ overflow:hidden; }
 .sg-mes{ margin:4px 0 16px; }
 .sg-mes[hidden]{ display:none; }
 .sg-mes h2 small{ font-size:.8rem; font-weight:600; color:var(--brume); margin-left:6px; }
-.sg-mes-l{ display:grid; grid-template-columns:minmax(0, 1fr) 90px 40px; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; color:#fff; background:rgba(10,22,40,.45); border:1px solid rgba(169,188,212,.18); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer; }
+.sg-mes-l{ display:grid; grid-template-columns:minmax(0, 1fr) auto 70px 38px; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; color:#fff; background:rgba(10,22,40,.45); border:1px solid rgba(169,188,212,.18); border-radius:12px; padding:10px 12px; margin-bottom:6px; cursor:pointer; }
 .sg-mes-t{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 7px; min-width:0; }
 .sg-mes-t b{ font-size:.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70%; }
 .sg-mes-t small{ flex:1 0 100%; font-size:.72rem; color:var(--brume); }
+.sg-mes-t .dep{ margin-left:-2px; }   /* patch572 */
+.sg-mes-carte{ display:inline-flex; align-items:center; gap:4px; font-size:.7rem; color:#C9D3E3; border:1px solid rgba(169,188,212,.35); border-radius:8px; padding:4px 7px; cursor:pointer; }
+.sg-mes-carte:hover{ border-color:rgba(240,180,41,.7); color:#fff; }
+.sg-mes-carte svg{ width:13px; height:13px; stroke:currentColor; }
 .sg-mes-p{ font:800 .95rem/1 var(--titre); text-align:right; }
 .sg-chute{ margin:6px 0 0; font-size:.8rem; line-height:1.4; color:var(--brume); }   /* patch520 */
 .sg-chute b{ color:#fff; }

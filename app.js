@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'e2e19886d92e';
+const VERSION_JEU = '1e21975c41ab';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -33747,7 +33747,7 @@ function renderMenacesSiege(){
 document.addEventListener('click', async (ev) => {
   const t = ev.target.closest('[data-sg-renf],[data-sg-gn],[data-sg-laisser],[data-sg-ouvrir]');
   if(!t || t.disabled) return;
-  if(t.dataset.sgOuvrir){ ouvrirSiege(t.dataset.sgOuvrir); return; }
+  if(t.dataset.sgOuvrir){ if(ev.target.closest('[data-voir-carte],.dep[data-dep]')) return; ouvrirSiege(t.dataset.sgOuvrir); return; }   // patch572 : la carte et la bulle du département n'ouvrent pas le siège
   if(t.dataset.sgLaisser){
     const s = sgLaisses(), id = Number(t.dataset.sgLaisser);
     if(t.dataset.sgAuto){   // patch523 : hors de mes départements
@@ -33815,8 +33815,9 @@ function renderMesSieges(){
   el.innerHTML = `<h2>Mes sièges <small>${longs} long${longs > 1 ? 's' : ''} · ${sgMes.length - longs} éclair</small></h2>` + sgMes.map(s => {
     const tier = sgTier(s.tier), res = Number(s.resistance) || 0, deg = Number(s.degats) || 0;
     return `<button type="button" class="sg-mes-l" data-sg-ouvrir="${echapperTexte(s.commune)}">
-      <span class="sg-mes-t"><i class="sg-rar" style="--c:${tier.color}"></i><b>${echapperTexte(s.nom || s.commune)}</b><small>${echapperTexte(s.proprio_pseudo || '')}${s.long ? ' · long' : ' · éclair'}${sgAssautMin(s) ? ` · 🚨 assaut final dans ${sgAssautMin(s)} min` : Number(s.attente) > 0 ? ` · ${s.attente} ⚡ en attente` : ''}</small></span>
-      ${sgBarre(deg, res, true)}<span class="sg-mes-p">${res ? Math.round(100 * deg / res) : 0} %</span></button>`;
+      <span class="sg-mes-t"><i class="sg-rar" style="--c:${tier.color}"></i><b>${echapperTexte(s.nom || s.commune)}</b>${badgeDept(s.dept || depDuCode(String(s.commune)))}<small>${echapperTexte(s.proprio_pseudo || '')}${s.long ? ' · long' : ' · éclair'}${sgAssautMin(s) ? ` · 🚨 assaut final dans ${sgAssautMin(s)} min` : Number(s.attente) > 0 ? ` · ${s.attente} ⚡ en attente` : ''}</small></span>
+      <span class="sg-mes-carte" role="button" tabindex="0" data-voir-carte="${echapperTexte(String(s.commune))}" aria-label="Voir ${echapperTexte(s.nom || s.commune)} sur la carte"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</span>
+      ${sgBarre(deg, res, true)}<span class="sg-mes-p">${res ? Math.round(100 * deg / res) : 0} %</span></button>`;   // patch572
   }).join('');
 }
 

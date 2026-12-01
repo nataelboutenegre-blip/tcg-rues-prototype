@@ -31,3 +31,10 @@ _donnees/blasons/*.tgz
 _donnees/blasons/blasons.json
 _donnees/blasons/a-verifier.txt
 _donnees/micro-etats/brut/
+
+# saison 4 : données brutes des nouveaux pays (plusieurs centaines de Mo)
+_donnees/italie/brut/
+_donnees/portugal/brut/
+_donnees/pays-bas/brut/
+_donnees/allemagne/brut/
+_donnees/saison4-brut.zip

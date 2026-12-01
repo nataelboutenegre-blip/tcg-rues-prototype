@@ -4,6 +4,9 @@
   "nouveautes": [
    "🏗️ Bâtiments : un déplacement (Fonderie, Forteresse, Banque, Artillerie) s'annule pendant 10 minutes. Le bâtiment revient à sa place, prêt, et tes lingots sont rendus. Idée d'Arkhannou.",
    "🇲🇨 Monaco rapporte plus : pour le score, il compte comme un département de 10 communes (environ 420 points de territoire au lieu de 40)."
+  ],
+  "correctifs": [
+   "Garnison : après une recharge, une notification donne sa vraie valeur. Si un siège l'avait entamée entre-temps, elle le dit (et les garnisons se mettent à jour quand tu reviens sur l'appli)."
   ]
  },
  {

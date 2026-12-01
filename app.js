@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '400bce4a571f';
+const VERSION_JEU = 'f2f60f5805c9';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -13597,10 +13597,17 @@ function gnChoixHtml(){
 }
 
 async function garnisonAction(code, n){
+  const avant = garnisonsMoi.get(code) ? Number(garnisonsMoi.get(code).energie) || 0 : 0;   // patch570
   const rpc = n === 'retirer' ? sb.rpc('garnison_retirer', { p_code: code }) : sb.rpc('garnison_poser', { p_code: code, p_n: n });
   const { data, error } = await rpc;
   if(error){ notifier({ type: 'erreur', titre: 'Garnison', texte: messageLisible(error.message) }); return; }
   const r = data && data[0];
+  if(n !== 'retirer' && r){   // patch570 : la vraie valeur, et pourquoi elle est plus basse que prévu
+    const apres = Number(r.energie) || 0, nom = (garnisonsMoi.get(code) || {}).nom || (collectionMap.get(code) || {}).nom || 'ta commune';
+    notifier({ type: 'info', titre: `Garnison : ${apres} / 10`, texte: apres < Math.min(10, avant + Number(n))
+      ? `Un siège sur ${nom} l'avait entamée depuis ton dernier coup d'œil (elle était à ${Math.max(0, apres - Number(n))}) : la garnison encaisse les coups à ta place.`
+      : `+${Math.min(Number(n), apres)} énergie à ${nom}.` });
+  }
   if(n === 'retirer') notifier({ type: 'info', titre: 'Garnison retirée', texte: r && Number(r.rendue) > 0 ? `+${r.rendue} énergie.` : `Aucune énergie rendue : tu étais déjà au plafond de ${energiePlafond()}.` });   // patch314, lot 8/11
   await Promise.all([chargerGarnisons(), majEnergie()]);
   if(panneauCommune === code && collectionMap.get(code)){
@@ -15054,6 +15061,7 @@ document.querySelectorAll('.tab[data-tab]').forEach(tab => {
 // en revenant sur le site (autre appli, autre onglet), on relit jetons et solde
 document.addEventListener('visibilitychange', () => {
   if(!document.hidden && packStatusCache) loadPackStatus();
+  if(!document.hidden && SAISON2 && typeof chargerGarnisons === 'function' && modeJeu === 'front') chargerGarnisons();   // patch570
 });
 
 // ---------- Objectifs ----------

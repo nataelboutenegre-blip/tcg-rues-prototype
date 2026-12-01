@@ -116,6 +116,10 @@ DIST_FR = {'Lisboa': 'Lisbonne', 'Porto': 'Porto', 'Bragança': 'Bragance', 'Év
            'Faro': 'Faro'}
 
 
+DECALAGE_MADERE = (5.6, 4.6)     # Madère (≈ −17°, 32,7°) → au large de l'Algarve, au-dessus de l'encart des Canaries
+DECALAGE_ACORES = (13.3, 2.2)    # Açores (−31 à −25°, 37 à 39,7°) → au large de Lisbonne et de Coimbra
+
+
 def portugal(d):
     feats, infos, deps = [], {}, {}
     for f in json.load(open(os.path.join(d, 'dgt--municipios.geojson')))['features']:
@@ -123,7 +127,32 @@ def portugal(d):
         deps[dep] = DIST_FR.get(p['distrito_ilha'], p['distrito_ilha'])
         feats.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': {'code': 'PT' + code, 'dep': dep}})
         infos[code] = {'officiel': p['municipio'], 'court': p['municipio'], 'dep': dep, 'region': REGIONS_PT[p['distrito_ilha']]}
-    return feats, infos, deps, pop_wikidata(d), 'PT', ('fr', 'pt')
+    pop = pop_wikidata(d)
+    # Açores et Madère : OpenStreetMap (osm--iles.json, telecharger-iles.py), dessinées dans un encart au large du
+    # Portugal, comme les Canaries pour l'Espagne (décision du 01/12). Même décalage pour tout un archipel.
+    iles = os.path.join(d, 'osm--iles.json')
+    if os.path.exists(iles):
+        from shapely.geometry import LineString, mapping
+        from shapely.ops import polygonize, unary_union
+        from shapely import affinity
+        par_qid = {r['wikidata']: r['code'] for r in lire_csv(os.path.join(d, 'wikidata-communes.csv'))}   # Corvo n'a pas de ref:ine
+        for e in json.load(open(iles))['elements']:
+            if e.get('type') != 'relation': continue
+            t = e['tags']; code = t.get('ref:ine', '').split(';')[0] or par_qid.get(t.get('wikidata', ''), '')
+            if not re.match(r'^[34]\d{3}$', code): print('   ! île sans code INE :', t.get('name')); continue
+            traits = [LineString([(g['lon'], g['lat']) for g in m['geometry']]) for m in e['members']
+                      if m.get('type') == 'way' and m.get('role') == 'outer' and len(m.get('geometry', [])) > 1]
+            g = unary_union(list(polygonize(unary_union(traits))))
+            madere = code[0] == '3'
+            dx, dy = DECALAGE_MADERE if madere else DECALAGE_ACORES
+            g = affinity.translate(g, dx, dy)
+            dep = 'P30' if madere else 'P20'
+            deps[dep] = 'Madère' if madere else 'Açores'
+            feats.append({'type': 'Feature', 'geometry': mapping(g), 'properties': {'code': 'PT' + code, 'dep': dep}})
+            infos[code] = {'officiel': t['name'], 'court': t['name'], 'dep': dep, 'region': deps[dep]}
+            if code not in pop and t.get('population', '').isdigit(): pop[code] = int(t['population'])
+        print('   Portugal : %d municípios des îles ajoutés' % sum(1 for c in infos if c[0] in '34'))
+    return feats, infos, deps, pop, 'PT', ('fr', 'pt')
 
 
 # ---------------------------------------------------------------------------- Pays-Bas

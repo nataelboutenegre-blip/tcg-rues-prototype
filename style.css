@@ -11717,3 +11717,7 @@ body.tto-ouvert{ overflow:hidden; }
 
 /* patch567 : le minuteur de l'attaquant pendant l'assaut final */
 .sg-minuteur.alerte{ background:rgba(232,85,85,.12); border-color:rgba(232,85,85,.45); color:#FFD0D0; }
+
+/* patch569 : annuler un déplacement (10 min) */
+.btl + .bt-dep-ann, .gl-r + .bt-dep-ann{ margin:2px 0 8px; }
+.bt-dep-ann{ display:block; width:100%; }

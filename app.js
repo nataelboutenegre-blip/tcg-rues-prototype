@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '0f3a651ef914';
+const VERSION_JEU = '4ea28ca35042';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -12173,7 +12173,7 @@ function blocBatimentsEtat(code, c){
       <div class="bt-barre" style="grid-template-columns:repeat(${max},1fr)">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'p' : ''}"></i>`).join('')}</div>
       <p class="bt-txt">${prete ? `<b>+${B.production} lingots par jour</b>${mesFonderies().length > 1 ? ' (réserve partagée avec ton autre Fonderie)' : ''}, jusqu’à ${max} en réserve${pr ? ` · prochain dans ${formatDuree(pr)}` : ''}.` : route ? `<b>En déplacement</b> : prête dans ${formatDuree(btPretDans(ici))}, elle ne produit rien d’ici là.` : `<b>En construction</b> : prête dans ${formatDuree(btPretDans(ici))}.`}${prete ? ` Tu peux la déplacer pour ${fdDepPrix()} lingots : ${nCombat()} › Bâtiments, ou « Déplacer une Fonderie ici » sur une autre de tes communes.` : ''}
         Visible de tous : si on te prend ${echapperHtml(c.nom)}, la Fonderie est détruite et l’attaquant pille ${Math.round(btReglage('pillage', 50) / Math.max(1, mesFonderies().length))} % de ta réserve${B.banque ? ' (pas ce qui est dans ta Banque)' : ''}.</p>
-      ${prete || route ? '' : btAnnulerHtml(code, 'fonderie')}
+      ${prete ? '' : route ? btDepAnnHtml(ici, 'fonderie') : btAnnulerHtml(code, 'fonderie')}
     </div>`;
   }
   const fort = mesForteresses().find(x => x.code === code);
@@ -12182,7 +12182,7 @@ function blocBatimentsEtat(code, c){
     html += `<div class="bt bt-fort">
       <div class="bt-haut">${ICONE_FORTERESSE}Forteresse <b>${prete ? 'active' : (route ? 'en route · ' : '') + 'prête dans ' + formatDuree(btPretDans(fort))}</b></div>
       <p class="bt-txt">${route ? '<b>Déplacement en cours</b> : elle ne protège rien avant la fin du chantier. ' : ''}<b>−${btReglage('forteresse_defense', 15)} %</b> aux chances des attaquants ici, et <b>+${btReglage('forteresse_appui', 5)} %</b> à tes attaques à moins de ${btReglage('rayon_km', 20)} km.${prete ? ` Tu peux la déplacer pour ${ftDepPrix()} lingots : ${nCombat()} › Bâtiments, ou « Déplacer une forteresse ici » sur une autre de tes communes.` : ''}</p>
-      ${prete || route ? '' : btAnnulerHtml(code, 'forteresse')}
+      ${prete ? '' : route ? btDepAnnHtml(fort, 'forteresse') : btAnnulerHtml(code, 'forteresse')}
     </div>`;
   }
   const rd = B.radar && B.radar.code === code ? B.radar : null;   // patch371 : le Radar
@@ -12212,7 +12212,7 @@ function blocBatimentsEtat(code, c){
       ${pret ? `<div class="bt-barre" style="grid-template-columns:repeat(${res},1fr)">${Array.from({ length: res }, (_, i) => `<i class="${i < dedans ? 'b' : ''}"></i>`).join('')}</div>` : ''}
       <p class="bt-txt">${bqEpargne() ? `Ton épargne : dépose des lingots dans ${nCombat()} › Bâtiments, ils rapportent <b>${bqReglage('interet', 10)} % par nuit</b> (jusqu’à ${res}). Pour les dépenser, retire-les. ${route ? '<b>Déplacement en cours</b> : ni dépôt ni intérêts avant la fin du chantier. ' : ''}${bqSecretTexte()}` : `Ce qui dépasse la réserve de tes Fonderies (${Number(B.max_fonderies) || 30}) est rangé ici : <b>tu peux garder jusqu’à ${(Number(B.max_fonderies) || 30) + res} lingots</b>. Secrète : les autres ne la voient pas sur la carte.`}
         Si on te prend ${echapperHtml(c.nom)}, elle est détruite et l’attaquant pille <b>la moitié de son contenu</b>. Une bombe qui tombe sur la zone en détruit ${(bqReglage('bombe', [20, 30, 40]) || [20])[0]} à ${(bqReglage('bombe', [20, 30, 40]) || [40]).slice(-1)[0]} %.</p>
-      ${pret || route ? '' : btAnnulerHtml(code, 'banque')}
+      ${pret ? '' : route ? btDepAnnHtml(bq, 'banque') : btAnnulerHtml(code, 'banque')}
     </div>`;
   }
   return html;
@@ -12364,14 +12364,14 @@ function renderBatimentsBloc(){
     ${lingotsCombatHtml()}
     <div class="btl-titre">Fonderies <em>${mesFonderies().length} / ${btReglage('fonderies_max', 1)}</em></div>
     ${F ? mesFonderies().map(x => x.deplacee && btPretDans(x) > 0   /* patch384 : en route, ne produit rien, ne s'annule pas */
-        ? ligne(ICONE_FONDERIE, x, 'En déplacement · ne produit rien pendant le chantier')
+        ? ligne(ICONE_FONDERIE, x, 'En déplacement · ne produit rien pendant le chantier') + btDepAnnHtml(x, 'fonderie')
         : btPretDans(x) <= 0 ? fdLigneActive(x, `Produit ${B.production} lingots par jour`)
         : ligne(ICONE_FONDERIE, x, 'En construction', 'fonderie')).join('')
         + (mesFonderies().length < btReglage('fonderies_max', 1) ? `<p class="gl-vide">2e Fonderie : ${btReglage('fonderie2_prix', 30)} lingots. Ouvre une de tes communes sur la carte et choisis « Construire une 2e Fonderie ici ». La réserve monte alors à ${btReglage('fonderie_max2', 45)}.</p>` : '')
         : '<p class="gl-vide">Ouvre une de tes communes sur la carte et choisis « Construire la Fonderie ici ». Elle est gratuite, mais visible de tous : choisis bien l’endroit.</p>'}
     <div class="btl-titre">Forteresses <em>${forts.length} / ${maxF}</em></div>
     ${forts.map(x => x.deplacee && btPretDans(x) > 0   /* patch374 : en route, sans effet, ne s'annule pas */
-        ? ligne(ICONE_FORTERESSE, x, `En déplacement · sans effet pendant le chantier`)
+        ? ligne(ICONE_FORTERESSE, x, `En déplacement · sans effet pendant le chantier`) + btDepAnnHtml(x, 'forteresse')
         : btPretDans(x) <= 0 ? ftLigneActive(x)
         : ligne(ICONE_FORTERESSE, x, 'En construction', 'forteresse')).join('')}
     ${F && forts.length < maxF ? (n >= prix
@@ -35417,7 +35417,7 @@ function s3EtatFiche(code, c, mienne){
     const vis = A.devoilee ? `<b class="bt-rouge">Visible</b> jusqu’à ${new Date(A.devoile_jusqua).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} : elle a tiré` : 'Secrète tant qu’elle ne tire pas';
     h += `<div class="bt bt-artillerie"><div class="bt-haut">${ICONE_ARTILLERIE}Artillerie <b>${pret ? `portée ${s3ArtR('portee_km', 50)} km` : (A.deplacee ? 'en route · ' : '') + 'prête dans ' + formatDuree(btPretDans(A))}</b></div>
       <p class="bt-txt">Tes sièges à moins de ${s3ArtR('portee_km', 50)} km d’ici n’ont plus le malus de distance (× ${s3Km(s3ArtR('malus', 0.8))}), contre ${s3ArtR('cout', 10)} % d’énergie en plus par vague. ${vis}. Si on te prend ${echapperHtml(c.nom)} ou qu’une bombe tombe ici, elle est détruite.</p>
-      ${pret || A.deplacee ? '' : btAnnulerHtml(code, 'artillerie')}</div>`;
+      ${pret ? '' : A.deplacee ? btDepAnnHtml(A, 'artillerie') : btAnnulerHtml(code, 'artillerie')}</div>`;
   }
   const ce = S3C.centrale && S3C.centrale.centrale;
   if(ce && ce.code === code){
@@ -35524,7 +35524,7 @@ function s3ArtillerieHtml(){
   else {
     const pret = btPretDans(A) <= 0, a = btArme === A.code + '|annuler-artillerie';
     const fin = pret ? (A.devoilee ? '<span class="btl-etat rouge">Visible</span>' : '<span class="btl-etat ok">Secrète</span>')
-      : A.deplacee ? `<span class="btl-etat cours">en route · ${formatDuree(btPretDans(A))}</span>`
+      : A.deplacee ? `<span class="btl-etat cours">en route · ${formatDuree(btPretDans(A))}</span>${btDepAnnHtml(A, 'artillerie')}`
       : `<button type="button" class="gl-r bt-ann${a ? ' arme' : ''}" data-bt-annuler="${echapperTexte(A.code)}" data-bt-type="artillerie">${a ? 'Confirmer ?' : 'Annuler'}</button>`;
     const sous = pret ? `Portée ${po} km · ${A.devoilee ? `visible jusqu’à ${new Date(A.devoile_jusqua).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} (elle a tiré)` : 'secrète tant qu’elle ne tire pas'}` : `Prête dans ${formatDuree(btPretDans(A))}${A.deplacee ? '' : ` · ${prix} lingots rendus si tu annules`}`;
     corps = `<div class="btl"><span class="btl-ic">${ICONE_ARTILLERIE}</span><span class="btl-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(A.code)}">${echapperTexte(A.nom)} (${echapperTexte(A.dept)})</button><small>${sous}</small></span>${fin}</div>
@@ -36733,3 +36733,36 @@ document.addEventListener('click', (ev) => {
   try{ localStorage.setItem('tf-combat-pays', CBP.choix); }catch(e){}
   renderCombatGrid();
 });
+
+
+// ---------- patch569 : annuler un déplacement pendant 10 minutes (s3-97) ----------
+let btDepAnnArme = null;
+function btDepAnnHtml(b, type){
+  const fin = b && b.annulable_jusqua ? new Date(b.annulable_jusqua).getTime() - Date.now() : 0;
+  if(fin <= 0) return '';
+  const k = b.code + '|' + type, a = btDepAnnArme === k, min = Math.max(1, Math.ceil(fin / 60000));
+  return `<button type="button" class="bt-annuler bt-dep-ann${a ? ' arme' : ''}" data-bt-dep-ann="${echapperTexte(b.code)}" data-bt-type="${type}">${a
+    ? 'Confirmer : le remettre à sa place'
+    : `Annuler le déplacement · encore ${min} min`}</button>`;
+}
+async function btDepAnnuler(code, type){
+  const { error } = await sb.rpc('batiment_deplacement_annuler', { p_code: code, p_type: type });
+  btDepAnnArme = null;
+  if(error) notifier({ type: 'erreur', titre: 'Annuler le déplacement', texte: messageLisible(error.message) });
+  else notifier({ type: 'succes', titre: 'Déplacement annulé', texte: `Ton bâtiment est revenu à sa place, prêt, et tes lingots t'ont été rendus.` });
+  await chargerBatiments();
+  if(panneauCommune && collectionMap.get(panneauCommune)){ const an = panneauAncre; ouvrirPanneau(panneauCommune, an ? an.x : 40, an ? an.y : 40); }
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-bt-dep-ann]');
+  if(!b || b.disabled) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const k = b.dataset.btDepAnn + '|' + b.dataset.btType;
+  if(btDepAnnArme !== k){
+    btDepAnnArme = k;
+    b.classList.add('arme'); b.textContent = 'Confirmer : le remettre à sa place';
+    return;
+  }
+  b.disabled = true;
+  btDepAnnuler(b.dataset.btDepAnn, b.dataset.btType);
+}, true);

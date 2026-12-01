@@ -108,8 +108,8 @@ def italie(d):
 
 
 # ---------------------------------------------------------------------------- Portugal
-REGIONS_PT = {'Viana do Castelo': 'Nord', 'Braga': 'Nord', 'Porto': 'Nord', 'Vila Real': 'Nord', 'Bragança': 'Nord',
-              'Aveiro': 'Centre', 'Viseu': 'Centre', 'Guarda': 'Centre', 'Coimbra': 'Centre', 'Castelo Branco': 'Centre', 'Leiria': 'Centre',
+REGIONS_PT = {'Viana do Castelo': 'Nord du Portugal', 'Braga': 'Nord du Portugal', 'Porto': 'Nord du Portugal', 'Vila Real': 'Nord du Portugal', 'Bragança': 'Nord du Portugal',
+              'Aveiro': 'Centre du Portugal', 'Viseu': 'Centre du Portugal', 'Guarda': 'Centre du Portugal', 'Coimbra': 'Centre du Portugal', 'Castelo Branco': 'Centre du Portugal', 'Leiria': 'Centre du Portugal',
               'Lisboa': 'Lisbonne et vallée du Tage', 'Santarém': 'Lisbonne et vallée du Tage', 'Setúbal': 'Lisbonne et vallée du Tage',
               'Portalegre': 'Alentejo', 'Évora': 'Alentejo', 'Beja': 'Alentejo', 'Faro': 'Algarve'}
 DIST_FR = {'Lisboa': 'Lisbonne', 'Porto': 'Porto', 'Bragança': 'Bragance', 'Évora': 'Évora', 'Setúbal': 'Setúbal', 'Santarém': 'Santarém',

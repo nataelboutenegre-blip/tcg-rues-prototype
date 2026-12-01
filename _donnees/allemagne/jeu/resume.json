@@ -1,0 +1,492 @@
+{
+ "communes": 10751,
+ "departements": 35,
+ "population": 83466003,
+ "sans_population": 0,
+ "points_par_commune": 14.0,
+ "contours_mo": 2.78,
+ "plus_gros_fichier_ko": 214,
+ "raretes": {
+  "legendaire": 94,
+  "epique": 313,
+  "rare": 1054,
+  "peucommun": 3974,
+  "commun": 5316
+ },
+ "communes_par_dep_min_max": [
+  52,
+  1111
+ ],
+ "deps_petits": [],
+ "photos": 9826,
+ "wikidata": 10732,
+ "legendaires": [
+  [
+   "Berlin",
+   3700577
+  ],
+  [
+   "Hambourg",
+   1869473
+  ],
+  [
+   "Munich",
+   1505036
+  ],
+  [
+   "Cologne",
+   1025523
+  ],
+  [
+   "Francfort-sur-le-Main",
+   760656
+  ],
+  [
+   "Düsseldorf",
+   619444
+  ],
+  [
+   "Leipzig",
+   615932
+  ],
+  [
+   "Stuttgart",
+   609365
+  ],
+  [
+   "Dortmund",
+   600880
+  ],
+  [
+   "Brême",
+   588413
+  ],
+  [
+   "Essen",
+   573618
+  ],
+  [
+   "Dresde",
+   562764
+  ],
+  [
+   "Nuremberg",
+   531159
+  ],
+  [
+   "Hanovre",
+   522803
+  ],
+  [
+   "Duisbourg",
+   500810
+  ],
+  [
+   "Bochum",
+   358880
+  ],
+  [
+   "Wuppertal",
+   357243
+  ],
+  [
+   "Bielefeld",
+   331419
+  ],
+  [
+   "Bonn",
+   323587
+  ],
+  [
+   "Mannheim",
+   319536
+  ],
+  [
+   "Karlsruhe",
+   309247
+  ],
+  [
+   "Münster",
+   306368
+  ],
+  [
+   "Augsbourg",
+   301786
+  ],
+  [
+   "Wiesbaden",
+   288584
+  ],
+  [
+   "Mönchengladbach",
+   267176
+  ],
+  [
+   "Gelsenkirchen",
+   266199
+  ],
+  [
+   "Aix-la-Chapelle",
+   263703
+  ],
+  [
+   "Brunswick",
+   252811
+  ],
+  [
+   "Kiel",
+   251842
+  ],
+  [
+   "Chemnitz",
+   247252
+  ],
+  [
+   "Magdebourg",
+   244494
+  ],
+  [
+   "Fribourg-en-Brisgau",
+   238299
+  ],
+  [
+   "Krefeld",
+   230738
+  ],
+  [
+   "Halle-sur-Saale",
+   226186
+  ],
+  [
+   "Mayence",
+   223888
+  ],
+  [
+   "Erfurt",
+   217159
+  ],
+  [
+   "Lübeck",
+   217061
+  ],
+  [
+   "Oberhausen",
+   213178
+  ],
+  [
+   "Rostock",
+   204929
+  ],
+  [
+   "Cassel",
+   196799
+  ],
+  [
+   "Hagen",
+   189983
+  ],
+  [
+   "Potsdam",
+   185137
+  ],
+  [
+   "Sarrebruck",
+   182859
+  ],
+  [
+   "Hamm",
+   179108
+  ],
+  [
+   "Ludwigshafen-sur-le-Rhin",
+   177355
+  ],
+  [
+   "Oldenbourg",
+   177055
+  ],
+  [
+   "Mülheim",
+   171674
+  ],
+  [
+   "Leverkusen",
+   168299
+  ],
+  [
+   "Darmstadt",
+   168253
+  ],
+  [
+   "Osnabrück",
+   166257
+  ],
+  [
+   "Solingen",
+   164621
+  ],
+  [
+   "Herne",
+   156266
+  ],
+  [
+   "Heidelberg",
+   156092
+  ],
+  [
+   "Paderborn",
+   155906
+  ],
+  [
+   "Neuss",
+   153767
+  ],
+  [
+   "Ratisbonne",
+   151517
+  ],
+  [
+   "Ingolstadt",
+   140799
+  ],
+  [
+   "Pforzheim",
+   134422
+  ],
+  [
+   "Wurtzbourg",
+   133753
+  ],
+  [
+   "Offenbach-sur-le-Main",
+   133195
+  ],
+  [
+   "Heilbronn",
+   132516
+  ],
+  [
+   "Fürth",
+   131344
+  ],
+  [
+   "Göttingen",
+   130521
+  ],
+  [
+   "Ulm",
+   130288
+  ],
+  [
+   "Wolfsburg",
+   129813
+  ],
+  [
+   "Reutlingen",
+   119040
+  ],
+  [
+   "Bremerhaven",
+   118502
+  ],
+  [
+   "Bottrop",
+   118482
+  ],
+  [
+   "Erlangen",
+   116450
+  ],
+  [
+   "Recklinghausen",
+   114851
+  ],
+  [
+   "Remscheid",
+   113333
+  ],
+  [
+   "Coblence",
+   113020
+  ],
+  [
+   "Bergisch Gladbach",
+   111174
+  ],
+  [
+   "Iéna",
+   109353
+  ],
+  [
+   "Trèves",
+   105054
+  ],
+  [
+   "Salzgitter",
+   104433
+  ],
+  [
+   "Siegen",
+   102450
+  ],
+  [
+   "Moers",
+   101298
+  ],
+  [
+   "Kaiserslautern",
+   100247
+  ],
+  [
+   "Gütersloh",
+   99854
+  ],
+  [
+   "Hanau",
+   98582
+  ],
+  [
+   "Hildesheim",
+   98207
+  ],
+  [
+   "Schwerin",
+   97922
+  ],
+  [
+   "Flensbourg",
+   95568
+  ],
+  [
+   "Esslingen am Neckar",
+   95419
+  ],
+  [
+   "Gera",
+   95162
+  ],
+  [
+   "Cottbus",
+   95140
+  ],
+  [
+   "Düren",
+   94539
+  ],
+  [
+   "Louisbourg",
+   93002
+  ],
+  [
+   "Tübingen",
+   92607
+  ],
+  [
+   "Witten",
+   91474
+  ],
+  [
+   "Iserlohn",
+   91317
+  ],
+  [
+   "Villingen-Schwenningen",
+   89766
+  ],
+  [
+   "Ratingen",
+   88914
+  ]
+ ],
+ "noms_francais": [
+  "Hamburg → Hambourg",
+  "München → Munich",
+  "Köln → Cologne",
+  "Frankfurt am Main → Francfort-sur-le-Main",
+  "Bremen → Brême",
+  "Dresden → Dresde",
+  "Nürnberg → Nuremberg",
+  "Hannover → Hanovre",
+  "Duisburg → Duisbourg",
+  "Augsburg → Augsbourg",
+  "Aachen → Aix-la-Chapelle",
+  "Braunschweig → Brunswick",
+  "Magdeburg → Magdebourg",
+  "Freiburg im Breisgau → Fribourg-en-Brisgau",
+  "Halle (Saale) → Halle-sur-Saale",
+  "Mainz → Mayence",
+  "Kassel → Cassel",
+  "Saarbrücken → Sarrebruck",
+  "Ludwigshafen am Rhein → Ludwigshafen-sur-le-Rhin",
+  "Oldenburg (Oldb) → Oldenbourg",
+  "Mülheim an der Ruhr → Mülheim",
+  "Regensburg → Ratisbonne",
+  "Würzburg → Wurtzbourg",
+  "Offenbach am Main → Offenbach-sur-le-Main",
+  "Koblenz → Coblence",
+  "Jena → Iéna",
+  "Trier → Trèves",
+  "Flensburg → Flensbourg",
+  "Ludwigsburg → Louisbourg",
+  "Konstanz → Constance",
+  "Lüneburg → Lunebourg",
+  "Brandenburg an der Havel → Brandebourg-sur-la-Havel",
+  "Marburg → Marbourg",
+  "Aschaffenburg → Aschaffenbourg",
+  "Offenburg → Offenbourg",
+  "Neubrandenburg → Neubrandenbourg",
+  "Hameln → Hamelin",
+  "Bad Homburg v.d.Höhe → Bad Homburg vor der Höhe",
+  "Frankfurt (Oder) → Francfort-sur-l'Oder",
+  "Kleve → Clèves",
+  "Ravensburg → Ravensbourg",
+  "Oranienburg → Oranienbourg",
+  "Speyer → Spire",
+  "Herzogenrath → Rode-le-Duc",
+  "Oberursel (Taunus) → Oberursel",
+  "Hof → Hof-sur-Saale",
+  "Wittenberg → Wittemberg",
+  "Homburg → Hombourg",
+  "Weiden i.d.OPf. → Weiden in der Oberpfalz",
+  "Neumarkt i.d.OPf. → Neumarkt in der Oberpfalz",
+  "Coburg → Cobourg",
+  "Langen (Hessen) → Langen",
+  "Saarlouis → Sarrelouis",
+  "Papenburg → Papenbourg",
+  "Limburg a.d.Lahn → Limbourg-sur-la-Lahn",
+  "Voerde (Niederrhein) → Voerde",
+  "St. Ingbert → Saint-Ingbert",
+  "Jülich → Juliers",
+  "Geldern → Gueldre",
+  "Merseburg → Mersebourg",
+  "Leer (Ostfriesland) → Leer",
+  "Schwedt/Oder → Schwedt-sur-Oder",
+  "Zweibrücken → Deux-Ponts",
+  "Naumburg (Saale) → Naumbourg",
+  "Altenburg → Altenbourg",
+  "Bernburg (Saale) → Bernbourg",
+  "Friedberg (Hessen) → Friedberg",
+  "Neuburg a.d.Donau → Neubourg-sur-le-Danube",
+  "Mühlheim am Main → Mühlheim-sur-le-Main",
+  "Meißen → Meissen",
+  "Vaihingen an der Enz → Vaihingen-sur-l'Enz",
+  "Lohne (Oldenburg) → Lohne",
+  "Kelkheim (Taunus) → Kelkheim",
+  "Heppenheim (Bergstraße) → Heppenheim",
+  "Sundern (Sauerland) → Sundern",
+  "Pfaffenhofen a.d.Ilm → Pfaffenhofen an der Ilm",
+  "Lauf a.d.Pegnitz → Lauf an der Pegnitz",
+  "Lindau (Bodensee) → Lindau",
+  "St. Wendel → Saint-Wendel",
+  "Köthen (Anhalt) → Köthen",
+  "Weilheim i.OB → Weilheim in Oberbayern",
+  "Rotenburg (Wümme) → Rotenburg",
+  "Quedlinburg → Quedlinbourg",
+  "Mühldorf a.Inn → Mühldorf am Inn",
+  "Günzburg → Guntzbourg",
+  "Neufahrn b.Freising → Neufahrn bei Freising",
+  "Müllheim im Markgräflerland → Müllheim",
+  "Waren (Müritz) → Waren",
+  "Moosburg a.d.Isar → Moosburg an der Isar"
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "communes": 7896,
+ "departements": 110,
+ "population": 58961563,
+ "sans_population": 0,
+ "points_par_commune": 12.5,
+ "contours_mo": 1.85,
+ "plus_gros_fichier_ko": 59,
+ "raretes": {
+  "legendaire": 69,
+  "epique": 230,
+  "rare": 774,
+  "peucommun": 2918,
+  "commun": 3905
+ },
+ "communes_par_dep_min_max": [
+  6,
+  312
+ ],
+ "deps_petits": [],
+ "photos": 7308,
+ "wikidata": 7896,
+ "legendaires": [
+  [
+   "Rome",
+   2743851
+  ],
+  [
+   "Milan",
+   1363093
+  ],
+  [
+   "Naples",
+   901747
+  ],
+  [
+   "Turin",
+   856087
+  ],
+  [
+   "Palerme",
+   624618
+  ],
+  [
+   "Gênes",
+   567362
+  ],
+  [
+   "Bologne",
+   391806
+  ],
+  [
+   "Florence",
+   360603
+  ],
+  [
+   "Bari",
+   315985
+  ],
+  [
+   "Catane",
+   296349
+  ],
+  [
+   "Vérone",
+   255335
+  ],
+  [
+   "Venise",
+   249881
+  ],
+  [
+   "Messine",
+   216103
+  ],
+  [
+   "Padoue",
+   209006
+  ],
+  [
+   "Brescia",
+   202135
+  ],
+  [
+   "Parme",
+   199910
+  ],
+  [
+   "Prato",
+   199569
+  ],
+  [
+   "Trieste",
+   198611
+  ],
+  [
+   "Modène",
+   184553
+  ],
+  [
+   "Tarente",
+   184443
+  ],
+  [
+   "Reggio d'Émilie",
+   173027
+  ],
+  [
+   "Reggio de Calabre",
+   167440
+  ],
+  [
+   "Pérouse",
+   162529
+  ],
+  [
+   "Ravenne",
+   156658
+  ],
+  [
+   "Livourne",
+   152183
+  ],
+  [
+   "Rimini",
+   151025
+  ],
+  [
+   "Cagliari",
+   146692
+  ],
+  [
+   "Foggia",
+   144826
+  ],
+  [
+   "Ferrare",
+   128754
+  ],
+  [
+   "Latina",
+   127208
+  ],
+  [
+   "Giugliano in Campania",
+   125299
+  ],
+  [
+   "Salerne",
+   124968
+  ],
+  [
+   "Monza",
+   124121
+  ],
+  [
+   "Bergame",
+   121108
+  ],
+  [
+   "Sassari",
+   121021
+  ],
+  [
+   "Trente",
+   119820
+  ],
+  [
+   "Pescara",
+   118554
+  ],
+  [
+   "Forlì",
+   118423
+  ],
+  [
+   "Syracuse",
+   115358
+  ],
+  [
+   "Vicence",
+   111140
+  ],
+  [
+   "Bolzano",
+   107189
+  ],
+  [
+   "Terni",
+   106222
+  ],
+  [
+   "Plaisance",
+   104099
+  ],
+  [
+   "Novare",
+   103887
+  ],
+  [
+   "Ancône",
+   100670
+  ],
+  [
+   "Udine",
+   98837
+  ],
+  [
+   "Arezzo",
+   96471
+  ],
+  [
+   "Andria",
+   96394
+  ],
+  [
+   "Cesena",
+   95572
+  ],
+  [
+   "Pesaro",
+   95117
+  ],
+  [
+   "Lecce",
+   94271
+  ],
+  [
+   "Alexandrie",
+   93904
+  ],
+  [
+   "La Spezia",
+   92738
+  ],
+  [
+   "Barletta",
+   91963
+  ],
+  [
+   "Pise",
+   90677
+  ],
+  [
+   "Pistoia",
+   89124
+  ],
+  [
+   "Guidonia Montecelio",
+   89114
+  ],
+  [
+   "Lucques",
+   88393
+  ],
+  [
+   "Trévise",
+   86276
+  ],
+  [
+   "Busto Arsizio",
+   84732
+  ],
+  [
+   "Fiumicino",
+   83596
+  ],
+  [
+   "Côme",
+   83142
+  ],
+  [
+   "Catanzaro",
+   82379
+  ],
+  [
+   "Grosseto",
+   81353
+  ],
+  [
+   "Brindisi",
+   80850
+  ],
+  [
+   "Marsala",
+   79399
+  ],
+  [
+   "Varese",
+   79251
+  ],
+  [
+   "Sesto San Giovanni",
+   79046
+  ],
+  [
+   "Torre del Greco",
+   78600
+  ]
+ ],
+ "noms_francais": [
+  "Roma → Rome",
+  "Milano → Milan",
+  "Napoli → Naples",
+  "Torino → Turin",
+  "Palermo → Palerme",
+  "Genova → Gênes",
+  "Bologna → Bologne",
+  "Firenze → Florence",
+  "Catania → Catane",
+  "Verona → Vérone",
+  "Venezia → Venise",
+  "Messina → Messine",
+  "Padova → Padoue",
+  "Parma → Parme",
+  "Modena → Modène",
+  "Taranto → Tarente",
+  "Reggio nell'Emilia → Reggio d'Émilie",
+  "Reggio di Calabria → Reggio de Calabre",
+  "Perugia → Pérouse",
+  "Ravenna → Ravenne",
+  "Livorno → Livourne",
+  "Ferrara → Ferrare",
+  "Salerno → Salerne",
+  "Bergamo → Bergame",
+  "Trento → Trente",
+  "Siracusa → Syracuse",
+  "Vicenza → Vicence",
+  "Piacenza → Plaisance",
+  "Novara → Novare",
+  "Ancona → Ancône",
+  "Alessandria → Alexandrie",
+  "Pisa → Pise",
+  "Lucca → Lucques",
+  "Treviso → Trévise",
+  "Como → Côme",
+  "Pozzuoli → Pouzzoles",
+  "Ragusa → Raguse",
+  "Caserta → Caserte",
+  "Pavia → Pavie",
+  "Cremona → Crémone",
+  "Viterbo → Viterbe",
+  "Carrara → Carrare",
+  "Savona → Savone",
+  "Cuneo → Coni",
+  "Benevento → Bénévent",
+  "Agrigento → Agrigente",
+  "Siena → Sienne",
+  "Mantova → Mantoue",
+  "Vercelli → Verceil",
+  "Terracina → Terracine",
+  "Biella → Bielle",
+  "Spoleto → Spolète",
+  "Pinerolo → Pignerol",
+  "Aosta → Aoste",
+  "Manduria → Mandurie",
+  "Carmagnola → Carmagnole",
+  "Assisi → Assise",
+  "Tortona → Tortone",
+  "Ventimiglia → Vintimille",
+  "Ivrea → Ivrée",
+  "Savigliano → Savillan",
+  "Cortona → Cortone"
+ ]
+}

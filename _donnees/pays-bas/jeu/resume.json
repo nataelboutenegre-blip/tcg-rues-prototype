@@ -1,0 +1,48 @@
+{
+ "communes": 342,
+ "departements": 12,
+ "population": 18044027,
+ "sans_population": 0,
+ "points_par_commune": 21.4,
+ "contours_mo": 0.13,
+ "plus_gros_fichier_ko": 20,
+ "raretes": {
+  "legendaire": 3,
+  "epique": 10,
+  "rare": 33,
+  "peucommun": 127,
+  "commun": 169
+ },
+ "communes_par_dep_min_max": [
+  6,
+  56
+ ],
+ "deps_petits": [],
+ "photos": 331,
+ "wikidata": 342,
+ "legendaires": [
+  [
+   "Amsterdam",
+   934526
+  ],
+  [
+   "Rotterdam",
+   672960
+  ],
+  [
+   "La Haye",
+   568945
+  ]
+ ],
+ "noms_francais": [
+  "'s-Gravenhage → La Haye",
+  "Groningen → Groningue",
+  "Nijmegen → Nimègue",
+  "'s-Hertogenbosch → Bois-le-Duc",
+  "Leiden → Leyde",
+  "Roermond → Ruremonde",
+  "Den Helder → Le Helder",
+  "Middelburg (Z.) → Middelbourg",
+  "Vlissingen → Flessingue"
+ ]
+}

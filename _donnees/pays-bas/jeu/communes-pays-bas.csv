@@ -1,0 +1,343 @@
+code,nom,departement,region,population,latitude,longitude,tier,rang,nom_officiel,nom_nl,nom_fy,wikidata,article_fr,photo
+NL0014,Groningue,NGR,Pays-Bas du Nord,244441,53.2063,6.5981,epique,6,Groningen,Groningen,Grins,Q892526,Groningue (commune),"Brugstraat, Groningen 1464.jpg"
+NL0034,Almere,NFL,Pays-Bas de l'Est,229574,52.3786,5.2505,epique,8,Almere,Almere,Almere,Q83178,Almere,Skyline Almere.jpg
+NL0037,Stadskanaal,NGR,Pays-Bas du Nord,32038,52.9982,7.0161,commun,179,Stadskanaal,Stadskanaal,Stedskanaal,Q73074,Stadskanaal (commune),"Stadskanaal, Niederlande, Okt 2008.JPG"
+NL0047,Veendam,NGR,Pays-Bas du Nord,27687,53.0868,6.8905,commun,206,Veendam,Veendam,Feandam,Q73065,Veendam,Veendam 106.JPG
+NL0050,Zeewolde,NFL,Pays-Bas de l'Est,24291,52.3398,5.4539,commun,242,Zeewolde,Zeewolde,Seewâld,Q184454,Zeewolde,Overzicht toren van kerkencentrum Open Haven gezien vanaf plein - Zeewolde - 20410313 - RCE.jpg
+NL0059,Achtkarspelen,NFR,Pays-Bas du Nord,28200,53.2127,6.1488,commun,202,Achtkarspelen,Achtkarspelen,Achtkarspelen,Q341024,Achtkarspelen,Surhuizumer Mieden - plaatsnaambordje.jpg
+NL0060,Ameland,NFR,Pays-Bas du Nord,3800,53.4483,5.6638,commun,339,Ameland,Ameland,It Amelân,Q208259,Ameland,Aerial image of Ameland (view from the west).jpg
+NL0072,Harlingen,NFR,Pays-Bas du Nord,16210,53.1764,5.447,commun,303,Harlingen,Harlingen,Harns,Q2536628,Harlingen (commune),"Sint-Michaeltsjerke, Harns.jpg"
+NL0074,Heerenveen,NFR,Pays-Bas du Nord,51863,53.0332,5.899,peucommun,89,Heerenveen,Heerenveen,It Hearrenfean,Q574558,Heerenveen,21169 Heerenveen Crackstate 2.jpg
+NL0080,Leeuwarden,NFR,Pays-Bas du Nord,129973,53.1657,5.7982,rare,21,Leeuwarden,Leeuwarden,Ljouwert,Q2311189,Leeuwarden (commune),Stadhuis Leeuwarden.jpg
+NL0085,Ooststellingwerf,NFR,Pays-Bas du Nord,25925,52.9942,6.3064,commun,225,Ooststellingwerf,Ooststellingwerf,Eaststellingwerf,Q259205,Ooststellingwerf,Opsterlandse-Compagnonsvaart Turfroute Appelscha Stokersverlaat 01.JPG
+NL0086,Opsterland,NFR,Pays-Bas du Nord,30012,53.0196,6.0378,commun,193,Opsterland,Opsterland,Opsterlân,Q840632,Opsterland,Kantongerecht Beetsterzwaag.jpg
+NL0088,Schiermonnikoog,NFR,Pays-Bas du Nord,971,53.4885,6.2102,commun,342,Schiermonnikoog,Schiermonnikoog,Skiermûntseach,Q208011,Schiermonnikoog,Aerial image of Schiermonnikoog (view from the southwest).jpg
+NL0090,Smallingerland,NFR,Pays-Bas du Nord,57084,53.114,6.0751,peucommun,80,Smallingerland,Smallingerland,Smellingerlân,Q507065,Smallingerland,Drachten 041.JPG
+NL0093,Terschelling,NFR,Pays-Bas du Nord,4923,53.3715,5.199,commun,338,Terschelling,Terschelling,Skylge,Q204412,Terschelling,Aerial image of Terschelling (view from the southwest).jpg
+NL0096,Vlieland,NFR,Pays-Bas du Nord,1217,53.2318,4.9162,commun,341,Vlieland,Vlieland,Flylân,Q207851,Vlieland,Aerial image of Vlieland (view from the west).jpg
+NL0098,Weststellingwerf,NFR,Pays-Bas du Nord,26596,52.8729,6.0135,commun,219,Weststellingwerf,Weststellingwerf,Weststellingwerf,Q753913,Weststellingwerf,Gemeentehuis Weststellingwerf.jpg
+NL0106,Assen,NDR,Pays-Bas du Nord,70392,52.9957,6.539,peucommun,56,Assen,Assen,Assen,Q798,Assen,AssenMarkt.JPG
+NL0109,Coevorden,NDR,Pays-Bas du Nord,35860,52.7345,6.7381,peucommun,155,Coevorden,Coevorden,Coevorden,Q60453,Coevorden,Het kasteel en het gemeentehuis - Coevorden - 20410111 - RCE.jpg
+NL0114,Emmen,NDR,Pays-Bas du Nord,109678,52.7461,6.9622,rare,30,Emmen,Emmen,Emmen,Q14641,Emmen (Drenthe),Centrum Emmen.jpg
+NL0118,Hoogeveen,NDR,Pays-Bas du Nord,56906,52.717,6.5233,peucommun,81,Hoogeveen,Hoogeveen,Hoogeveen,Q208012,Hoogeveen,Voormalig kantongerecht Hoogeveen.jpg
+NL0119,Meppel,NDR,Pays-Bas du Nord,36271,52.7082,6.1821,peucommun,151,Meppel,Meppel,Meppel,Q60425,Meppel,"Meppel, de Meppeler toren in straatzicht foto1 2011-05-21 11.58.JPG"
+NL0141,Almelo,NOV,Pays-Bas de l'Est,74776,52.3491,6.6627,peucommun,54,Almelo,Almelo,Almelo,Q988,Almelo,Koornmarkt Almelo.JPG
+NL0147,Borne,NOV,Pays-Bas de l'Est,24741,52.31,6.7469,commun,233,Borne,Borne,Borne,Q9997,Borne (Overijssel),Sint Stephanuskerk Borne.jpg
+NL0148,Dalfsen,NOV,Pays-Bas de l'Est,30047,52.5266,6.2681,commun,192,Dalfsen,Dalfsen,Dalfsen,Q9998,Dalfsen,Dalfsen Skyline.JPG
+NL0150,Deventer,NOV,Pays-Bas de l'Est,104301,52.2737,6.2125,rare,31,Deventer,Deventer,Dimter,Q10001,Deventer,IJsselkade Deventer 2011.jpg
+NL0153,Enschede,NOV,Pays-Bas de l'Est,162317,52.23,6.9015,rare,17,Enschede,Enschede,Ynskedee,Q134486510,,"Langestraat, Enschede, Netherlands - panoramio (1).jpg"
+NL0158,Haaksbergen,NOV,Pays-Bas de l'Est,24225,52.1603,6.7202,commun,244,Haaksbergen,Haaksbergen,Haaksbergen,Q10003,Haaksbergen,Haaksbergen centrum.jpg
+NL0160,Hardenberg,NOV,Pays-Bas de l'Est,63415,52.5858,6.6028,peucommun,67,Hardenberg,Hardenberg,Hardenberg,Q3916626,,
+NL0163,Hellendoorn,NOV,Pays-Bas de l'Est,36213,52.3758,6.4436,peucommun,152,Hellendoorn,Hellendoorn,Hellendoorn,Q10005,Hellendoorn,Hellendoorn.jpg
+NL0164,Hengelo,NOV,Pays-Bas de l'Est,83655,52.2709,6.8007,peucommun,47,Hengelo (O.),Hengelo,Hengelo,Q10006,Hengelo (Overijssel),"Hengelo, de Sint Lambertusbasiliek RM21523 foto3 2013-04-22 14.43.jpg"
+NL0166,Kampen,NOV,Pays-Bas de l'Est,56547,52.5568,5.928,peucommun,83,Kampen,Kampen,Kampen,Q23814173,,20150909 Zicht op Kampen stadsbrug en Nieuwe Toren.jpg
+NL0168,Losser,NOV,Pays-Bas de l'Est,23469,52.3133,6.991,commun,253,Losser,Losser,Losser,Q10015,Losser,Losser Steenfabriek De Werklust.JPG
+NL0171,Noordoostpolder,NFL,Pays-Bas de l'Est,50788,52.7157,5.745,peucommun,94,Noordoostpolder,Noordoostpolder,Noardeastpolder,Q69262,Noordoostpolder,Emmeloord 20041105 2379.jpg
+NL0173,Oldenzaal,NOV,Pays-Bas de l'Est,32021,52.3094,6.9184,commun,180,Oldenzaal,Oldenzaal,Oldenseal,Q10016,Oldenzaal,Stadhuis (townhall) Oldenzaal - panoramio.jpg
+NL0175,Ommen,NOV,Pays-Bas de l'Est,19249,52.5115,6.4185,commun,283,Ommen,Ommen,Ommen,Q10018,Ommen,Ommen.jpg
+NL0177,Raalte,NOV,Pays-Bas de l'Est,38623,52.3616,6.2782,peucommun,142,Raalte,Raalte,Raalte,Q10019,Raalte,Marienheem - RK kerk.JPG
+NL0180,Staphorst,NOV,Pays-Bas de l'Est,17968,52.6349,6.21,commun,290,Staphorst,Staphorst,Staphorst,Q10021,Staphorst,StaphorstGemeentehuis1608.JPG
+NL0183,Tubbergen,NOV,Pays-Bas de l'Est,21507,52.4078,6.7556,commun,267,Tubbergen,Tubbergen,Tubbergen,Q10023,Tubbergen,"2007-09-23 13.02 Tubbergen, monumentaal pand.JPG"
+NL0184,Urk,NFL,Pays-Bas de l'Est,22173,52.6625,5.6265,commun,263,Urk,Urk,Urk,Q273746,Urk (Flevoland),Urk.jpg
+NL0189,Wierden,NOV,Pays-Bas de l'Est,25342,52.3637,6.5557,commun,229,Wierden,Wierden,Wierden,Q10025,Wierden,Gemeentehuis Wierden Voorgevel.jpg
+NL0193,Zwolle,NOV,Pays-Bas de l'Est,133810,52.5089,6.123,rare,19,Zwolle,Zwolle,Swol,Q793,Zwolle,Zicht op Zwolle Centrum.jpg
+NL0197,Aalten,NGE,Pays-Bas de l'Est,27466,51.9288,6.5566,commun,211,Aalten,Aalten,Aalten,Q275909,Aalten,2008-01 aalten hogestraat.jpg
+NL0200,Apeldoorn,NGE,Pays-Bas de l'Est,168551,52.1867,5.947,epique,13,Apeldoorn,Apeldoorn,Apeldoarn,Q101918,Apeldoorn,HetLoo3.JPG
+NL0202,Arnhem,NGE,Pays-Bas de l'Est,169364,51.9915,5.9054,epique,11,Arnhem,Arnhem,Arnhim,Q1310,Arnhem,Arnhem river 2003 01.jpg
+NL0203,Barneveld,NGE,Pays-Bas de l'Est,63152,52.1821,5.6933,peucommun,68,Barneveld,Barneveld,Barneveld,Q164098,Barneveld,"Barneveld, de Oude Kerk RM8614 foto7 2012-03-11 13.54.jpg"
+NL0209,Beuningen,NGE,Pays-Bas de l'Est,26749,51.8664,5.7048,commun,215,Beuningen,Beuningen,Beuningen,Q851244,Beuningen (Gueldre),"Beuningen (Gld, NL) town hall.JPG"
+NL0213,Brummen,NGE,Pays-Bas de l'Est,21394,52.1062,6.1343,commun,268,Brummen,Brummen,Brummen (gemeente),Q843895,Brummen,Brummen marktplein 18 11234.jpg
+NL0214,Buren,NGE,Pays-Bas de l'Est,27978,51.9273,5.3631,commun,204,Buren,Buren,Buren,Q73061,Buren (Gueldre),Panorama Buren.JPG
+NL0216,Culemborg,NGE,Pays-Bas de l'Est,30281,51.9439,5.1869,commun,189,Culemborg,Culemborg,Culemborg,Q816699,Culemborg,Panorama Culemborg.JPG
+NL0221,Doesburg,NGE,Pays-Bas de l'Est,11125,52.0245,6.1483,commun,325,Doesburg,Doesburg,Doesburch,Q165736,Doesburg,"Straatbeeld, hoek Roggestraat - Philip Gastelaarsstraat - Doesburg - 20425395 - RCE.jpg"
+NL0222,Doetinchem,NGE,Pays-Bas de l'Est,60049,51.9496,6.3498,peucommun,74,Doetinchem,Doetinchem,Doetinchem,Q145845,Doetinchem,"Doetinchem, Sint Catharinakerk RM13084 in straatzicht foto7 2012-07-22 14.54.jpg"
+NL0225,Druten,NGE,Pays-Bas de l'Est,19748,51.8705,5.6064,commun,278,Druten,Druten,,Q932142,Druten,"Druten, kerk in straatzicht foto12 2010-08-01 12.19.JPG"
+NL0226,Duiven,NGE,Pays-Bas de l'Est,24942,51.9464,6.0157,commun,232,Duiven,Duiven,,Q613989,Duiven,Duiven panorama.JPG
+NL0228,Ede,NGE,Pays-Bas de l'Est,124214,52.0639,5.6787,rare,24,Ede,Ede,Ede (gemeente),Q26555,Ede (Pays-Bas),Ede 2.jpg
+NL0230,Elburg,NGE,Pays-Bas de l'Est,23903,52.4175,5.8465,commun,247,Elburg,Elburg,Elburch,Q165662,Elburg,Elburg (Nederland) - stadszicht 2008.jpg
+NL0232,Epe,NGE,Pays-Bas de l'Est,33469,52.3341,5.9459,peucommun,166,Epe,Epe,Epe (gemeente),Q238396,Epe (Gueldre),Epebaan.jpg
+NL0233,Ermelo,NGE,Pays-Bas de l'Est,28131,52.2816,5.7077,commun,203,Ermelo,Ermelo,,Q753920,Ermelo (Pays-Bas),Ermelo oude kerk 2008 002.jpg
+NL0243,Harderwijk,NGE,Pays-Bas de l'Est,50042,52.3403,5.6708,peucommun,96,Harderwijk,Harderwijk,Hurderwyk,Q58931,Harderwijk,Harderwijk muziekschool A.jpg
+NL0244,Hattem,NGE,Pays-Bas de l'Est,12745,52.4708,6.0542,commun,318,Hattem,Hattem,,Q58797,Hattem,Hattem 255.JPG
+NL0246,Heerde,NGE,Pays-Bas de l'Est,19305,52.4045,6.0538,commun,281,Heerde,Heerde,,Q615491,Heerde,Heerde2.jpg
+NL0252,Heumen,NGE,Pays-Bas de l'Est,16861,51.7828,5.8442,commun,298,Heumen,Heumen,,Q932155,Heumen,Wipmolen bij Overasselt - Overasselt - 20387691 - RCE.jpg
+NL0262,Lochem,NGE,Pays-Bas de l'Est,34316,52.1877,6.3819,peucommun,162,Lochem,Lochem,,Q932058,Lochem (commune),"2007-04-08 14.17 Lochem, hoek Nieuwstad-Graaf Ottolaan.JPG"
+NL0263,Maasdriel,NGE,Pays-Bas de l'Est,26289,51.7797,5.3164,commun,220,Maasdriel,Maasdriel,,Q904544,Maasdriel,"Netherlands, Maasdriel, Alem (1).JPG"
+NL0267,Nijkerk,NGE,Pays-Bas de l'Est,45720,52.21,5.4707,peucommun,116,Nijkerk,Nijkerk,Nijkerk,Q73226,Nijkerk,Grêft yn Nijkerk 3.JPG
+NL0268,Nimègue,NGE,Pays-Bas de l'Est,189007,51.8416,5.8519,epique,9,Nijmegen,Nijmegen,Nymwegen,Q47887,Nimègue,2009-05-01 in Nijmegen 01.jpg
+NL0269,Oldebroek,NGE,Pays-Bas de l'Est,24417,52.4367,5.9392,commun,240,Oldebroek,Oldebroek,,Q932042,Oldebroek,Overzicht van de molen - Oldebroek - 20420908 - RCE.jpg
+NL0273,Putten,NGE,Pays-Bas de l'Est,24953,52.2439,5.5651,commun,231,Putten,Putten,Putten,Q939948,Putten,Buorren Putten by de tsjerke 1.JPG
+NL0274,Renkum,NGE,Pays-Bas de l'Est,31490,51.991,5.7766,commun,186,Renkum,Renkum,,Q691725,Renkum,Raadhuis Oosterbeek (2005).jpg
+NL0275,Rheden,NGE,Pays-Bas de l'Est,43782,52.0477,6.079,peucommun,129,Rheden,Rheden,Rheden,Q843899,Rheden,"Rheden, monumentale boerderij RM32990 en Dorpskerk RM42087 foto12 2012-03-21 08.15.jpg"
+NL0277,Rozendaal,NGE,Pays-Bas de l'Est,1836,52.0351,5.9624,commun,340,Rozendaal,Rozendaal,,Q372592,Rozendaal,"Achterzijde kasteel, donjon - Rozendaal - 20363889 - RCE.jpg"
+NL0279,Scherpenzeel,NGE,Pays-Bas de l'Est,10539,52.0909,5.5037,commun,326,Scherpenzeel,Scherpenzeel,Skerpenseel,Q939964,Scherpenzeel (Gueldre),Scherpenzeel 't Hooge Huys.JPG
+NL0281,Tiel,NGE,Pays-Bas de l'Est,42575,51.8749,5.4015,peucommun,132,Tiel,Tiel,Tiel,Q73221,Tiel,Tiel City Walls West.JPG
+NL0285,Voorst,NGE,Pays-Bas de l'Est,25567,52.2038,6.1037,commun,228,Voorst,Voorst,Voorst,Q384772,Voorst,De Vecht.jpg
+NL0289,Wageningen,NGE,Pays-Bas de l'Est,42790,51.9727,5.6527,peucommun,131,Wageningen,Wageningen,Wageningen,Q1305,Wageningue,Wageningen old city ruins.JPG
+NL0293,Westervoort,NGE,Pays-Bas de l'Est,15205,51.9562,5.9691,commun,305,Westervoort,Westervoort,,Q524808,Westervoort,"Westervoort, straatzicht foto1 2010-04-12 10.13.JPG"
+NL0294,Winterswijk,NGE,Pays-Bas de l'Est,29232,51.9704,6.7236,commun,199,Winterswijk,Winterswijk,Winterswyk,Q72974,Winterswijk,Stadskantoor winterswijk.jpg
+NL0296,Wijchen,NGE,Pays-Bas de l'Est,41836,51.8078,5.7197,peucommun,133,Wijchen,Wijchen,Wijchen,Q72981,Wijchen,"Kasteel Wijchen 02, vooraanzicht (zuid) met poortgebouw tussen west- en oostvleugel.jpg"
+NL0297,Zaltbommel,NGE,Pays-Bas de l'Est,30412,51.7838,5.1684,commun,188,Zaltbommel,Zaltbommel,Sâltbommel,Q1532373,Zaltbommel,Zaltbommel markt.jpg
+NL0299,Zevenaar,NGE,Pays-Bas de l'Est,45215,51.9017,6.0754,peucommun,121,Zevenaar,Zevenaar,,Q197050,Zevenaar,"2006-09-08 15.54 Lathum, kerk.JPG"
+NL0301,Zutphen,NGE,Pays-Bas de l'Est,49028,52.1353,6.211,peucommun,98,Zutphen,Zutphen,Sutfen (gemeente),Q15858232,,Overzicht van het nieuwe stadhuis - Zutphen - 20346776 - RCE.jpg
+NL0302,Nunspeet,NGE,Pays-Bas de l'Est,29393,52.3399,5.7997,commun,197,Nunspeet,Nunspeet,Nunspeet,Q931997,Nunspeet,Nunspeet 2.jpg
+NL0303,Dronten,NFL,Pays-Bas de l'Est,44856,52.5012,5.6938,peucommun,122,Dronten,Dronten,Dronten,Q328087,Dronten,Row of houses; street in Dronten.JPG
+NL0307,Amersfoort,NUT,Pays-Bas de l'Ouest,163298,52.1713,5.385,rare,15,Amersfoort,Amersfoort,Amersfoart,Q992,Amersfoort,Koppelpoort Amersfoort Cropped.jpg
+NL0308,Baarn,NUT,Pays-Bas de l'Ouest,25184,52.1988,5.2405,commun,230,Baarn,Baarn,Baarn,Q10027,Baarn,Gem-Baarn-OpenTopo.jpg
+NL0310,De Bilt,NUT,Pays-Bas de l'Ouest,43792,52.1382,5.1863,peucommun,128,De Bilt,De Bilt,De Bilt,Q10035,De Bilt,Sandwijck-De Bilt (3).JPG
+NL0312,Bunnik,NUT,Pays-Bas de l'Ouest,16279,52.0373,5.2254,commun,301,Bunnik,Bunnik,Bunnik,Q10032,Bunnik,Bunnik anzicht.jpg
+NL0313,Bunschoten,NUT,Pays-Bas de l'Ouest,22684,52.2374,5.3622,commun,260,Bunschoten,Bunschoten,Bunskoat,Q10034,Bunschoten,De Hoop (Bunschoten) 9.JPG
+NL0317,Eemnes,NUT,Pays-Bas de l'Ouest,9927,52.2522,5.2784,commun,332,Eemnes,Eemnes,Iemnes,Q10037,Eemnes,Zicht op Eemnes3.jpg
+NL0321,Houten,NUT,Pays-Bas de l'Ouest,50945,52.0111,5.1688,peucommun,92,Houten,Houten,Houten,Q10044,Houten,Gemeentehuis NS-station Houten nederland.JPG
+NL0327,Leusden,NUT,Pays-Bas de l'Ouest,31911,52.1327,5.4358,commun,182,Leusden,Leusden,Leusden,Q10046,Leusden,Leusden Stad.JPG
+NL0331,Lopik,NUT,Pays-Bas de l'Ouest,14800,51.9738,4.9018,commun,306,Lopik,Lopik,,Q10047,Lopik,Polsbroek 2.jpg
+NL0335,Montfoort,NUT,Pays-Bas de l'Ouest,13772,52.0438,4.9508,commun,311,Montfoort,Montfoort,,Q10048,Montfoort,Montfoort vogelvlucht 01.JPG
+NL0339,Renswoude,NUT,Pays-Bas de l'Ouest,5782,52.0681,5.5414,commun,337,Renswoude,Renswoude,Renswoude,Q10039,Renswoude,Kasteel Renswoude en onderdelen - 52.JPG
+NL0340,Rhenen,NUT,Pays-Bas de l'Ouest,20392,51.9767,5.587,commun,273,Rhenen,Rhenen,Rhenen,Q10040,Rhenen,Rhenen 9.jpg
+NL0342,Soest,NUT,Pays-Bas de l'Ouest,47999,52.1554,5.297,peucommun,104,Soest,Soest,Soest,Q10041,Soest (Pays-Bas),"Soest, Netherlands - autumn landscape 2015 (22743688092).jpg"
+NL0344,Utrecht,NUT,Pays-Bas de l'Ouest,376757,52.0968,5.0963,epique,4,Utrecht,Utrecht,Utert,Q803,Utrecht,Neude met Domtoren.JPG
+NL0345,Veenendaal,NUT,Pays-Bas de l'Ouest,70352,52.025,5.5528,peucommun,57,Veenendaal,Veenendaal,Veenendaal,Q1840,Veenendaal,Veenendaal winter.jpg
+NL0351,Woudenberg,NUT,Pays-Bas de l'Ouest,14760,52.0875,5.4453,commun,307,Woudenberg,Woudenberg,Wâldenberch,Q10055,Woudenberg,"Woudenberg, raadhuis RM518703 foto8 2012-05-27 13.28.JPG"
+NL0352,Wijk bij Duurstede,NUT,Pays-Bas de l'Ouest,23831,51.9904,5.3218,commun,248,Wijk bij Duurstede,Wijk bij Duurstede,Wyk by Duurstede,Q10053,Wijk bij Duurstede,Wijk bij duurstede 2009.JPG
+NL0353,IJsselstein,NUT,Pays-Bas de l'Ouest,33339,52.0417,5.0134,peucommun,168,IJsselstein,IJsselstein,Iselstein,Q10045,IJsselstein,IJsselstein.IJssel.jpg
+NL0355,Zeist,NUT,Pays-Bas de l'Ouest,66671,52.0986,5.2543,peucommun,63,Zeist,Zeist,Zeist,Q10056,Zeist,Zeist raadhuis A.jpg
+NL0356,Nieuwegein,NUT,Pays-Bas de l'Ouest,66788,52.0303,5.093,peucommun,62,Nieuwegein,Nieuwegein,Nieuwegein,Q10050,Nieuwegein,Amsterdam-Rijnkanaal.JPG
+NL0358,Aalsmeer,NNH,Pays-Bas de l'Ouest,33250,52.2474,4.7405,peucommun,169,Aalsmeer,Aalsmeer,Aalsmear,Q9897,Aalsmeer,"Flight to AMS, Amsterdam Airport Schiphol, Luchthaven Schiphol, Flughafen Amsterdam Schiphol - panoramio.jpg"
+NL0361,Alkmaar,NNH,Pays-Bas de l'Ouest,112896,52.5869,4.8181,rare,28,Alkmaar,Alkmaar,Alkmar,Q972,Alkmaar,Alkmaar Waag door het geboomte.jpg
+NL0362,Amstelveen,NNH,Pays-Bas de l'Ouest,95822,52.2759,4.8497,rare,35,Amstelveen,Amstelveen,Amstelfean,Q9898,Amstelveen,Brug Keizer Karel Park Amstelveen 1.jpg
+NL0363,Amsterdam,NNH,Pays-Bas de l'Ouest,934526,52.374,4.8846,legendaire,1,Amsterdam,Amsterdam,Amsterdam,Q9899,Amsterdam (commune),Stopera 2075.jpg
+NL0373,Bergen,NNH,Pays-Bas de l'Ouest,29722,52.6791,4.6794,commun,195,Bergen (NH.),Bergen,,Q9901,Bergen (Hollande-Septentrionale),BergenRuineKerk.jpg
+NL0375,Beverwijk,NNH,Pays-Bas de l'Ouest,43040,52.4771,4.6798,peucommun,130,Beverwijk,Beverwijk,Beverwyk,Q9905,Beverwijk,Beverwijk Bisschoppelijke Kweekschool.jpg
+NL0376,Blaricum,NNH,Pays-Bas de l'Ouest,12947,52.27,5.2421,commun,317,Blaricum,Blaricum,Blaricum,Q9906,Blaricum,9623 Hervormde kerk Blaricum.jpg
+NL0377,Bloemendaal,NNH,Pays-Bas de l'Ouest,23592,52.4064,4.6061,commun,250,Bloemendaal,Bloemendaal,Blommedaal,Q9908,Bloemendaal,Gemeentehuis Bloemendaal in Overveen.jpg
+NL0383,Castricum,NNH,Pays-Bas de l'Ouest,36618,52.559,4.6703,peucommun,149,Castricum,Castricum,Kastrikum,Q9910,Castricum,Castricum.JPG
+NL0384,Diemen,NNH,Pays-Bas de l'Ouest,33228,52.3305,5.0036,peucommun,170,Diemen,Diemen,Diemen,Q9913,Diemen,"Oud Diemen, 1.jpg"
+NL0385,Edam-Volendam,NNH,Pays-Bas de l'Ouest,37140,52.5524,5.0109,peucommun,146,Edam-Volendam,Edam-Volendam,Edam-Foalendam,Q9917,Edam-Volendam,Volendam 20040902 2231.jpg
+NL0388,Enkhuizen,NNH,Pays-Bas de l'Ouest,18847,52.705,5.2749,commun,287,Enkhuizen,Enkhuizen,Inkhuzen,Q9918,Enkhuizen,
+NL0392,Haarlem,NNH,Pays-Bas de l'Ouest,168743,52.3844,4.6491,epique,12,Haarlem,Haarlem,Haarlim,Q9920,Haarlem,HaarlemGroteMarkt1.JPG
+NL0394,Haarlemmermeer,NNH,Pays-Bas de l'Ouest,165255,52.2883,4.6631,rare,14,Haarlemmermeer,Haarlemmermeer,Haarlimmermar,Q9924,Haarlemmermeer,Haarlemmermeer.JPG
+NL0396,Heemskerk,NNH,Pays-Bas de l'Ouest,39380,52.5137,4.6174,peucommun,139,Heemskerk,Heemskerk,Hiemstsjerk,Q9926,Heemskerk (Hollande-Septentrionale),2013-Heemskerk.jpg
+NL0397,Heemstede,NNH,Pays-Bas de l'Ouest,27638,52.3474,4.6165,commun,207,Heemstede,Heemstede,Hiemstee,Q9928,Heemstede,Heemstede station.jpg
+NL0399,Heiloo,NNH,Pays-Bas de l'Ouest,24341,52.6012,4.7117,commun,241,Heiloo,Heiloo,Heiloo,Q9932,Heiloo,Heiloo.JPG
+NL0400,Le Helder,NNH,Pays-Bas de l'Ouest,56662,52.9235,4.7533,peucommun,82,Den Helder,Den Helder,De Helder,Q9911,Le Helder,NASA 20070501 Den Helder NL.jpg
+NL0402,Hilversum,NNH,Pays-Bas de l'Ouest,94393,52.2129,5.1774,rare,37,Hilversum,Hilversum,Hilfertsom,Q9934,Hilversum,Raadhuis Hilversum2.jpg
+NL0405,Hoorn,NNH,Pays-Bas de l'Ouest,76036,52.6604,5.0804,peucommun,53,Hoorn,Hoorn,Hoarn,Q9938,Hoorn,Stadtansicht Hoorn vom Markermeer (cropped).jpg
+NL0406,Huizen,NNH,Pays-Bas de l'Ouest,41196,52.2976,5.2438,peucommun,134,Huizen,Huizen,Huizen,Q9939,Huizen,Huizen.JPG
+NL0415,Landsmeer,NNH,Pays-Bas de l'Ouest,11745,52.4479,4.9227,commun,322,Landsmeer,Landsmeer,Lânsmar,Q9942,Landsmeer,"Landsmeer, restaurant de Pepermolen en de Nederlands Hervormde kerk RM23823 foto2 2014-05-25 09.38.jpg"
+NL0417,Laren,NNH,Pays-Bas de l'Ouest,11474,52.2485,5.2169,commun,323,Laren (NH.),Laren,Laren,Q9945,Laren (Hollande-Septentrionale),Laren Brink 17juni2006.jpg
+NL0420,Medemblik,NNH,Pays-Bas de l'Ouest,45934,52.7274,5.0901,peucommun,110,Medemblik,Medemblik,Medemblik,Q9947,Medemblik (commune),Wognum-DSB.jpg
+NL0431,Oostzaan,NNH,Pays-Bas de l'Ouest,9733,52.4497,4.8732,commun,333,Oostzaan,Oostzaan,Eastsaan,Q9951,Oostzaan,Church in the center of Oostzaan - panoramio.jpg
+NL0432,Opmeer,NNH,Pays-Bas de l'Ouest,12491,52.7106,4.9514,commun,320,Opmeer,Opmeer,Opmar,Q9952,Opmeer,Spanbroek Kerk.JPG
+NL0437,Ouder-Amstel,NNH,Pays-Bas de l'Ouest,14532,52.2809,4.9113,commun,308,Ouder-Amstel,Ouder-Amstel,Alder-Amstel,Q9953,Ouder-Amstel,Kerkduivendrecht.JPG
+NL0439,Purmerend,NNH,Pays-Bas de l'Ouest,95912,52.5582,4.9189,rare,34,Purmerend,Purmerend,Purmerein (gemeente),Q110423208,Purmerend,"Stadhuis, Purmerend.JPG"
+NL0441,Schagen,NNH,Pays-Bas de l'Ouest,48378,52.7855,4.741,peucommun,102,Schagen,Schagen,Skagen,Q9955,Schagen,KircheSchagen entzerrt.jpg
+NL0448,Texel,NNH,Pays-Bas de l'Ouest,13846,53.0866,4.821,commun,310,Texel,Texel,Tessel,Q9966,Texel (Pays-Bas),Aerial image of Texel (view from the southwest).jpg
+NL0450,Uitgeest,NNH,Pays-Bas de l'Ouest,13427,52.5226,4.7228,commun,314,Uitgeest,Uitgeest,Utgeast,Q9967,Uitgeest,Uitgeest Tweede Broekermolen.jpg
+NL0451,Uithoorn,NNH,Pays-Bas de l'Ouest,32115,52.2433,4.7959,commun,178,Uithoorn,Uithoorn,Uthoarn,Q9969,Uithoorn,
+NL0453,Velsen,NNH,Pays-Bas de l'Ouest,70026,52.4512,4.6306,peucommun,59,Velsen,Velsen,Felsen,Q9970,Velsen,
+NL0473,Zandvoort,NNH,Pays-Bas de l'Ouest,17374,52.3439,4.5348,commun,296,Zandvoort,Zandvoort,Sânfoart,Q9980,Zandvoort,2010-08 toren zandvoort 14.JPG
+NL0479,Zaanstad,NNH,Pays-Bas de l'Ouest,162828,52.4693,4.764,rare,16,Zaanstad,Zaanstad,Saanstêd,Q9978,Zaanstad,Z.Schans.JPG
+NL0482,Alblasserdam,NZH,Pays-Bas de l'Ouest,20242,51.8614,4.6685,commun,275,Alblasserdam,Alblasserdam,Alblasserdam,Q736131,Alblasserdam,Alblas dam.jpg
+NL0484,Alphen aan den Rijn,NZH,Pays-Bas de l'Ouest,115773,52.1139,4.6635,rare,27,Alphen aan den Rijn,Alphen aan den Rijn,Alfen oan de Ryn,Q213246,Alphen-sur-le-Rhin,Aar alphen aan den rijn december 2003.jpg
+NL0489,Barendrecht,NZH,Pays-Bas de l'Ouest,48550,51.8505,4.5413,peucommun,101,Barendrecht,Barendrecht,Barendrecht,Q204239,Barendrecht,Dorpstraat141.jpg
+NL0498,Drechterland,NNH,Pays-Bas de l'Ouest,20476,52.6612,5.1522,commun,272,Drechterland,Drechterland,Drechterlân,Q9915,Drechterland,Schellinkhout.jpg
+NL0502,Capelle aan den IJssel,NZH,Pays-Bas de l'Ouest,68624,51.9405,4.583,peucommun,60,Capelle aan den IJssel,Capelle aan den IJssel,Kapelle oan de Isel,Q734860,Capelle aan den IJssel,Stadsplein Capelle.JPG
+NL0503,Delft,NZH,Pays-Bas de l'Ouest,110173,51.9992,4.3634,rare,29,Delft,Delft,Delft,Q690,Delft,00 0781 Canal in Delft (NL).jpg
+NL0505,Dordrecht,NZH,Pays-Bas de l'Ouest,122796,51.7754,4.6804,rare,25,Dordrecht,Dordrecht,Doardt,Q26421,Dordrecht,"Dordrecht, Grote Kerk foto2 2010-06-27 17.48.JPG"
+NL0512,Gorinchem,NZH,Pays-Bas de l'Ouest,38842,51.8433,4.9611,peucommun,140,Gorinchem,Gorinchem,Garkum,Q244327,Gorinchem,Gorinchem 011.jpg
+NL0513,Gouda,NZH,Pays-Bas de l'Ouest,76514,52.0171,4.6984,peucommun,52,Gouda,Gouda,Gouda,Q84125,Gouda,Gouda vanuit de lucht.jpg
+NL0518,La Haye,NZH,Pays-Bas de l'Ouest,568945,52.0835,4.2982,legendaire,3,'s-Gravenhage,Den Haag,De Haach,Q36600,La Haye,The Hague Montage 2021.png
+NL0523,Hardinxveld-Giessendam,NZH,Pays-Bas de l'Ouest,19123,51.8362,4.827,commun,285,Hardinxveld-Giessendam,Hardinxveld-Giessendam,Hardinxveld-Giessendam,Q953012,Hardinxveld-Giessendam,Hardinxveld-Giessendam Oude kerk (1).jpg
+NL0531,Hendrik-Ido-Ambacht,NZH,Pays-Bas de l'Ouest,32859,51.8404,4.6381,peucommun,173,Hendrik-Ido-Ambacht,Hendrik-Ido-Ambacht,Hendrik-Ido-Ambacht,Q538725,Hendrik-Ido-Ambacht,Overzicht ingangspartij - Hendrik-Ido-Ambacht - 20376663 - RCE.jpg
+NL0532,Stede Broec,NNH,Pays-Bas de l'Ouest,22253,52.7008,5.2231,commun,261,Stede Broec,Stede Broec,Stêde Broec,Q9962,Stede Broec,Broekerhaven - Scheepslift of overhaal cc-by-sa.jpg
+NL0534,Hillegom,NZH,Pays-Bas de l'Ouest,22786,52.2961,4.5766,commun,259,Hillegom,Hillegom,Hillegom,Q932116,Hillegom,Gemeentehuis Hillegom.JPG
+NL0537,Katwijk,NZH,Pays-Bas de l'Ouest,67089,52.1884,4.4213,peucommun,61,Katwijk,Katwijk,Katwijk,Q208764,Katwijk (Hollande-Méridionale),
+NL0542,Krimpen aan den IJssel,NZH,Pays-Bas de l'Ouest,29793,51.9192,4.6146,commun,194,Krimpen aan den IJssel,Krimpen aan den IJssel,Krimpen aan den IJssel,Q739449,Krimpen aan den IJssel,NHKerk.jpg
+NL0546,Leyde,NZH,Pays-Bas de l'Ouest,130638,52.156,4.4894,rare,20,Leiden,Leiden,Leien,Q43631,Leyde,00 1865 Leiden - Netherlands.jpg
+NL0547,Leiderdorp,NZH,Pays-Bas de l'Ouest,27751,52.1625,4.5321,commun,205,Leiderdorp,Leiderdorp,,Q1000817,Leiderdorp,"Netherlands, Zuid-Holland, Leiderdorp, Oude Rijn (1).JPG"
+NL0553,Lisse,NZH,Pays-Bas de l'Ouest,23582,52.2574,4.5461,commun,251,Lisse,Lisse,Lisse,Q332730,Lisse,Lisse Heereweg.jpg
+NL0556,Maassluis,NZH,Pays-Bas de l'Ouest,36436,51.931,4.2371,peucommun,150,Maassluis,Maassluis,Maasslûs,Q497130,Maassluis,"Maassluis, Grote Kerk foto2 2007-03-10 09.33.JPG"
+NL0569,Nieuwkoop,NZH,Pays-Bas de l'Ouest,29521,52.1713,4.7855,commun,196,Nieuwkoop,Nieuwkoop,Nieuwkoop,Q948866,Nieuwkoop,Nieuwkoopseplassen-20040311.jpg
+NL0575,Noordwijk,NZH,Pays-Bas de l'Ouest,45929,52.292,4.505,peucommun,111,Noordwijk,Noordwijk,Noardwyk (Súd-Hollân),Q455464,Noordwijk (Hollande-Méridionale),Noordwijk Promenade 2007.JPG
+NL0579,Oegstgeest,NZH,Pays-Bas de l'Ouest,26058,52.1889,4.4729,commun,222,Oegstgeest,Oegstgeest,Oegstgeest,Q94747,Oegstgeest,Oudenhofmolen Oegstgeest 04.jpg
+NL0589,Oudewater,NUT,Pays-Bas de l'Ouest,10355,52.0293,4.8742,commun,328,Oudewater,Oudewater,Oudewater,Q10051,Oudewater,Oudewater 127.jpg
+NL0590,Papendrecht,NZH,Pays-Bas de l'Ouest,32299,51.8341,4.6868,commun,176,Papendrecht,Papendrecht,Papendrecht,Q934511,Papendrecht,OphaalbruginPapendrecht.JPG
+NL0597,Ridderkerk,NZH,Pays-Bas de l'Ouest,47999,51.869,4.5918,peucommun,105,Ridderkerk,Ridderkerk,Ridderkerk,Q222220,Ridderkerk,Donck.JPG
+NL0599,Rotterdam,NZH,Pays-Bas de l'Ouest,672960,51.9194,4.4772,legendaire,2,Rotterdam,Rotterdam,Rotterdam,Q2680952,,RotterdamMaasNederland.jpg
+NL0603,Rijswijk,NZH,Pays-Bas de l'Ouest,60717,52.0342,4.3252,peucommun,73,Rijswijk (ZH.),Rijswijk,Rijswijk,Q506745,Ryswick,"Netherlands, Rijswijk (S.-Holland), Herenstraat (05).jpg"
+NL0606,Schiedam,NZH,Pays-Bas de l'Ouest,82232,51.9202,4.3886,peucommun,48,Schiedam,Schiedam,Skiedam,Q204709,Schiedam,GraphyArchy - Wikipedia 00343.jpg
+NL0610,Sliedrecht,NZH,Pays-Bas de l'Ouest,26601,51.832,4.7814,commun,218,Sliedrecht,Sliedrecht,Sliedrecht,Q750760,Sliedrecht,Voorgevel met wapensteen boven ingangspartij - Sliedrecht - 20370830 - RCE.jpg
+NL0613,Albrandswaard,NZH,Pays-Bas de l'Ouest,26707,51.8486,4.4521,commun,217,Albrandswaard,Albrandswaard,Albrandswaard,Q934525,Albrandswaard,WLM - RobertsNL - 32473.jpg
+NL0622,Vlaardingen,NZH,Pays-Bas de l'Ouest,77260,51.92,4.3388,peucommun,51,Vlaardingen,Vlaardingen,Flaardingen,Q210007,Flardingue,Vlaardingen Oude haven.jpg
+NL0626,Voorschoten,NZH,Pays-Bas de l'Ouest,25900,52.132,4.4478,commun,226,Voorschoten,Voorschoten,Voorschoten,Q848324,Voorschoten,Voorschoten Starrenburg1.JPG
+NL0627,Waddinxveen,NZH,Pays-Bas de l'Ouest,35031,52.041,4.6311,peucommun,159,Waddinxveen,Waddinxveen,,Q826048,Waddinxveen,200518 Hefbrug Waddinxveen (10).jpg
+NL0629,Wassenaar,NZH,Pays-Bas de l'Ouest,27525,52.1392,4.3756,commun,209,Wassenaar,Wassenaar,Wassenaar,Q505601,Wassenaar,Oud-Wassenaar kasteel.JPG
+NL0632,Woerden,NUT,Pays-Bas de l'Ouest,53976,52.1117,4.9035,peucommun,85,Woerden,Woerden,Woerden,Q5128,Woerden,Martkplein woerden.JPG
+NL0637,Zoetermeer,NZH,Pays-Bas de l'Ouest,129862,52.0609,4.497,rare,22,Zoetermeer,Zoetermeer,Soetermar,Q26432,Zoetermeer,Zoetermeer dorp.jpg
+NL0638,Zoeterwoude,NZH,Pays-Bas de l'Ouest,10141,52.1146,4.5125,commun,330,Zoeterwoude,Zoeterwoude,,Q218259,Zoeterwoude,Overzicht van de achtergevel - Zoeterwoude-dorp - 20426157 - RCE.jpg
+NL0642,Zwijndrecht,NZH,Pays-Bas de l'Ouest,44669,51.8267,4.5804,peucommun,125,Zwijndrecht,Zwijndrecht,Zwijndrecht,Q244692,Zwijndrecht (Pays-Bas),Zwijndrecht kunstwerk beeldengroep.jpg
+NL0654,Borsele,NZE,Pays-Bas de l'Ouest,23125,51.4361,3.824,commun,256,Borsele,Borsele,Borsele,Q10071,Borsele,OvezandeKerkje1.jpg
+NL0664,Goes,NZE,Pays-Bas de l'Ouest,40120,51.5158,3.8198,peucommun,136,Goes,Goes,Goes,Q10072,,Stadskantoor Goes.jpg
+NL0668,West Maas en Waal,NGE,Pays-Bas de l'Est,20594,51.8551,5.5318,commun,271,West Maas en Waal,West Maas en Waal,,Q658081,West Maas en Waal,Boven-Leeuwen Rijksmonument 523086 kerk Past.Schoenmakersstr 2.jpg
+NL0677,Hulst,NZE,Pays-Bas de l'Ouest,27378,51.3065,4.0396,commun,213,Hulst,Hulst,Hulst,Q10073,Hulst (Pays-Bas),HulstRuines.JPG
+NL0678,Kapelle,NZE,Pays-Bas de l'Ouest,13012,51.4873,3.9809,commun,316,Kapelle,Kapelle,Kapelle,Q10074,,Gem-Kapelle-OpenTopo.jpg
+NL0687,Middelbourg,NZE,Pays-Bas de l'Ouest,50152,51.4992,3.6747,peucommun,95,Middelburg (Z.),Middelburg,Middelburch,Q10076,Middelbourg (commune),20040103 Middelburg Stadhuis.jpg
+NL0703,Reimerswaal,NZE,Pays-Bas de l'Ouest,23335,51.4645,4.0347,commun,254,Reimerswaal,Reimerswaal,Reimerswiel,Q10078,Reimerswaal (commune),Krabbendijke.jpg
+NL0715,Terneuzen,NZE,Pays-Bas de l'Ouest,55653,51.275,3.8539,peucommun,84,Terneuzen,Terneuzen,Terneuzen,Q10081,Terneuzen,TerneuzenDeich.JPG
+NL0716,Tholen,NZE,Pays-Bas de l'Ouest,26942,51.5637,4.1631,commun,214,Tholen,Tholen,Toalen,Q10082,Tholen (commune),Tholen 014.jpg
+NL0717,Veere,NZE,Pays-Bas de l'Ouest,21945,51.5272,3.5341,commun,264,Veere,Veere,Feare,Q10083,Veere (commune),Harbor Veere Holland.JPG
+NL0718,Flessingue,NZE,Pays-Bas de l'Ouest,45755,51.46,3.5863,peucommun,115,Vlissingen,Vlissingen,Flissingen,Q10084,Flessingue,Vliss StJacob.jpg
+NL0736,De Ronde Venen,NUT,Pays-Bas de l'Ouest,45921,52.2073,4.9047,peucommun,112,De Ronde Venen,De Ronde Venen,De Rûne Feanen,Q10036,De Ronde Venen,Gem-DeRondeVenen-OpenTopo.jpg
+NL0737,Tytsjerksteradiel,NFR,Pays-Bas du Nord,32821,53.1845,5.9716,commun,174,Tytsjerksteradiel,Tietjerksteradeel,Tytsjerksteradiel,Q840636,Tytsjerksteradiel,BurgumAPR2018-1.jpg
+NL0743,Asten,NNB,Pays-Bas du Sud,17385,51.3748,5.787,commun,295,Asten,Asten,Asten (gemeente),Q9810,Asten (Pays-Bas),"Huize Bartholomeus, Koningsplein 1, Asten.JPG"
+NL0744,Baarle-Nassau,NNB,Pays-Bas du Sud,7205,51.447,4.8666,commun,336,Baarle-Nassau,Baarle-Nassau,Baarle-Nassau,Q9811,Baerle-Nassau,P1020706 copyBaarle-Nassau.jpg
+NL0748,Bergen op Zoom,NNB,Pays-Bas du Sud,70194,51.507,4.282,peucommun,58,Bergen op Zoom,Bergen op Zoom,Bergen op Soom (gemeente),Q9814,,
+NL0753,Best,NNB,Pays-Bas du Sud,31652,51.5157,5.3977,commun,184,Best,Best,Best,Q9816,Best (Pays-Bas),T.T Kapel Best.JPG
+NL0755,Boekel,NNB,Pays-Bas du Sud,11465,51.6062,5.6673,commun,324,Boekel,Boekel,Boekel (gemeente),Q9818,Boucle (commune),Boekel Raadhuis.JPG
+NL0757,Boxtel,NNB,Pays-Bas du Sud,34241,51.5839,5.3073,peucommun,163,Boxtel,Boxtel,Boxtel (gemeente),Q9821,Boxtel,Boxtel - 2011 - panoramio.jpg
+NL0758,Breda,NNB,Pays-Bas du Sud,188779,51.5791,4.7624,epique,10,Breda,Breda,,Q9822,,"Breda, de toren van de Grote of Onze Lieve Vrouwekerk RM10305 vanaf de Grote Markt foto6 2014-12-28 10.39.jpg"
+NL0762,Deurne,NNB,Pays-Bas du Sud,33387,51.4505,5.8239,peucommun,167,Deurne,Deurne,Deurne (gemeente),Q9828,Deurne (Pays-Bas),HAAGEIND DEURNE klein kasteel DSC4657 140913.JPG
+NL0765,Pekela,NGR,Pays-Bas du Nord,12459,53.0597,6.9593,commun,321,Pekela,Pekela,Pekela,Q932077,Pekela,Pekela Villa Elsa 03.JPG
+NL0766,Dongen,NNB,Pays-Bas du Sud,27495,51.6312,4.9728,commun,210,Dongen,Dongen,Dongen (gemeente),Q9829,Dongen,Dongen P1040613.JPG
+NL0770,Eersel,NNB,Pays-Bas du Sud,20389,51.3602,5.3098,commun,274,Eersel,Eersel,Eersel (gemeente),Q9831,Eersel (commune),Gemeentehuis Eersel.jpg
+NL0772,Eindhoven,NNB,Pays-Bas du Sud,249035,51.4508,5.4673,epique,5,Eindhoven,Eindhoven,Eindhoven,Q9832,Eindhoven,Centrum Eindhoven.jpg
+NL0777,Etten-Leur,NNB,Pays-Bas du Sud,45457,51.5702,4.6561,peucommun,119,Etten-Leur,Etten-Leur,Etten-Leur,Q9833,Etten-Leur,Etten-leur 008.jpg
+NL0779,Geertruidenberg,NNB,Pays-Bas du Sud,21944,51.6969,4.8934,commun,265,Geertruidenberg,Geertruidenberg,Geertruidenberg (gemeente),Q9834,Mont-Sainte-Gertrude,"Overzicht markt met kerk op de achtergrond, vanaf toren - Geertruidenberg - 20348779 - RCE.jpg"
+NL0784,Gilze en Rijen,NNB,Pays-Bas du Sud,28531,51.5556,4.9123,commun,200,Gilze en Rijen,Gilze en Rijen,,Q9837,Gilze en Rijen,"Gilze, de Sint Petrus Bandenkerk in straatzicht positie2 GM0784WN005 foto7 2015-06-17 16.08.jpg"
+NL0785,Goirle,NNB,Pays-Bas du Sud,24468,51.5039,5.0218,commun,239,Goirle,Goirle,Goirle (gemeente),Q9838,Goirle,De Hovel.JPG
+NL0794,Helmond,NNB,Pays-Bas du Sud,96551,51.4771,5.6919,rare,33,Helmond,Helmond,Helmond,Q9844,Helmond,Kubuswoningen Speelhuisplein Helmond.jpg
+NL0796,Bois-le-Duc,NNB,Pays-Bas du Sud,161530,51.7073,5.3288,rare,18,'s-Hertogenbosch,'s-Hertogenbosch,De Bosk,Q9807,,"SHertogenbosch, straatzicht Smalle Haven-de Gruijterpassage foto3 2011-06-18 18.22.JPG"
+NL0797,Heusden,NNB,Pays-Bas du Sud,46365,51.7017,5.1462,peucommun,109,Heusden,Heusden,Heusden,Q9845,Heusden (commune),Gem-Heusden-OpenTopo.jpg
+NL0798,Hilvarenbeek,NNB,Pays-Bas du Sud,16149,51.4762,5.1332,commun,304,Hilvarenbeek,Hilvarenbeek,Hilvarenbeek (gemeente),Q9846,Hilvarenbeek,Hilvarenbeek - St. Sebastiaanstraat 4 - Bierbrouwerij de Roos (1).jpg
+NL0809,Loon op Zand,NNB,Pays-Bas du Sud,24151,51.642,5.0741,commun,245,Loon op Zand,Loon op Zand,Loon op Zand,Q9850,Loon op Zand,Kaatsheuvel molen De Eendragt.jpg
+NL0820,"Nuenen, Gerwen en Nederwetten",NNB,Pays-Bas du Sud,24290,51.4751,5.5548,commun,243,"Nuenen, Gerwen en Nederwetten","Nuenen, Gerwen en Nederwetten",,Q9855,"Nuenen, Gerwen en Nederwetten",Nuenen molen De-Roosdonck A.jpg
+NL0823,Oirschot,NNB,Pays-Bas du Sud,19536,51.502,5.2962,commun,279,Oirschot,Oirschot,Oirschot (gemeente),Q9856,Oirschot,"2007-09-16 11.19 Oirschot, voormalig stadhuis.JPG"
+NL0824,Oisterwijk,NNB,Pays-Bas du Sud,33108,51.5589,5.2046,peucommun,171,Oisterwijk,Oisterwijk,Oisterwijk (gemeente),Q9857,Oisterwijk,Oisterwijk P1040917.JPG
+NL0826,Oosterhout,NNB,Pays-Bas du Sud,58380,51.6371,4.8741,peucommun,77,Oosterhout,Oosterhout,Oosterhout (gemeente),Q9858,Oosterhout (Brabant-Septentrional),Oosterhout markt.jpg
+NL0828,Oss,NNB,Pays-Bas du Sud,95239,51.7797,5.4995,rare,36,Oss,Oss,Oss,Q9859,Oss,Burchtplein Oss.jpg
+NL0840,Rucphen,NNB,Pays-Bas du Sud,23995,51.5168,4.5479,commun,246,Rucphen,Rucphen,,Q9862,Rucphen,Rucphen P1060906.JPG
+NL0845,Sint-Michielsgestel,NNB,Pays-Bas du Sud,30176,51.6421,5.3512,commun,190,Sint-Michielsgestel,Sint-Michielsgestel,Sint-Michielsgestel,Q9866,Saint-Michel-Gestel,"Sint Michielsgestel, stadhuis foto8 2010-04-10 17.13.JPG"
+NL0847,Someren,NNB,Pays-Bas du Sud,20200,51.3636,5.6974,commun,276,Someren,Someren,Someren (gemeente),Q9868,Someren,Molen Den Evert 24-09-2011.jpg
+NL0848,Son en Breugel,NNB,Pays-Bas du Sud,18131,51.5184,5.476,commun,289,Son en Breugel,Son en Breugel,Son en Breugel,Q9869,Son en Breugel,Son Dommelstraat 12.jpg
+NL0851,Steenbergen,NNB,Pays-Bas du Sud,24567,51.5986,4.3647,commun,237,Steenbergen,Steenbergen,Stienbergen (gemeente),Q9870,Steenbergen,Steenbergen - Aerial photograph.jpg
+NL0852,Waterland,NNH,Pays-Bas de l'Ouest,17556,52.4571,5.0065,commun,293,Waterland,Waterland,Wetterlân,Q9971,Waterland (commune),Monnickendam beffroi.jpg
+NL0855,Tilburg,NNB,Pays-Bas du Sud,230357,51.5736,5.0926,epique,7,Tilburg,Tilburg,Tilburch,Q26430,Tilbourg,Tilburg kerk.jpg
+NL0858,Valkenswaard,NNB,Pays-Bas du Sud,31955,51.3121,5.4569,commun,181,Valkenswaard,Valkenswaard,Valkenswaard (gemeente),Q9873,Valkenswaard,Valkenswaard - Markt 53 St. Nicolaaskerk.JPG
+NL0861,Veldhoven,NNB,Pays-Bas du Sud,47601,51.4069,5.399,peucommun,107,Veldhoven,Veldhoven,Veldhoven,Q9875,Veldhoven,"Veldhoven, kerk2 foto3 2008-09-28 12.13.JPG"
+NL0865,Vught,NNB,Pays-Bas du Sud,33010,51.6519,5.2709,peucommun,172,Vught,Vught,Vught,Q9876,Vught,"Vught, kerk1 foto4 2011-05-30 13.35.JPG"
+NL0866,Waalre,NNB,Pays-Bas du Sud,17898,51.386,5.4429,commun,291,Waalre,Waalre,Waalre (gemeente),Q9877,Waalre,Monument 513720 Hoogstraat 6-8 Waalre.jpg
+NL0867,Waalwijk,NNB,Pays-Bas du Sud,51241,51.6927,4.9705,peucommun,91,Waalwijk,Waalwijk,Waalwijk,Q745038,Waalwijk,Overzicht rechter zijgevels met plein en rechts de Rooms katholieke kerk Jan de Doper - Waalwijk - 20350034 - RCE.jpg
+NL0873,Woensdrecht,NNB,Pays-Bas du Sud,22194,51.4186,4.3418,commun,262,Woensdrecht,Woensdrecht,,Q9881,Woensdrecht,Brabantse Wal - Woensdrecht.jpg
+NL0879,Zundert,NNB,Pays-Bas du Sud,22809,51.4702,4.6315,commun,258,Zundert,Zundert,Zundert (gemeente),Q9883,Zundert,P1040705 copyGemeentehuis Zundert.jpg
+NL0880,Wormerland,NNH,Pays-Bas de l'Ouest,16421,52.4965,4.8614,commun,300,Wormerland,Wormerland,Wormerlân,Q9976,Wormerland,Meadows Wormer.jpg
+NL0882,Landgraaf,NLI,Pays-Bas du Sud,36839,50.9019,6.019,peucommun,148,Landgraaf,Landgraaf,,Q9795,Landgraaf,Pinkpop.JPG
+NL0888,Beek,NLI,Pays-Bas du Sud,16251,50.935,5.8125,commun,302,Beek (L.),Beek,Beek,Q9806,Beek (Limbourg néerlandais),MaastrichtAachenAirportTerminal.JPG
+NL0889,Beesel,NLI,Pays-Bas du Sud,13524,51.2691,6.0737,commun,313,Beesel,Beesel,,Q9805,Beesel,Kerkbeesel.jpg
+NL0893,Bergen,NLI,Pays-Bas du Sud,13062,51.6271,6.0585,commun,315,Bergen (L.),Bergen,,Q9804,Bergen (Limbourg néerlandais),Kasteel Well Photo.jpg
+NL0899,Brunssum,NLI,Pays-Bas du Sud,27534,50.9444,5.9782,commun,208,Brunssum,Brunssum,,Q9803,Brunssum,Brunssummerheideoverview.jpg
+NL0907,Gennep,NLI,Pays-Bas du Sud,17785,51.7008,5.993,commun,292,Gennep,Gennep,,Q9800,Gennep,Gennep vanuit toren.jpg
+NL0917,Heerlen,NLI,Pays-Bas du Sud,87522,50.902,5.9661,rare,44,Heerlen,Heerlen,Heerlen,Q9799,Heerlen,Glaspaleis musicschool.jpg
+NL0928,Kerkrade,NLI,Pays-Bas du Sud,45490,50.8727,6.0573,peucommun,118,Kerkrade,Kerkrade,Kerkrade,Q9796,Kerkrade,Hopel2.jpg
+NL0935,Maastricht,NLI,Pays-Bas du Sud,125563,50.8521,5.6985,rare,23,Maastricht,Maastricht,Maastricht,Q1309,Maastricht,00 6191 Maastricht - Niederlande.jpg
+NL0938,Meerssen,NLI,Pays-Bas du Sud,18460,50.9043,5.7481,commun,288,Meerssen,Meerssen,Meerssen (gemeente),Q9772,,Basiliek van Meerssen.jpg
+NL0944,Mook en Middelaar,NLI,Pays-Bas du Sud,8102,51.7414,5.9008,commun,334,Mook en Middelaar,Mook en Middelaar,,Q9791,Mook en Middelaar,Mookatmeuse-1.jpg
+NL0946,Nederweert,NLI,Pays-Bas du Sud,17512,51.2927,5.7924,commun,294,Nederweert,Nederweert,,Q9789,Nederweert,Weerterbos ven.jpg
+NL0957,Ruremonde,NLI,Pays-Bas du Sud,61210,51.2018,6.0214,peucommun,71,Roermond,Roermond,,Q8167972,,Hochwasser auf Maas und Rur in Roermond.jpg
+NL0965,Simpelveld,NLI,Pays-Bas du Sud,10270,50.8254,5.9903,commun,329,Simpelveld,Simpelveld,Simpelveld,Q9769,Simpelveld,"Simpelveld, aerial view.JPG"
+NL0971,Stein,NLI,Pays-Bas du Sud,24653,50.9702,5.7638,commun,236,Stein (L.),Stein,,Q9780,Stein (Limbourg néerlandais),Gemeentehuis Stein.jpg
+NL0981,Vaals,NLI,Pays-Bas du Sud,10007,50.7809,5.9704,commun,331,Vaals,Vaals,Faals,Q9768,Vaals,Vaals uitzicht.JPG
+NL0983,Venlo,NLI,Pays-Bas du Sud,103984,51.3751,6.1745,rare,32,Venlo,Venlo,Fenlo,Q9777,Venlo,"De Parade, Venlo (Limburg, NL)IMG 4869.JPG"
+NL0984,Venray,NLI,Pays-Bas du Sud,44807,51.5037,5.9092,peucommun,123,Venray,Venray,,Q9775,Venray,Merselojohanneskerk.jpg
+NL0986,Voerendaal,NLI,Pays-Bas du Sud,12583,50.8737,5.9172,commun,319,Voerendaal,Voerendaal,,Q9770,Voerendaal,Klummewkped05.jpg
+NL0988,Weert,NLI,Pays-Bas du Sud,51355,51.2323,5.7058,peucommun,90,Weert,Weert,Weart,Q9774,Weert (Pays-Bas),Toren Martinuskerk - Weert (29022792687).jpg
+NL0994,Valkenburg aan de Geul,NLI,Pays-Bas du Sud,16464,50.857,5.8421,commun,299,Valkenburg aan de Geul,Valkenburg aan de Geul,Falkenburch oan de Geul,Q9771,Fauquemont-sur-Gueule,Gemeentehuis Valkenburg aan de Geul.JPG
+NL0995,Lelystad,NFL,Pays-Bas de l'Est,84713,52.4847,5.4993,rare,45,Lelystad,Lelystad,Lelystêd,Q166065,Lelystad,
+NL1507,Horst aan de Maas,NLI,Pays-Bas du Sud,44242,51.429,6.007,peucommun,126,Horst aan de Maas,Horst aan de Maas,,Q9797,Horst aan de Maas,Grubbenvorst1.jpg
+NL1509,Oude IJsselstreek,NGE,Pays-Bas de l'Est,39499,51.9148,6.4256,peucommun,138,Oude IJsselstreek,Oude IJsselstreek,Alde Iselstreek,Q932031,Oude IJsselstreek,2024-10-11 Gemeentehuis Oude IJsselstreek.jpg
+NL1525,Teylingen,NZH,Pays-Bas de l'Ouest,38411,52.2093,4.5183,peucommun,143,Teylingen,Teylingen,Teylingen,Q1368003,Teylingen,"Netherlands, Kagerplassen, Zijp (2).JPG"
+NL1581,Utrechtse Heuvelrug,NUT,Pays-Bas de l'Ouest,50945,52.0401,5.3878,peucommun,93,Utrechtse Heuvelrug,Utrechtse Heuvelrug,Utertske Heuvelrêch,Q10043,Utrechtse Heuvelrug (commune),Utrechtse Heuvelrug bij Amerongen.jpg
+NL1586,Oost Gelre,NGE,Pays-Bas de l'Est,30048,52.0081,6.6143,commun,191,Oost Gelre,Oost Gelre,,Q1147580,Oost Gelre,Overzicht voorgevel vanaf de Markt - Groenlo - 20333101 - RCE.jpg
+NL1598,Koggenland,NNH,Pays-Bas de l'Ouest,23821,52.6376,4.9819,commun,249,Koggenland,Koggenland,Koggelân,Q9940,Koggenland,Schermerhorn mölle.jpg
+NL1621,Lansingerland,NZH,Pays-Bas de l'Ouest,66064,51.9984,4.5131,peucommun,65,Lansingerland,Lansingerland,,Q1144739,Lansingerland,Berkel en Roderijs 20050928 40331.jpg
+NL1640,Leudal,NLI,Pays-Bas du Sud,36108,51.2534,5.9364,peucommun,153,Leudal,Leudal,,Q9793,Leudal,Leubeek.jpg
+NL1641,Maasgouw,NLI,Pays-Bas du Sud,24502,51.1652,5.8912,commun,238,Maasgouw,Maasgouw,,Q9792,Maasgouw,"Maasbracht, stadszicht bij Julianakanaal 2007-09-22 17.10.JPG"
+NL1652,Gemert-Bakel,NNB,Pays-Bas du Sud,31541,51.5409,5.7622,commun,185,Gemert-Bakel,Gemert-Bakel,Gemert-Bakel,Q9836,Gemert-Bakel,Klotterpeel 1.jpg
+NL1655,Halderberge,NNB,Pays-Bas du Sud,31347,51.5909,4.5616,commun,187,Halderberge,Halderberge,Halderberge,Q9841,Halderberge,Oudenbosch Basilica04.JPG
+NL1658,Heeze-Leende,NNB,Pays-Bas du Sud,17075,51.3733,5.5999,commun,297,Heeze-Leende,Heeze-Leende,Heeze-Leende,Q9843,Heeze-Leende,Heeze.jpg
+NL1659,Laarbeek,NNB,Pays-Bas du Sud,23324,51.5329,5.5821,commun,255,Laarbeek,Laarbeek,Laarbeek,Q9848,Laarbeek,Overzicht linker zijgevel met hoektorens en gedeelte achtergevel - Aarle-Rixtel - 20348807 - RCE.jpg
+NL1667,Reusel-De Mierden,NNB,Pays-Bas du Sud,13653,51.386,5.1518,commun,312,Reusel-De Mierden,Reusel-De Mierden,Reusel-De Mierden,Q9860,Reusel-De Mierden,Lage Mierde Stephanuskerk.JPG
+NL1669,Roerdalen,NLI,Pays-Bas du Sud,20836,51.1324,6.0426,commun,270,Roerdalen,Roerdalen,,Q9784,Roerdalen,Kolleg St.Ludwig Detail.jpg
+NL1674,Roosendaal,NNB,Pays-Bas du Sud,77721,51.5063,4.4134,peucommun,50,Roosendaal,Roosendaal,Roosendaal (gemeente),Q9861,,"Zicht op de kerk met toegangsportaal, ligging ten opzichte van gemeentehuis - Roosendaal - 20535297 - RCE.jpg"
+NL1676,Schouwen-Duiveland,NZE,Pays-Bas de l'Ouest,34412,51.6822,3.9261,peucommun,161,Schouwen-Duiveland,Schouwen-Duiveland,Skouwen-Duvelân,Q10079,Schouwen-Duiveland,
+NL1680,Aa en Hunze,NDR,Pays-Bas du Nord,25935,53.0235,6.7716,commun,224,Aa en Hunze,Aa en Hunze,Aa en Hunze,Q300665,Aa en Hunze,20140429 Drentsche Aa bij bruggetje ten-zuiden van Schipborg.jpg
+NL1681,Borger-Odoorn,NDR,Pays-Bas du Nord,26049,52.8984,6.8519,commun,223,Borger-Odoorn,Borger-Odoorn,Borger-Odoorn,Q835118,Borger-Odoorn,Zuiderdiep291 Tweede Exloermond.jpg
+NL1690,De Wolden,NDR,Pays-Bas du Nord,24672,52.7246,6.3495,commun,234,De Wolden,De Wolden,De Wolden,Q835108,De Wolden,Boerderij Commissieweg de Wijk.jpg
+NL1695,Noord-Beveland,NZE,Pays-Bas de l'Ouest,8046,51.5773,3.8049,commun,335,Noord-Beveland,Noord-Beveland,Noard-Bevelân,Q10077,Beveland-du-Nord,Noord-Beveland.jpg
+NL1696,Wijdemeren,NNH,Pays-Bas de l'Ouest,24670,52.2145,5.0893,commun,235,Wijdemeren,Wijdemeren,Widemarren,Q9975,Wijdemeren,Flying over Netherlands (Unsplash).jpg
+NL1699,Noordenveld,NDR,Pays-Bas du Nord,31751,53.0604,6.4345,commun,183,Noordenveld,Noordenveld,Noardenfjild,Q835083,Noordenveld,Veenhuizen Oude Gracht 12-16.jpg
+NL1700,Twenterand,NOV,Pays-Bas de l'Est,34113,52.4336,6.6356,peucommun,164,Twenterand,Twenterand,Twinterâne,Q10024,Twenterand,0044 Vriezenveen.JPG
+NL1701,Westerveld,NDR,Pays-Bas du Nord,19983,52.8404,6.2556,commun,277,Westerveld,Westerveld,Westerfjild,Q747920,Westerveld (commune),P1020102Dorpsstraat Havelte.JPG
+NL1705,Lingewaard,NGE,Pays-Bas de l'Est,47684,51.9126,5.9354,peucommun,106,Lingewaard,Lingewaard,,Q952939,Lingewaard,"Huissen (Lingewaard) gemeentehuis, voormalig kloostercomplex.JPG"
+NL1706,Cranendonck,NNB,Pays-Bas du Sud,21665,51.2868,5.5884,commun,266,Cranendonck,Cranendonck,Cranendonck,Q9823,Cranendonck,Budel - Markt 1 Voormalig schepenhuis.JPG
+NL1708,Steenwijkerland,NOV,Pays-Bas de l'Est,45716,52.7329,6.0397,peucommun,117,Steenwijkerland,Steenwijkerland,Stienwikerlân,Q10022,Steenwijkerland,Steenwijk Rams woerthe.JPG
+NL1709,Moerdijk,NNB,Pays-Bas du Sud,38273,51.6693,4.6311,peucommun,144,Moerdijk,Moerdijk,Moerdijk (gemeente),Q9854,Moerdijk,NL Moerdijk municipality Zevenbergen city IMG 2832.JPG
+NL1711,Echt-Susteren,NLI,Pays-Bas du Sud,32269,51.0968,5.8899,commun,177,Echt-Susteren,Echt-Susteren,,Q9802,Echt-Susteren,Bolleberg Maria-Hoop.jpg
+NL1714,Sluis,NZE,Pays-Bas de l'Ouest,23094,51.3207,3.4543,commun,257,Sluis,Sluis,Slûs (gemeente),Q10080,L'Écluse (commune),Sluis view.jpg
+NL1719,Drimmelen,NNB,Pays-Bas du Sud,28295,51.7104,4.7772,commun,201,Drimmelen,Drimmelen,Drimmelen (gemeente),Q9830,Drimmelen,Made 20050928 39981.JPG
+NL1721,Bernheze,NNB,Pays-Bas du Sud,32606,51.676,5.5221,commun,175,Bernheze,Bernheze,Bernheze,Q9815,Bernheze,Overzicht van kasteel Heeswijk gezien vanaf het gazon - Heeswijk-Dinther - 20420286 - RCE.jpg
+NL1723,Alphen-Chaam,NNB,Pays-Bas du Sud,10539,51.4881,4.9555,commun,327,Alphen-Chaam,Alphen-Chaam,Alfen-Chaam,Q9809,Alphen-Chaam,Chaam - Aerial photograph.jpg
+NL1724,Bergeijk,NNB,Pays-Bas du Sud,19263,51.3065,5.3596,commun,282,Bergeijk,Bergeijk,,Q9812,Bergeijk (commune),Bergeijk Gemeentehuis.jpg
+NL1728,Bladel,NNB,Pays-Bas du Sud,21006,51.3541,5.2348,commun,269,Bladel,Bladel,Bladel (gemeente),Q9817,Bladel (commune),"Bladel, de Sint Petrus Bandenkerk foto102012-09-16 12.01.jpg"
+NL1729,Gulpen-Wittem,NLI,Pays-Bas du Sud,14017,50.8058,5.9053,commun,309,Gulpen-Wittem,Gulpen-Wittem,,Q9767,Gulpen-Wittem,Neubourg-004.jpg
+NL1730,Tynaarlo,NDR,Pays-Bas du Nord,35011,53.104,6.5734,peucommun,160,Tynaarlo,Tynaarlo,Tynaarlo,Q840457,Tynaarlo (commune),Hunebed D6 bij Tynaarlo.jpg
+NL1731,Midden-Drenthe,NDR,Pays-Bas du Nord,34021,52.845,6.5587,peucommun,165,Midden-Drenthe,Midden-Drenthe,Midden-Drinte,Q835125,Midden-Drenthe,Linthorst Homankanaal.jpg
+NL1734,Overbetuwe,NGE,Pays-Bas de l'Est,48945,51.9196,5.7954,peucommun,99,Overbetuwe,Overbetuwe,,Q600871,Overbetuwe,Elst (Overbetuwe) gemeentehuis.JPG
+NL1735,Hof van Twente,NOV,Pays-Bas de l'Est,35660,52.2318,6.5308,peucommun,157,Hof van Twente,Hof van Twente,Hof van Twente,Q9996,Hof van Twente,Hof van Twente gemeentehuis.jpg
+NL1740,Neder-Betuwe,NGE,Pays-Bas de l'Est,25781,51.9239,5.5909,commun,227,Neder-Betuwe,Neder-Betuwe,,Q952997,Neder-Betuwe,Sunset at the river Waal near Ochten - the Netherlands.jpg
+NL1742,Rijssen-Holten,NOV,Pays-Bas de l'Est,38836,52.2848,6.4087,peucommun,141,Rijssen-Holten,Rijssen-Holten,Rijssen-Holten,Q10020,Rijssen-Holten,Pelmolen Rijssen.jpg
+NL1771,Geldrop-Mierlo,NNB,Pays-Bas du Sud,40754,51.4362,5.5893,peucommun,135,Geldrop-Mierlo,Geldrop-Mierlo,Geldrop-Mierlo,Q9835,Geldrop-Mierlo,Centrum Geldrop P1060754.JPG
+NL1773,Olst-Wijhe,NOV,Pays-Bas de l'Est,19003,52.3483,6.1501,commun,286,Olst-Wijhe,Olst-Wijhe,Olst-Wijhe,Q10017,Olst-Wijhe,Uiterwaarden olst.JPG
+NL1774,Dinkelland,NOV,Pays-Bas de l'Est,26728,52.3834,6.9162,commun,216,Dinkelland,Dinkelland,Dinkellân,Q9999,Dinkelland,Huis te Breckelenkamp.jpg
+NL1783,Westland,NZH,Pays-Bas de l'Ouest,116916,51.9928,4.2201,rare,26,Westland,Westland,Westlân (gemeente),Q26556,Westland (commune),
+NL1842,Midden-Delfland,NZH,Pays-Bas de l'Ouest,19423,51.9625,4.3165,commun,280,Midden-Delfland,Midden-Delfland,,Q952206,Midden-Delfland,De Zweth (Netherlands) 2.JPG
+NL1859,Berkelland,NGE,Pays-Bas de l'Est,43917,52.1098,6.5574,peucommun,127,Berkelland,Berkelland,Berkelland,Q47104,Berkelland,"Borculo, Joriskerk foto7 2010-07-18 18.03.JPG"
+NL1876,Bronckhorst,NGE,Pays-Bas de l'Est,36012,52.0636,6.3316,peucommun,154,Bronckhorst,Bronckhorst,Bronckhorst,Q747999,Bronckhorst,"2006-09-06 17.40 Vorden, kasteel Vorden foto3.JPG"
+NL1883,Sittard-Geleen,NLI,Pays-Bas du Sud,92491,50.999,5.8277,rare,39,Sittard-Geleen,Sittard-Geleen,,Q9781,Sittard-Geleen,"Sittard, monumentale panden op centraal plein foto1 2007-07-15 10.45.JPG"
+NL1884,Kaag en Braassem,NZH,Pays-Bas de l'Ouest,29316,52.1927,4.6565,commun,198,Kaag en Braassem,Kaag en Braassem,,Q1348471,Kaag en Braassem,Kaag eiland.jpg
+NL1891,Dantumadiel,NFR,Pays-Bas du Nord,19137,53.2686,5.9791,commun,284,Dantumadiel,Dantumadeel,Dantumadiel,Q389213,Dantumadiel,Alexanderkerk van Rinsumageest.jpg
+NL1892,Zuidplas,NZH,Pays-Bas de l'Ouest,48726,52.0134,4.5814,peucommun,100,Zuidplas,Zuidplas,,Q228673,Zuidplas,Nieuwerkerk aan den IJssel - Windlust vanaf de dijk.jpg
+NL1894,Peel en Maas,NLI,Pays-Bas du Sud,45881,51.3296,6.0197,peucommun,113,Peel en Maas,Peel en Maas,,Q9785,Peel en Maas,"Rooms-katholieke parochiekerk, Maasbree foto2 2008-07-24 11.26.jpg"
+NL1895,Oldambt,NGR,Pays-Bas du Nord,39586,53.1859,7.0122,peucommun,137,Oldambt,Oldambt,Oldambt,Q1347872,Oldambt (commune),LocatieOldambt.png
+NL1896,Zwartewaterland,NOV,Pays-Bas de l'Est,23507,52.6076,6.053,commun,252,Zwartewaterland,Zwartewaterland,Swartewetterlân,Q10026,Zwartewaterland,"Zwarte-Water, haveningang Genemuiden.JPG"
+NL1900,Súdwest-Fryslân,NFR,Pays-Bas du Nord,90534,53.0356,5.5092,rare,42,Súdwest-Fryslân,Súdwest-Fryslân,Súdwest-Fryslân,Q1473276,Súdwest-Fryslân,Sneek 20040902 2218.jpg
+NL1901,Bodegraven-Reeuwijk,NZH,Pays-Bas de l'Ouest,37209,52.0639,4.7724,peucommun,145,Bodegraven-Reeuwijk,Bodegraven-Reeuwijk,,Q889423,Bodegraven-Reeuwijk,Bodegraven kerk.jpg
+NL1903,Eijsden-Margraten,NLI,Pays-Bas du Sud,26181,50.8149,5.7891,commun,221,Eijsden-Margraten,Eijsden-Margraten,,Q9766,Eijsden-Margraten,Eijsden-Diepstraat 57.JPG
+NL1904,Stichtse Vecht,NUT,Pays-Bas de l'Ouest,66130,52.1812,5.0015,peucommun,64,Stichtse Vecht,Stichtse Vecht,Stichtske Fecht,Q10042,Stichtse Vecht,Maarssen 61.JPG
+NL1911,Hollands Kroon,NNH,Pays-Bas de l'Ouest,49982,52.8414,5.0003,peucommun,97,Hollands Kroon,Hollands Kroon,Hollâns Kroan,Q9936,Hollands Kroon,Anna Paulowna -Kleine Sluis.jpg
+NL1916,Leidschendam-Voorburg,NZH,Pays-Bas de l'Ouest,78318,52.1011,4.4616,peucommun,49,Leidschendam-Voorburg,Leidschendam-Voorburg,,Q112675,Leidschendam-Voorburg,Leidschendam aan de Vliet.jpg
+NL1924,Goeree-Overflakkee,NZH,Pays-Bas de l'Ouest,52185,51.7563,4.0817,peucommun,88,Goeree-Overflakkee,Goeree-Overflakkee,Goeree-Oerflakkee,Q933459,Goeree-Overflakkee,Goedereede boven.jpg
+NL1926,Pijnacker-Nootdorp,NZH,Pays-Bas de l'Ouest,58126,52.0184,4.4255,peucommun,78,Pijnacker-Nootdorp,Pijnacker-Nootdorp,,Q281768,Pijnacker-Nootdorp,Pijnacker 20050928 40341.JPG
+NL1930,Nissewaard,NZH,Pays-Bas de l'Ouest,88341,51.8343,4.2524,rare,43,Nissewaard,Nissewaard,,Q14853527,Nissewaard,Het centrum van Spijkenisse tijdens koninginnedag.JPG
+NL1931,Krimpenerwaard,NZH,Pays-Bas de l'Ouest,57798,51.9506,4.7147,peucommun,79,Krimpenerwaard,Krimpenerwaard,Krimpenerwaard (gemeente),Q15991891,Krimpenerwaard (commune),Krimpenerwaard 20091014.jpg
+NL1940,De Fryske Marren,NFR,Pays-Bas du Nord,52235,52.9233,5.7834,peucommun,87,De Fryske Marren,De Friese Meren,De Fryske Marren,Q2114866,De Fryske Marren,'t Zand 4.JPG
+NL1942,Gooise Meren,NNH,Pays-Bas de l'Ouest,61003,52.3039,5.1253,peucommun,72,Gooise Meren,Gooise Meren,Goaiske Marren,Q18335889,Gooise Meren,
+NL1945,Berg en Dal,NGE,Pays-Bas de l'Est,35558,51.7818,5.9418,peucommun,158,Berg en Dal,Berg en Dal,Berg en Dal,Q18088965,Berg en Dal (commune),Zuidmolen Groesbeek Gelderland Netherlands.jpg
+NL1948,Meierijstad,NNB,Pays-Bas du Sud,84711,51.5908,5.4498,rare,46,Meierijstad,Meierijstad,Meierijstêd,Q18655255,Meierijstad,"Gemeentehuis Veghel, Stadhuisplein 1.JPG"
+NL1949,Waadhoeke,NFR,Pays-Bas du Nord,46857,53.2127,5.5979,peucommun,108,Waadhoeke,Waadhoeke,De Waadhoeke,Q27526271,Waadhoeke,"Franeker, het stadhuis RM15724 en het Planetarium RM15668 foto4 2017-06-18 11.19.jpg"
+NL1950,Westerwolde,NGR,Pays-Bas du Nord,27421,53.0795,7.1372,commun,212,Westerwolde,Westerwolde,Westerwâlde (gemeente),Q27768267,Westerwolde,Luchtfoto bourtange.jpg
+NL1952,Midden-Groningen,NGR,Pays-Bas du Nord,61387,53.2099,6.8177,peucommun,70,Midden-Groningen,Midden-Groningen,Midden-Grinslân (gemeente),Q23987486,Midden-Groningue,Overzicht kerk (rechts) en pastorie (links) - Hoogezand - 20413022 - RCE.jpg
+NL1954,Beekdaelen,NLI,Pays-Bas du Sud,35824,50.9106,5.8694,peucommun,156,Beekdaelen,Beekdaelen,Beekdaelen,Q29957432,Beekdaelen,Arensgenhoutmergelhaofwkped07.JPG
+NL1955,Montferland,NGE,Pays-Bas de l'Est,36996,51.9062,6.227,peucommun,147,Montferland,Montferland,,Q952963,Montferland (commune),Gemeentehuis Montferland (2023).jpg
+NL1959,Altena,NNB,Pays-Bas du Sud,58726,51.7741,4.9311,peucommun,76,Altena,Altena,Altena (Noard-Brabân),Q28057171,Altena (Brabant-Septentrional),De Korn Boezemweg in de hooitijd bij Dussen.jpg
+NL1960,West Betuwe,NGE,Pays-Bas de l'Est,53253,51.8682,5.2061,peucommun,86,West Betuwe,West Betuwe,,Q30142059,West Betuwe,In de Kerkstraat in Geldermalsen..jpg
+NL1961,Vijfheerenlanden,NUT,Pays-Bas de l'Ouest,62554,51.9415,5.086,peucommun,69,Vijfheerenlanden,Vijfheerenlanden,Fiifhearelannen (gemeente),Q29032345,Vijfheerenlanden (commune),Vianen. Provincie Utrecht.jpg
+NL1963,Hoeksche Waard,NZH,Pays-Bas de l'Ouest,90747,51.767,4.524,rare,40,Hoeksche Waard,Hoeksche Waard,Hoekske Waard,Q56682979,Hoeksche Waard (commune),Heinenoord dorp.jpg
+NL1966,Het Hogeland,NGR,Pays-Bas du Nord,48178,53.3639,6.5316,peucommun,103,Het Hogeland,Het Hogeland,It Hegelân,Q27959423,Het Hogeland,Zuidwolde - Boterdiep (2).jpg
+NL1969,Westerkwartier,NGR,Pays-Bas du Nord,64841,53.2238,6.3294,peucommun,66,Westerkwartier,Westerkwartier,Westerkertier,Q30011757,Westerkwartier (commune),Zuidhorn town hall.jpg
+NL1970,Noardeast-Fryslân,NFR,Pays-Bas du Nord,45864,53.3206,6.1301,peucommun,114,Noardeast-Fryslân,Noardeast-Fryslân,Noardeast-Fryslân,Q29509979,Noardeast-Fryslân,"Dokkum, stadhuis.jpg"
+NL1978,Molenlanden,NZH,Pays-Bas de l'Ouest,45363,51.8862,4.8845,peucommun,120,Molenlanden,Molenlanden,Molelannen,Q42115473,Molenlanden,Huis aan de Kanaaldijk in Arkel.JPG
+NL1979,Eemsdelta,NGR,Pays-Bas du Nord,44795,53.3545,6.8353,peucommun,124,Eemsdelta,Eemsdelta,Iemsdelta,Q97055892,Eemsdelta,2021-08-03 Groningen ZvD 09.jpg
+NL1980,Dijk en Waard,NNH,Pays-Bas de l'Ouest,90747,52.678,4.8184,rare,41,Dijk en Waard,Dijk en Waard,Dyk en Waard,Q104758977,Dijk en Waard,Koedijk - Sluismolen.jpg
+NL1982,Land van Cuijk,NNB,Pays-Bas du Sud,92817,51.6489,5.8548,rare,38,Land van Cuijk,Land van Cuijk,Lân fan Cuijk (gemeente),Q107242476,Pays de Cuijk,
+NL1991,Maashorst,NNB,Pays-Bas du Sud,59671,51.6832,5.6519,peucommun,75,Maashorst,Maashorst,Maashorst,Q104758976,Maashorst,Zeeland Rijksmonument 40317 voorm. school Kerkstraat 55.JPG
+NL1992,Voorne aan Zee,NZH,Pays-Bas de l'Ouest,74527,51.8755,4.14,peucommun,55,Voorne aan Zee,Voorne aan Zee,Foarne oan See,Q106436626,Voorne aan Zee,"Voorne, seascape from the dunes - panoramio.jpg"

@@ -1,0 +1,37 @@
+{
+ "communes": 278,
+ "departements": 18,
+ "population": 10912573,
+ "sans_population": 0,
+ "points_par_commune": 43.9,
+ "contours_mo": 0.22,
+ "plus_gros_fichier_ko": 17,
+ "raretes": {
+  "legendaire": 2,
+  "epique": 9,
+  "rare": 27,
+  "peucommun": 103,
+  "commun": 137
+ },
+ "communes_par_dep_min_max": [
+  10,
+  24
+ ],
+ "deps_petits": [],
+ "photos": 256,
+ "wikidata": 278,
+ "legendaires": [
+  [
+   "Lisbonne",
+   658236
+  ],
+  [
+   "Sintra",
+   449956
+  ]
+ ],
+ "noms_francais": [
+  "Lisboa → Lisbonne",
+  "Bragança → Bragance"
+ ]
+}

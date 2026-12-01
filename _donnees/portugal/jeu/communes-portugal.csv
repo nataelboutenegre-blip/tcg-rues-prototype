@@ -1,0 +1,279 @@
+code,nom,departement,region,population,latitude,longitude,tier,rang,nom_officiel,nom_pt,wikidata,article_fr,photo
+PT0101,Águeda,P01,Centre,50635,40.5861,-8.4107,peucommun,60,Águeda,Águeda,Q249906,Águeda,Tribunal de Águeda (4506620026).jpg
+PT0102,Albergaria-a-Velha,P01,Centre,26362,40.7279,-8.4626,peucommun,93,Albergaria-a-Velha,Albergaria-a-Velha,Q1870321,Albergaria-a-Velha,Câmara Municipal de Albergaria-a-Velha.jpg
+PT0103,Anadia,P01,Centre,29259,40.4509,-8.4256,peucommun,88,Anadia,Anadia,Q395919,Anadia (Portugal),Anadia - Portugal (2688539571).jpg
+PT0104,Arouca,P01,Centre,21459,40.9231,-8.192,peucommun,114,Arouca,Arouca,Q565302,Arouca,Arouca.JPG
+PT0105,Aveiro,P01,Centre,91397,40.6501,-8.6231,rare,31,Aveiro,Aveiro,Q485581,Aveiro,Ria de Aveiro.jpg
+PT0106,Castelo de Paiva,P01,Centre,15875,41.0159,-8.2887,peucommun,135,Castelo de Paiva,Castelo de Paiva,Q397379,Castelo de Paiva,Castelo de Paiva.jpg
+PT0107,Espinho,P01,Centre,32455,40.9957,-8.6248,peucommun,84,Espinho,Espinho,Q13225053,Espinho,Espinho 1 (Portugal).jpg
+PT0108,Estarreja,P01,Centre,27746,40.749,-8.5717,peucommun,91,Estarreja,Estarreja,Q381337,Estarreja,Estarreja - Portugal (16129595101).jpg
+PT0109,Santa Maria da Feira,P01,Centre,142676,40.9561,-8.536,rare,20,Santa Maria da Feira,Santa Maria da Feira,Q564813,Santa Maria da Feira,Pça. da República - Sta. Maria da Feira.jpg
+PT0110,Ílhavo,P01,Centre,43297,40.6142,-8.7171,peucommun,69,Ílhavo,Ílhavo,Q291745,Ílhavo,Praia da Barra.jpg
+PT0111,Mealhada,P01,Centre,19948,40.358,-8.4454,peucommun,118,Mealhada,Mealhada,Q381340,Mealhada,Palace Hotel do Bussaco.JPG
+PT0112,Murtosa,P01,Centre,10393,40.7586,-8.6767,commun,173,Murtosa,Murtosa,Q2142313,Murtosa,Câmara Municipal da Murtosa - Portugal (27976603295).jpg
+PT0113,Oliveira de Azeméis,P01,Centre,70027,40.8286,-8.4799,peucommun,40,Oliveira de Azeméis,Oliveira de Azeméis,Q405252,Oliveira de Azeméis,Igrejamatrizcesar.JPG
+PT0114,Oliveira do Bairro,P01,Centre,25698,40.5074,-8.5661,peucommun,94,Oliveira do Bairro,Oliveira do Bairro,Q405241,Oliveira do Bairro,Oliveira do Bairro - Portugal (17301523469).jpg
+PT0115,Ovar,P01,Centre,58091,40.864,-8.6286,peucommun,51,Ovar,Ovar,Q404261,Ovar,Câmara Municipal de Ovar (Portugal) (2156218662).jpg
+PT0116,São João da Madeira,P01,Centre,23991,40.8957,-8.4913,peucommun,105,São João da Madeira,São João da Madeira,Q565287,São João da Madeira,
+PT0117,Sever do Vouga,P01,Centre,11817,40.7318,-8.3723,commun,163,Sever do Vouga,Sever do Vouga,Q337431,Sever do Vouga,Sever do Vouga.jpg
+PT0118,Vagos,P01,Centre,25524,40.5117,-8.6822,peucommun,95,Vagos,Vagos,Q404220,Vagos,Vagueira - Vagos.JPG
+PT0119,Vale de Cambra,P01,Centre,22066,40.8342,-8.3334,peucommun,110,Vale de Cambra,Vale de Cambra,Q395953,Vale de Cambra,Vale de Cambra.JPG
+PT0201,Aljustrel,P02,Alentejo,9319,37.893,-8.2119,commun,182,Aljustrel,Aljustrel,Q939511,Aljustrel,Aljustrel.jpg
+PT0202,Almodôvar,P02,Alentejo,7033,37.4739,-8.091,commun,205,Almodôvar,Almodôvar,Q936943,Almodôvar,Almodôvar - Portugal (52354736114).jpg
+PT0203,Alvito,P02,Alentejo,2353,38.2357,-8.0494,commun,277,Alvito,Alvito,Q449526,Alvito (Portugal),Alvito2.jpg
+PT0204,Barrancos,P02,Alentejo,1413,38.1422,-7.047,commun,278,Barrancos,Barrancos,Q368867,Barrancos,Barrancos - Portugal (130408887).jpg
+PT0205,Beja,P02,Alentejo,39627,37.9688,-7.9049,peucommun,74,Beja,Beja,Q213251,Beja (Portugal),Beja (portugal) - Cathedrale.jpg
+PT0206,Castro Verde,P02,Alentejo,7096,37.7136,-8.0455,commun,203,Castro Verde,Castro Verde,Q551696,Castro Verde,Castro Verde - Basílica e jardim.jpg
+PT0207,Cuba,P02,Alentejo,4640,38.1758,-7.8998,commun,243,Cuba,Cuba,Q552580,Cuba (Portugal),CristovaoColomboCuba.JPG
+PT0208,Ferreira do Alentejo,P02,Alentejo,9625,38.0872,-8.1853,commun,178,Ferreira do Alentejo,Ferreira do Alentejo,Q552015,Ferreira do Alentejo,Barragem de Odivelas - Ferreira do Alentejo.JPG
+PT0209,Mértola,P02,Alentejo,5976,37.6382,-7.7251,commun,221,Mértola,Mértola,Q551056,Mértola,"Mértola, na margem do Guadiana.jpg"
+PT0210,Moura,P02,Alentejo,13615,38.1661,-7.3338,commun,150,Moura,Moura,Q551662,Moura,Moura houses and Alentejo landscape.jpg
+PT0211,Odemira,P02,Alentejo,44043,37.5762,-8.6186,peucommun,68,Odemira,Odemira,Q551669,Odemira,V. Nova de Milfontes.JPG
+PT0212,Ourique,P02,Alentejo,5129,37.6515,-8.2493,commun,236,Ourique,Ourique,Q519052,Ourique,Ourique - Portugal (2218375549).jpg
+PT0213,Serpa,P02,Alentejo,14428,37.9214,-7.4892,commun,142,Serpa,Serpa,Q550963,Serpa,Castle walls Serpa.JPG
+PT0214,Vidigueira,P02,Alentejo,5513,38.1758,-7.761,commun,233,Vidigueira,Vidigueira,Q551672,Vidigueira,Vidigueira - Portugal (8544378943).jpg
+PT0301,Amares,P03,Nord,19739,41.6501,-8.3574,peucommun,119,Amares,Amares,Q455012,Amares,N. Sra. da Abadia - Amares.JPG
+PT0302,Barcelos,P03,Nord,122487,41.5395,-8.6183,rare,23,Barcelos,Barcelos,Q213242,Barcelos,Igreja Senhor da Cruz Barcelos.jpg
+PT0303,Braga,P03,Nord,212635,41.5453,-8.4411,epique,7,Braga,Braga,Q83247,Braga,
+PT0304,Cabeceiras de Basto,P03,Nord,15490,41.5326,-7.9756,peucommun,139,Cabeceiras de Basto,Cabeceiras de Basto,Q551048,Cabeceiras de Basto,Mosteiro de São Miguel de Refojos de Basto 10.jpg
+PT0305,Celorico de Basto,P03,Nord,16260,41.4022,-8.0347,peucommun,133,Celorico de Basto,Celorico de Basto,Q551653,Celorico de Basto,Conv. Arnóia.jpg
+PT0306,Esposende,P03,Nord,39069,41.5579,-8.7606,peucommun,75,Esposende,Esposende,Q552011,Esposende,Museu de Esposende.JPG
+PT0307,Fafe,P03,Nord,50392,41.4777,-8.1527,peucommun,62,Fafe,Fafe,Q551080,Fafe,Praca25Abril Fafe Portugal 2006.JPG
+PT0308,Guimarães,P03,Nord,165554,41.4689,-8.3297,rare,15,Guimarães,Guimarães,Q170903,Guimarães,Largo do Toural (reabilitado).jpg
+PT0309,Póvoa de Lanhoso,P03,Nord,22746,41.5878,-8.259,peucommun,108,Póvoa de Lanhoso,Póvoa de Lanhoso,Q551689,Póvoa de Lanhoso,Castelo de Lanhoso.JPG
+PT0310,Terras de Bouro,P03,Nord,6366,41.7444,-8.1823,commun,214,Terras de Bouro,Terras de Bouro,Q551639,Terras de Bouro,S. Bento da Porta Aberta.JPG
+PT0311,Vieira do Minho,P03,Nord,11657,41.6254,-8.1016,commun,166,Vieira do Minho,Vieira do Minho,Q551109,Vieira do Minho,O Homem e a Serra.jpg
+PT0312,Vila Nova de Famalicão,P03,Nord,143801,41.4229,-8.4967,rare,19,Vila Nova de Famalicão,Vila Nova de Famalicão,Q551658,Vila Nova de Famalicão,Famalicãoestação.jpg
+PT0313,Vila Verde,P03,Nord,49649,41.6739,-8.4659,peucommun,63,Vila Verde,Vila Verde,Q551676,Vila Verde,Biblioteca vila verde.jpg
+PT0314,Vizela,P03,Nord,25437,41.3684,-8.2996,peucommun,96,Vizela,Vizela,Q551955,Vizela,Caldas de Vizela - Portugal (26748938538).jpg
+PT0401,Alfândega da Fé,P04,Nord,4210,41.3343,-6.9582,commun,250,Alfândega da Fé,Alfândega da Fé,Q551059,Alfândega da Fé,Solar do Morgado de Vilarelhos - Portugal (32638782684).jpg
+PT0402,Bragance,P04,Nord,38309,41.7821,-6.7315,peucommun,76,Bragança,Bragança,Q768261,Bragance (Portugal),
+PT0403,Carrazeda de Ansiães,P04,Nord,5226,41.2221,-7.3164,commun,235,Carrazeda de Ansiães,Carrazeda de Ansiães,Q551666,Carrazeda de Ansiães,Carrazeda de Ansiães (4971924027).jpg
+PT0404,Freixo de Espada à Cinta,P04,Nord,2958,41.0759,-6.8448,commun,267,Freixo de Espada à Cinta,Freixo de Espada à Cinta,Q551684,Freixo de Espada à Cinta,Freixo de Espada à Cinta - panoramio (11).jpg
+PT0405,Macedo de Cavaleiros,P04,Nord,13846,41.5049,-6.8402,commun,149,Macedo de Cavaleiros,Macedo de Cavaleiros,Q551693,Macedo de Cavaleiros,Azibo 1.JPG
+PT0406,Miranda do Douro,P04,Nord,6065,41.5723,-6.3052,commun,218,Miranda do Douro,Miranda do Douro,Q373475,Miranda do Douro,Igreja Matriz de Miranda do Douro.jpg
+PT0407,Mirandela,P04,Nord,21761,41.4837,-7.154,peucommun,112,Mirandela,Mirandela,Q551502,Mirandela,Paços do Concelho Mirandela.jpg
+PT0408,Mogadouro,P04,Nord,8048,41.3543,-6.6298,commun,190,Mogadouro,Mogadouro,Q551680,Mogadouro,Mogadouro - Portugal (15579917469).jpg
+PT0409,Torre de Moncorvo,P04,Nord,6507,41.1815,-7.023,commun,210,Torre de Moncorvo,Torre de Moncorvo,Q551507,Torre de Moncorvo,Church of Torre de Moncorvo.jpg
+PT0410,Vila Flor,P04,Nord,5773,41.3149,-7.1805,commun,224,Vila Flor,Vila Flor,Q552556,Vila Flor,Vila Flor.jpg
+PT0411,Vimioso,P04,Nord,3716,41.5664,-6.5692,commun,256,Vimioso,Vimioso,Q551649,Vimioso,Vimioso06.jpg
+PT0412,Vinhais,P04,Nord,7223,41.825,-7.0622,commun,200,Vinhais,Vinhais,Q551103,Vinhais,Vinhais - Portugal (26001745868).jpg
+PT0501,Belmonte,P05,Centre,6173,40.3367,-7.3291,commun,217,Belmonte,Belmonte,Q816115,Belmonte (Portugal),Villa de Belmonte.jpg
+PT0502,Castelo Branco,P05,Centre,58197,39.8681,-7.5095,peucommun,50,Castelo Branco,Castelo Branco,Q373720,Castelo Branco,
+PT0503,Covilhã,P05,Centre,51045,40.2923,-7.461,peucommun,57,Covilhã,Covilhã,Q849026,Covilhã,"Covilha, view from Serra da Estrela.jpg"
+PT0504,Fundão,P05,Centre,27754,40.1201,-7.4107,peucommun,90,Fundão,Fundão,Q1024927,Fundão (Portugal),Vista fundao 21-10-2007.JPG
+PT0505,Idanha-a-Nova,P05,Centre,8360,39.9181,-7.0917,commun,187,Idanha-a-Nova,Idanha-a-Nova,Q999446,Idanha-a-Nova,Idanha-a-Velha met Monsanto 2008.jpg
+PT0506,Oleiros,P05,Centre,4511,39.9659,-7.8454,commun,245,Oleiros,Oleiros,Q1012719,Oleiros (Portugal),Oleiros (Portugal) - rosmolen voor irrigatie.jpg
+PT0507,Penamacor,P05,Centre,4362,40.1844,-7.1246,commun,249,Penamacor,Penamacor,Q995183,Penamacor,Penamacor - Portugal (13286096024).jpg
+PT0508,Proença-a-Nova,P05,Centre,6960,39.7353,-7.8535,commun,206,Proença-a-Nova,Proença-a-Nova,Q1003172,Proença-a-Nova,Largo das Tres Bicas em Proenca-a-Nova.jpg
+PT0509,Sertã,P05,Centre,15081,39.8257,-8.0834,peucommun,141,Sertã,Sertã,Q193402,Sertã,Pedrógão Grande - Sertã (52359337841).jpg
+PT0510,Vila de Rei,P05,Centre,3229,39.6892,-8.1626,commun,264,Vila de Rei,Vila de Rei,Q1003126,Vila de Rei,Centro geodésico Portugal.JPG
+PT0511,Vila Velha de Ródão,P05,Centre,3418,39.7003,-7.6436,commun,259,Vila Velha de Ródão,Vila Velha de Ródão,Q995188,Vila Velha de Ródão,Vila Velha de Ródão (134936287).jpg
+PT0601,Arganil,P06,Centre,11437,40.2302,-7.9498,commun,167,Arganil,Arganil,Q426953,Arganil,Igreja matriz de Vila Cova do Alva 2263.jpg
+PT0602,Cantanhede,P06,Centre,35779,40.3638,-8.6256,peucommun,81,Cantanhede,Cantanhede,Q426945,Cantanhede (Portugal),Cantanhede9.jpg
+PT0603,Coimbra,P06,Centre,156359,40.209,-8.4338,rare,16,Coimbra,Coimbra,Q45412,Coimbra,Coimbra tozu.JPG
+PT0604,Condeixa-a-Nova,P06,Centre,17703,40.0878,-8.5129,peucommun,124,Condeixa-a-Nova,Condeixa-a-Nova,Q138830,Condeixa-a-Nova,Condeixanova.JPG
+PT0605,Figueira da Foz,P06,Centre,65852,40.2078,-8.8058,peucommun,44,Figueira da Foz,Figueira da Foz,Q428459,Figueira da Foz,Figueira da Foz - Portugal (12303340164) (cropped).jpg
+PT0606,Góis,P06,Centre,3820,40.1242,-8.1024,commun,254,Góis,Góis,Q425410,Góis,Vila de Goes.jpg
+PT0607,Lousã,P06,Centre,18143,40.1252,-8.2278,peucommun,122,Lousã,Lousã,Q1006413,Lousã,Câmara Municipal e igreja matriz da Lousã.jpg
+PT0608,Mira,P06,Centre,12684,40.4311,-8.755,commun,156,Mira,Mira,Q1006418,Mira (Portugal),Mira Villas.png
+PT0609,Miranda do Corvo,P06,Centre,12308,40.0871,-8.3369,commun,157,Miranda do Corvo,Miranda do Corvo,Q370187,Miranda do Corvo,Miranda do Corvo - Portugal (53093446127).jpg
+PT0610,Montemor-o-Velho,P06,Centre,25301,40.2369,-8.6566,peucommun,99,Montemor-o-Velho,Montemor-o-Velho,Q45815,Montemor-o-Velho,Montemor-o-Velho.jpg
+PT0611,Oliveira do Hospital,P06,Centre,20047,40.3263,-7.8527,peucommun,117,Oliveira do Hospital,Oliveira do Hospital,Q990381,Oliveira do Hospital,Avô.jpg
+PT0612,Pampilhosa da Serra,P06,Centre,3304,40.124,-7.8559,commun,262,Pampilhosa da Serra,Pampilhosa da Serra,Q1000099,Pampilhosa da Serra,Rio Zêzere em Dornelas - Pampilhosa da Serra.jpg
+PT0613,Penacova,P06,Centre,13105,40.2913,-8.3051,commun,153,Penacova,Penacova,Q1005038,Penacova,Penacova 4.jpg
+PT0614,Penela,P06,Centre,5730,40.0016,-8.3555,commun,225,Penela,Penela,Q576924,Penela,Penela - Portugal (4343657897).jpg
+PT0615,Soure,P06,Centre,17493,40.0707,-8.6378,peucommun,125,Soure,Soure,Q543993,Soure (Portugal),SoureCâmaraMunicipal 07.JPG
+PT0616,Tábua,P06,Centre,11670,40.3188,-8.0388,commun,165,Tábua,Tábua,Q988846,Tábua,Tábua - Portugal (8026211631).jpg
+PT0617,Vila Nova de Poiares,P06,Centre,7507,40.2187,-8.229,commun,196,Vila Nova de Poiares,Vila Nova de Poiares,Q425817,Vila Nova de Poiares,"Cityhall Vila Nova de Poiares, Portugal.jpg"
+PT0701,Alandroal,P07,Alentejo,4989,38.6088,-7.3767,commun,238,Alandroal,Alandroal,Q726910,Alandroal,Castelo e igreja matriz do Alandroal (Portugal).jpg
+PT0702,Arraiolos,P07,Alentejo,6857,38.7791,-7.9157,commun,207,Arraiolos,Arraiolos,Q699141,Arraiolos,Arraiolos1.jpg
+PT0703,Borba,P07,Alentejo,6542,38.7812,-7.4929,commun,209,Borba,Borba,Q893339,Borba (Portugal),Borba - Portugal (9026199558).jpg
+PT0704,Estremoz,P07,Alentejo,12858,38.8487,-7.5955,commun,155,Estremoz,Estremoz,Q625157,Estremoz,"Vista de Estremoz, Portugal.jpg"
+PT0705,Évora,P07,Alentejo,58567,38.513,-7.8549,peucommun,49,Évora,Évora,Q179948,Évora,Templo Romano de Évora from the northwest 80.jpg
+PT0706,Montemor-o-Novo,P07,Alentejo,16616,38.6954,-8.2581,peucommun,132,Montemor-o-Novo,Montemor-o-Novo,Q538407,Montemor-o-Novo,Montemor-o-Novo2.jpg
+PT0707,Mora,P07,Alentejo,4143,38.9052,-8.1072,commun,252,Mora,Mora,Q174800,Mora (Portugal),Igreja da Misericórdia de Mora.JPG
+PT0708,Mourão,P07,Alentejo,2524,38.3773,-7.3236,commun,274,Mourão,Mourão,Q1005121,Mourão (Portugal),Mourão Castelo1307.JPG
+PT0709,Portel,P07,Alentejo,5694,38.3086,-7.6809,commun,226,Portel,Portel,Q591694,Portel (Portugal),Castelo de Portel.JPG
+PT0710,Redondo,P07,Alentejo,6431,38.6586,-7.6001,commun,212,Redondo,Redondo,Q997608,Redondo (Portugal),Redondo - Portugal (4923985841).jpg
+PT0711,Reguengos de Monsaraz,P07,Alentejo,10599,38.4091,-7.4958,commun,171,Reguengos de Monsaraz,Reguengos de Monsaraz,Q990439,Reguengos de Monsaraz,Reguengos de Monsaraz - Portugal (51090633337).jpg
+PT0712,Vendas Novas,P07,Alentejo,12860,38.6859,-8.4636,commun,154,Vendas Novas,Vendas Novas,Q990418,Vendas Novas,"Mercado Municipal, Vendas Novas 03.jpg"
+PT0713,Viana do Alentejo,P07,Alentejo,5594,38.3986,-8.1629,commun,229,Viana do Alentejo,Viana do Alentejo,Q1022265,Viana do Alentejo,Castelo de Viana do Alentejo - Torre de menagem.jpg
+PT0714,Vila Viçosa,P07,Alentejo,7368,38.7531,-7.4138,commun,199,Vila Viçosa,Vila Viçosa,Q1013623,Vila Viçosa,
+PT0801,Albufeira,P08,Algarve,63375,37.1681,-8.2059,peucommun,45,Albufeira,Albufeira,Q373813,Albufeira,Albufeira (Portugal) (10311600764).jpg
+PT0802,Alcoutim,P08,Algarve,2467,37.4159,-7.688,commun,276,Alcoutim,Alcoutim,Q1000041,Alcoutim,Alcoutim - Vista a partir do castelo.jpg
+PT0803,Aljezur,P08,Algarve,7456,37.2922,-8.8038,commun,197,Aljezur,Aljezur,Q986095,Aljezur,Vista geral de Aljezur - 16.10.2019.jpg
+PT0804,Castro Marim,P08,Algarve,7570,37.3184,-7.5162,commun,195,Castro Marim,Castro Marim,Q986079,Castro Marim,Castro Marim1.JPG
+PT0805,Faro,P08,Algarve,80256,37.0261,-7.9349,rare,34,Faro,Faro,Q159457,Faro,"Vista aerea de Faro, Portugal - 12.04.2023.jpg"
+PT0806,Lagoa,P08,Algarve,28548,37.1314,-8.4778,peucommun,89,Lagoa,Lagoa,Q985519,Lagoa (Algarve),Igreja matriz -algarve.jpg
+PT0807,Lagos,P08,Algarve,40729,37.1546,-8.727,peucommun,72,Lagos,Lagos,Q732548,Lagos (Portugal),Lagos city hall.jpg
+PT0808,Loulé,P08,Algarve,94447,37.2184,-8.0639,rare,28,Loulé,Loulé,Q586722,Loulé,Loule22.jpg
+PT0809,Monchique,P08,Algarve,5611,37.322,-8.5556,commun,228,Monchique,Monchique,Q957663,Monchique,Monchique - Portugal (68381855).jpg
+PT0810,Olhão,P08,Algarve,48826,37.0684,-7.7929,peucommun,65,Olhão,Olhão,Q740845,Olhão,Igreja Olhao.JPG
+PT0811,Portimão,P08,Algarve,78125,37.1866,-8.5789,rare,36,Portimão,Portimão,Q543542,Portimão,Portimão - Portugal (49757631447).jpg
+PT0812,São Brás de Alportel,P08,Algarve,12305,37.1744,-7.8914,commun,158,São Brás de Alportel,São Brás de Alportel,Q988667,São Brás de Alportel,Sao Bras houses.jpg
+PT0813,Silves,P08,Algarve,45884,37.2898,-8.3253,peucommun,66,Silves,Silves,Q749180,Silves (Portugal),Cidade de Silves.jpg
+PT0814,Tavira,P08,Algarve,33006,37.1829,-7.6841,peucommun,83,Tavira,Tavira,Q372840,Tavira,Tavira - Praça da República.jpg
+PT0815,Vila do Bispo,P08,Algarve,7078,37.0988,-8.8835,commun,204,Vila do Bispo,Vila do Bispo,Q206320,Vila do Bispo,Igreja de Vila do Bispo.jpg
+PT0816,Vila Real de Santo António,P08,Algarve,22349,37.1779,-7.5471,peucommun,109,Vila Real de Santo António,Vila Real de Santo António,Q750578,Vila Real de Santo António,VRSA Center.jpg
+PT0901,Aguiar da Beira,P09,Centre,4898,40.7955,-7.5293,commun,240,Aguiar da Beira,Aguiar da Beira,Q175373,Aguiar da Beira,Aguiar da Beira.JPG
+PT0902,Almeida,P09,Centre,5551,40.657,-6.9109,commun,231,Almeida,Almeida,Q617889,Almeida,The gates of Almeida III (28021290574).jpg
+PT0903,Celorico da Beira,P09,Centre,6545,40.6043,-7.3991,commun,208,Celorico da Beira,Celorico da Beira,Q523596,Celorico da Beira,Castelo de Celorico da Beira.JPG
+PT0904,Figueira de Castelo Rodrigo,P09,Centre,4859,40.8886,-6.9524,commun,241,Figueira de Castelo Rodrigo,Figueira de Castelo Rodrigo,Q644782,Figueira de Castelo Rodrigo,Castelo Rodrigo.jpg
+PT0905,Fornos de Algodres,P09,Centre,4159,40.6563,-7.5007,commun,251,Fornos de Algodres,Fornos de Algodres,Q641715,Fornos de Algodres,Monumento ao Pastor.JPG
+PT0906,Gouveia,P09,Centre,11963,40.4974,-7.5796,commun,160,Gouveia,Gouveia,Q599317,Gouveia (Portugal),Câmara Municipal de Gouveia - Portugal (347601515).jpg
+PT0907,Guarda,P09,Centre,40687,40.5286,-7.2446,peucommun,73,Guarda,Guarda,Q750594,Guarda,GuardaCathedral2.jpg
+PT0908,Manteigas,P09,Centre,2958,40.3601,-7.5545,commun,268,Manteigas,Manteigas,Q986093,Manteigas,Manteigas-54-2011-gje.jpg
+PT0909,Mêda,P09,Centre,4364,40.9321,-7.2531,commun,248,Mêda,Mêda,Q990335,Mêda,Mêda cidade.JPG
+PT0910,Pinhel,P09,Centre,8040,40.7322,-7.095,commun,191,Pinhel,Pinhel,Q917335,Pinhel,Pinhel.JPG
+PT0911,Sabugal,P09,Centre,9368,40.3799,-6.9454,commun,181,Sabugal,Sabugal,Q992645,Sabugal,Nt-castelo-sabugal-4.jpg
+PT0912,Seia,P09,Centre,21597,40.3618,-7.6838,peucommun,113,Seia,Seia,Q76017,Seia,Seia - Portugal (247720203).jpg
+PT0913,Trancoso,P09,Centre,8022,40.7883,-7.3438,commun,192,Trancoso,Trancoso,Q686868,Trancoso,Trancoso-Castelo-36-Stadt-2011-gje.jpg
+PT0914,Vila Nova de Foz Côa,P09,Centre,5812,41.0786,-7.2642,commun,223,Vila Nova de Foz Côa,Vila Nova de Foz Côa,Q537471,Vila Nova de Foz Côa,Vila Nova de Foz Côa (13469416314).jpg
+PT1001,Alcobaça,P10,Centre,60881,39.5151,-8.9633,peucommun,46,Alcobaça,Alcobaça,Q651997,Alcobaça (Portugal),Alcobaça October 2021-1.jpg
+PT1002,Alvaiázere,P10,Centre,6413,39.8088,-8.4106,commun,213,Alvaiázere,Alvaiázere,Q448229,Alvaiázere,Alvaiázere vista parcial 10x15 a partir da Capela de Nossa Senhora de Covões.jpg
+PT1003,Ansião,P10,Centre,12251,39.9456,-8.4574,commun,159,Ansião,Ansião,Q569929,Ansião,Ansião - Portugal (16161316107).jpg
+PT1004,Batalha,P10,Centre,17040,39.6401,-8.739,peucommun,129,Batalha,Batalha,Q810715,Batalha (Portugal),Mosteiro da Batalha (2).JPG
+PT1005,Bombarral,P10,Centre,14366,39.2803,-9.1552,commun,144,Bombarral,Bombarral,Q891820,Bombarral,Bombarral.jpg
+PT1006,Caldas da Rainha,P10,Centre,58983,39.4151,-9.0607,peucommun,48,Caldas da Rainha,Caldas da Rainha,Q275689,Caldas da Rainha,Caldas da Rainha Antiga Camara.jpg
+PT1007,Castanheira de Pêra,P10,Centre,2747,40.0111,-8.2033,commun,273,Castanheira de Pêra,Castanheira de Pera,Q1013140,Castanheira de Pera,Castanheira de Pera - Portugal (4431344463) (cropped).jpg
+PT1008,Figueiró dos Vinhos,P10,Centre,5421,39.9355,-8.3034,commun,234,Figueiró dos Vinhos,Figueiró dos Vinhos,Q679642,Figueiró dos Vinhos,Figueiró dos Vinhos - Portugal (53181614253).jpg
+PT1009,Leiria,P10,Centre,145861,39.7735,-8.783,rare,18,Leiria,Leiria,Q206933,Leiria,LeiriaView.jpg
+PT1010,Marinha Grande,P10,Centre,45511,39.7785,-8.9593,peucommun,67,Marinha Grande,Marinha Grande,Q289852,Marinha Grande,Marinha Grande-04-Farol Penedo da Saudade-Klippen-Leuchtturm-2011-gje.jpg
+PT1011,Nazaré,P10,Centre,17067,39.6093,-9.0294,peucommun,128,Nazaré,Nazaré,Q497179,Nazaré (Portugal),La grande plage de Nazaré - panoramio (20).jpg
+PT1012,Óbidos,P10,Centre,13912,39.3647,-9.2277,commun,148,Óbidos,Óbidos,Q275862,Óbidos,Óbidos view592.jpg
+PT1013,Pedrógão Grande,P10,Centre,3739,39.9244,-8.1783,commun,255,Pedrógão Grande,Pedrógão Grande,Q1013094,Pedrógão Grande,Pedrógão Grande3.jpg
+PT1014,Peniche,P10,Centre,30262,39.3346,-9.3106,peucommun,85,Peniche,Peniche,Q941967,Peniche,Peniche 03.JPG
+PT1015,Pombal,P10,Centre,54992,39.9008,-8.6195,peucommun,54,Pombal,Pombal,Q966825,Pombal (Portugal),Pombal1.jpg
+PT1016,Porto de Mós,P10,Centre,25057,39.5607,-8.8019,peucommun,100,Porto de Mós,Porto de Mós,Q1012710,Porto de Mós,Porto de Mós2.jpg
+PT1101,Alenquer,P11,Lisbonne et vallée du Tage,50718,39.0983,-9.0308,peucommun,59,Alenquer,Alenquer,Q988830,Alenquer,
+PT1102,Arruda dos Vinhos,P11,Lisbonne et vallée du Tage,16018,38.9881,-9.0616,peucommun,134,Arruda dos Vinhos,Arruda dos Vinhos,Q703854,Arruda dos Vinhos,
+PT1103,Azambuja,P11,Lisbonne et vallée du Tage,22755,39.0797,-8.8772,peucommun,107,Azambuja,Azambuja,Q634164,Azambuja,Pelourinho da Azambuja.jpg
+PT1104,Cadaval,P11,Lisbonne et vallée du Tage,14280,39.2382,-9.0554,commun,145,Cadaval,Cadaval,Q33661928,Cadaval,Câmara Municipal do Cadaval 03.jpg
+PT1105,Cascais,P11,Lisbonne et vallée du Tage,242619,38.7311,-9.4369,epique,5,Cascais,Cascais,Q273059,Cascais,
+PT1106,Lisbonne,P11,Lisbonne et vallée du Tage,658236,38.7425,-9.1491,legendaire,1,Lisboa,Lisboa,Q33690701,,
+PT1107,Loures,P11,Lisbonne et vallée du Tage,236988,38.8601,-9.1661,epique,6,Loures,Loures,Q917535,Loures,Loures (176465794).jpg
+PT1108,Lourinhã,P11,Lisbonne et vallée du Tage,30056,39.2603,-9.2546,peucommun,87,Lourinhã,Lourinhã,Q986017,Lourinhã,Camara municipal da Lourinhã-fr.jpg
+PT1109,Mafra,P11,Lisbonne et vallée du Tage,96146,38.9455,-9.3191,rare,26,Mafra,Mafra,Q986419,Mafra (Portugal),Mafra May 2013-2.jpg
+PT1110,Oeiras,P11,Lisbonne et vallée du Tage,188056,38.7208,-9.2917,epique,11,Oeiras,Oeiras,Q926700,Oeiras,Oerias Forte de Sao Bruno de Caxias 20150511.jpg
+PT1111,Sintra,P11,Lisbonne et vallée du Tage,449956,38.8294,-9.3861,legendaire,2,Sintra,Sintra,Q190187,Sintra,Palácio Nacional de Sintra from above 74.jpg
+PT1112,Sobral de Monte Agraço,P11,Lisbonne et vallée du Tage,11858,39.0069,-9.1442,commun,162,Sobral de Monte Agraço,Sobral de Monte Agraço,Q1005105,Sobral de Monte Agraço,Sobral de Monte Agraço coreto câmara.jpg
+PT1113,Torres Vedras,P11,Lisbonne et vallée du Tage,94886,39.1063,-9.2495,rare,27,Torres Vedras,Torres Vedras,Q917319,Torres Vedras,TorresVedras.jpg
+PT1114,Vila Franca de Xira,P11,Lisbonne et vallée du Tage,152007,38.9034,-8.9904,rare,17,Vila Franca de Xira,Vila Franca de Xira,Q917326,Vila Franca de Xira,Estação de Caminho de Ferro de Vila Franca de Xira.JPG
+PT1115,Amadora,P11,Lisbonne et vallée du Tage,205517,38.7613,-9.2295,epique,8,Amadora,Amadora,Q189166,Amadora,Alfragidetorre.jpg
+PT1116,Odivelas,P11,Lisbonne et vallée du Tage,185736,38.7916,-9.1991,rare,12,Odivelas,Odivelas,Q850837,Odivelas,OdivelasPortugal.jpg
+PT1201,Alter do Chão,P12,Alentejo,3194,39.2346,-7.774,commun,265,Alter do Chão,Alter do Chão,Q438263,Alter do Chão,Panorâmica de Alter do Chão.JPG
+PT1202,Arronches,P12,Alentejo,2841,39.1282,-7.2513,commun,272,Arronches,Arronches,Q700311,Arronches,Arronches - Portugal (7807444182).jpg
+PT1203,Avis,P12,Alentejo,3661,39.0964,-7.8739,commun,258,Avis,Avis,Q791134,Aviz,Avis4.jpg
+PT1204,Campo Maior,P12,Alentejo,8264,39.0292,-7.039,commun,188,Campo Maior,Campo Maior,Q995297,Campo Maior (Portugal),Campo Maior - Portugal (52045124937).jpg
+PT1205,Castelo de Vide,P12,Alentejo,3022,39.4573,-7.4995,commun,266,Castelo de Vide,Castelo de Vide,Q1000037,Castelo de Vide,
+PT1206,Crato,P12,Alentejo,3318,39.2972,-7.5981,commun,261,Crato,Crato,Q1005138,Crato (Portugal),Crato - Portugal (144113321).jpg
+PT1207,Elvas,P12,Alentejo,21929,38.9483,-7.2513,peucommun,111,Elvas,Elvas,Q243849,Elvas,"Elvas, Portugal (40280142970).jpg"
+PT1208,Fronteira,P12,Alentejo,2957,39.0779,-7.6133,commun,269,Fronteira,Fronteira,Q647467,Fronteira,Casa típica de Fronteira.jpg
+PT1209,Gavião,P12,Alentejo,3250,39.4079,-7.8767,commun,263,Gavião,Gavião,Q1005090,Gavião (Portugal),
+PT1210,Marvão,P12,Alentejo,2908,39.4186,-7.3565,commun,270,Marvão,Marvão,Q988863,Marvão,CastillodeMarvao.jpg
+PT1211,Monforte,P12,Alentejo,2876,39.0438,-7.433,commun,271,Monforte,Monforte,Q769062,Monforte (Portugal),Monforte Praça da República.jpg
+PT1212,Nisa,P12,Alentejo,6008,39.5255,-7.6668,commun,220,Nisa,Nisa,Q1013628,Nisa (Portugal),"Vila de Nisa, Município de Nisa, Portugal 02.jpg"
+PT1213,Ponte de Sor,P12,Alentejo,15726,39.1091,-8.1848,peucommun,137,Ponte de Sor,Ponte de Sor,Q990365,Ponte de Sor,Ponte de Sor - Portugal (5661572451) (cropped).jpg
+PT1214,Portalegre,P12,Alentejo,24025,39.2604,-7.4391,peucommun,104,Portalegre,Portalegre,Q622819,Portalegre,
+PT1215,Sousel,P12,Alentejo,4506,38.9455,-7.8141,commun,246,Sousel,Sousel,Q7565244,Sousel,Igreja matriz de Cano.jpg
+PT1301,Amarante,P13,Nord,52669,41.2616,-8.0297,peucommun,56,Amarante,Amarante,Q454875,Amarante (Portugal),
+PT1302,Baião,P13,Nord,16972,41.1563,-8.004,peucommun,130,Baião,Baião,Q804064,Baião (Portugal),Baião I (4883309446).jpg
+PT1303,Felgueiras,P13,Nord,57432,41.3564,-8.1989,peucommun,53,Felgueiras,Felgueiras,Q936904,Felgueiras,Centro Felgueiras.jpg
+PT1304,Gondomar,P13,Nord,170597,41.1139,-8.4986,rare,14,Gondomar,Gondomar,Q983483,Gondomar,Igreja de Gondomar Portugal 01.jpg
+PT1305,Lousada,P13,Nord,50476,41.2761,-8.2813,peucommun,61,Lousada,Lousada,Q986741,Lousada,Complexo Desportivo de Lousada.jpg
+PT1306,Maia,P13,Nord,142129,41.2543,-8.6162,rare,21,Maia,Maia,Q990403,Maia (Portugal),Maia 4 (Portugal).jpg
+PT1307,Marco de Canaveses,P13,Nord,50838,41.1708,-8.143,peucommun,58,Marco de Canaveses,Marco de Canaveses,Q188050,Marco de Canaveses,Igreja marco canaveses.JPG
+PT1308,Matosinhos,P13,Nord,181930,41.2009,-8.68,rare,13,Matosinhos,Matosinhos,Q841299,Matosinhos,"Old part of Town in Matosinhos, Portugal 01-2005.jpg"
+PT1309,Paços de Ferreira,P13,Nord,57467,41.2936,-8.3689,peucommun,52,Paços de Ferreira,Paços de Ferreira,Q946398,Paços de Ferreira,Igreja Paços.jpg
+PT1310,Paredes,P13,Nord,88858,41.1955,-8.4005,rare,32,Paredes,Paredes,Q631788,Paredes (Portugal),"Paredes, estação do caminho de ferro. 1930.jpg"
+PT1311,Penafiel,P13,Nord,71719,41.1536,-8.2874,peucommun,39,Penafiel,Penafiel,Q984656,Penafiel,Penafiel Sameiro.JPG
+PT1312,Porto,P13,Nord,273476,41.1621,-8.6129,epique,4,Porto,Porto,Q36433,Porto,O Porto (visto da Ponte Dom Luis I).jpg
+PT1313,Póvoa de Varzim,P13,Nord,72364,41.4179,-8.7509,rare,38,Póvoa de Varzim,Póvoa de Varzim,Q200459,Póvoa de Varzim,Rua da Junqueira Povoa Varzim.jpg
+PT1314,Santo Tirso,P13,Nord,69810,41.3259,-8.4645,peucommun,41,Santo Tirso,Santo Tirso,Q917330,Santo Tirso,Mosteiro de Santo Tirso (fachada).jpg
+PT1315,Valongo,P13,Nord,98930,41.2061,-8.4842,rare,25,Valongo,Valongo,Q604262,Valongo,Alto da Serra - Valongo 2025.jpg
+PT1316,Vila do Conde,P13,Nord,86245,41.3284,-8.6876,rare,33,Vila do Conde,Vila do Conde,Q917313,Vila do Conde,Mosteiro de Santa Clara - Vila do Conde - Portugal (50835360377).jpg
+PT1317,Vila Nova de Gaia,P13,Nord,323202,41.081,-8.6005,epique,3,Vila Nova de Gaia,Vila Nova de Gaia,Q191135,Vila Nova de Gaia,
+PT1318,Trofa,P13,Nord,41512,41.3096,-8.5646,peucommun,71,Trofa,Trofa,Q987964,Trofa,Muro - Igreja São Cristóvão.jpg
+PT1401,Abrantes,P14,Lisbonne et vallée du Tage,36106,39.3923,-8.1374,peucommun,80,Abrantes,Abrantes,Q331191,Abrantes,"Praça Raimundo Soares com Casa da Câmara Municipal de Abrantes à direita, com Fonte das Três-Marias ao centro.jpg"
+PT1402,Alcanena,P14,Lisbonne et vallée du Tage,13313,39.4609,-8.6752,commun,152,Alcanena,Alcanena,Q986107,Alcanena,Alcanena - Portugal (5979765746).jpg
+PT1403,Almeirim,P14,Lisbonne et vallée du Tage,24167,39.1696,-8.633,peucommun,103,Almeirim,Almeirim,Q841235,Almeirim (Portugal),Restaurantes em Almeirim.JPG
+PT1404,Alpiarça,P14,Lisbonne et vallée du Tage,7726,39.2504,-8.5842,commun,194,Alpiarça,Alpiarça,Q999923,Alpiarça,
+PT1405,Benavente,P14,Lisbonne et vallée du Tage,33923,38.8654,-8.8083,peucommun,82,Benavente,Benavente,Q571140,Benavente (Portugal),Benavente Paços do Concelho.jpg
+PT1406,Cartaxo,P14,Lisbonne et vallée du Tage,25413,39.1424,-8.775,peucommun,97,Cartaxo,Cartaxo,Q841304,Cartaxo,Câmara Municipal do Cartaxo - Portugal (371802121).jpg
+PT1407,Chamusca,P14,Lisbonne et vallée du Tage,8673,39.2811,-8.3893,commun,185,Chamusca,Chamusca,Q1000093,Chamusca,Chamusca 675.jpg
+PT1408,Constância,P14,Lisbonne et vallée du Tage,4048,39.472,-8.308,commun,253,Constância,Constância,Q1003157,Constância,Rua em Constância.JPG
+PT1409,Coruche,P14,Lisbonne et vallée du Tage,17986,38.9615,-8.4648,peucommun,123,Coruche,Coruche,Q1000052,Coruche,Coruche DSC 0432 (53208699654).jpg
+PT1410,Entroncamento,P14,Lisbonne et vallée du Tage,24743,39.4611,-8.4805,peucommun,102,Entroncamento,Entroncamento,Q990422,Entroncamento,Rua Comercial Principal do Entroncamento.jpg
+PT1411,Ferreira do Zêzere,P14,Lisbonne et vallée du Tage,8113,39.723,-8.2898,commun,189,Ferreira do Zêzere,Ferreira do Zêzere,Q995202,Ferreira do Zêzere,Praia fluvial da Castanheira - Ferreira do Zêzere.JPG
+PT1412,Golegã,P14,Lisbonne et vallée du Tage,5650,39.3658,-8.535,commun,227,Golegã,Golegã,Q1012522,Golegã,Câmara Municipal da Golegã 01.jpg
+PT1413,Mação,P14,Lisbonne et vallée du Tage,6300,39.6123,-7.9931,commun,215,Mação,Mação,Q1012723,Mação,Aldeia do Pereiro de Mação.jpg
+PT1414,Rio Maior,P14,Lisbonne et vallée du Tage,25412,39.322,-8.9088,peucommun,98,Rio Maior,Rio Maior,Q941958,Rio Maior,Rio Maior3.jpg
+PT1415,Salvaterra de Magos,P14,Lisbonne et vallée du Tage,23952,39.0482,-8.6864,peucommun,106,Salvaterra de Magos,Salvaterra de Magos,Q1027809,Salvaterra de Magos,Falcoaria do Paço Real de Salvaterra de Magos 12.jpg
+PT1416,Santarém,P14,Lisbonne et vallée du Tage,69392,39.3125,-8.7094,peucommun,42,Santarém,Santarém,Q273877,Santarém (Portugal),Santarem1.jpg
+PT1417,Sardoal,P14,Lisbonne et vallée du Tage,3689,39.5569,-8.1469,commun,257,Sardoal,Sardoal,Q635165,Sardoal,
+PT1418,Tomar,P14,Lisbonne et vallée du Tage,37971,39.5948,-8.3908,peucommun,78,Tomar,Tomar,Q622817,Tomar,Vista de Tomar.JPG
+PT1419,Torres Novas,P14,Lisbonne et vallée du Tage,36208,39.499,-8.5611,peucommun,79,Torres Novas,Torres Novas,Q81139,Torres Novas,Torres Novas - Vista geral.JPG
+PT1420,Vila Nova da Barquinha,P14,Lisbonne et vallée du Tage,7742,39.4809,-8.4327,commun,193,Vila Nova da Barquinha,Vila Nova da Barquinha,Q995176,Vila Nova da Barquinha,Tancos.JPG
+PT1421,Ourém,P14,Lisbonne et vallée du Tage,48834,39.7103,-8.5652,peucommun,64,Ourém,Ourém,Q771546,Ourém,Ourem-CCBYSA.jpg
+PT1501,Alcácer do Sal,P15,Lisbonne et vallée du Tage,11961,38.3847,-8.4571,commun,161,Alcácer do Sal,Alcácer do Sal,Q850697,Alcácer do Sal,2007.03.23.pt.AlcacerdoSal.Castelo.Rio.jpg
+PT1502,Alcochete,P15,Lisbonne et vallée du Tage,20407,38.7117,-8.8681,peucommun,116,Alcochete,Alcochete,Q605319,Alcochete,Alcochete 2013-1.jpg
+PT1503,Almada,P15,Lisbonne et vallée du Tage,202896,38.6467,-9.2022,epique,9,Almada,Almada,Q328015,Almada,Almada Forum.jpg
+PT1504,Barreiro,P15,Lisbonne et vallée du Tage,91766,38.6154,-9.0327,rare,30,Barreiro,Barreiro,Q217394,Barreiro,Barreiro.jpg
+PT1505,Grândola,P15,Lisbonne et vallée du Tage,15319,38.1443,-8.4925,peucommun,140,Grândola,Grândola,Q986019,Grândola,Grândola Vila Morena.jpg
+PT1506,Moita,P15,Lisbonne et vallée du Tage,78541,38.6613,-9.0057,rare,35,Moita,Moita,Q933912,Moita,Moita - Portugal (229036341).jpg
+PT1507,Montijo,P15,Lisbonne et vallée du Tage,68064,38.7317,-8.6486,peucommun,43,Montijo,Montijo,Q826511,Montijo (Portugal),Mtj-pcrepub.jpg
+PT1508,Palmela,P15,Lisbonne et vallée du Tage,77044,38.6237,-8.8167,rare,37,Palmela,Palmela,Q850855,Palmela,Palmela.JPG
+PT1509,Santiago do Cacém,P15,Lisbonne et vallée du Tage,30226,37.9535,-8.582,peucommun,86,Santiago do Cacém,Santiago do Cacém,Q990433,Santiago do Cacém,
+PT1510,Seixal,P15,Lisbonne et vallée du Tage,198254,38.6066,-9.0962,epique,10,Seixal,Seixal,Q990448,Seixal,Seixal - Portugal (38274039562) (cropped).jpg
+PT1511,Sesimbra,P15,Lisbonne et vallée du Tage,59440,38.4983,-9.1248,peucommun,47,Sesimbra,Sesimbra,Q1006408,Sesimbra,View onto Sesimbra (Portugal) witch Ocean in the Background.jpg
+PT1512,Setúbal,P15,Lisbonne et vallée du Tage,141266,38.5086,-8.7927,rare,22,Setúbal,Setúbal,Q173699,Setúbal,"Fuerte de San Felipe, Setúbal, Portugal, 2012-05-11, DD 13.JPG"
+PT1513,Sines,P15,Lisbonne et vallée du Tage,16943,37.9079,-8.7513,peucommun,131,Sines,Sines,Q372922,Sines,"Playa Vasco de Gama, Sines, Portugal, 2021-09-12, DD 27-38 PAN.jpg"
+PT1601,Arcos de Valdevez,P16,Nord,20450,41.8975,-8.368,peucommun,115,Arcos de Valdevez,Arcos de Valdevez,Q490302,Arcos de Valdevez,Arcos de Valdevez Igreja da Lapa View.jpg
+PT1602,Caminha,P16,Nord,17173,41.8539,-8.8037,peucommun,127,Caminha,Caminha,Q1029544,Caminha,Torre do Relogio - Caminha.JPG
+PT1603,Melgaço,P16,Nord,7111,42.0695,-8.2417,commun,202,Melgaço,Melgaço,Q491888,Melgaço (Portugal),Melgaço - panoramio (11).jpg
+PT1604,Monção,P16,Nord,18230,42.0272,-8.4606,peucommun,121,Monção,Monção,Q425738,Monção (Portugal),Monção praza.jpg
+PT1605,Paredes de Coura,P16,Nord,8721,41.9183,-8.5523,commun,184,Paredes de Coura,Paredes de Coura,Q489105,Paredes de Coura,Antiga Cadeia de Paredes de Coura - 08.jpg
+PT1606,Ponte da Barca,P16,Nord,11115,41.8212,-8.2568,commun,170,Ponte da Barca,Ponte da Barca,Q491484,Ponte da Barca,
+PT1607,Ponte de Lima,P16,Nord,42933,41.7703,-8.5935,peucommun,70,Ponte de Lima,Ponte de Lima,Q490180,Ponte de Lima,Ponte Ponte Lima.JPG
+PT1608,Valença,P16,Nord,15699,42.0022,-8.6109,peucommun,138,Valença,Valença,Q492475,Valença (Portugal),Valença do Minho - Situação geral.jpg
+PT1609,Viana do Castelo,P16,Nord,92860,41.7121,-8.7543,rare,29,Viana do Castelo,Viana do Castelo,Q208158,Viana do Castelo,Viana do Castelo.JPG
+PT1610,Vila Nova de Cerveira,P16,Nord,10051,41.9169,-8.7088,commun,175,Vila Nova de Cerveira,Vila Nova de Cerveira,Q164434,Vila Nova de Cerveira,Cerveira igreja.jpg
+PT1701,Alijó,P17,Nord,10096,41.3026,-7.4733,commun,174,Alijó,Alijó,Q712064,Alijó,Pinhão-20140913.jpg
+PT1702,Boticas,P17,Nord,4811,41.6527,-7.8076,commun,242,Boticas,Boticas,Q894746,Boticas,Boticas Tras os Montes.jpg
+PT1703,Chaves,P17,Nord,38014,41.755,-7.48,peucommun,77,Chaves,Chaves,Q504580,Chaves (Portugal),Chaves Rio Tâmega e Madalena Jardim Público.jpg
+PT1704,Mesão Frio,P17,Nord,3381,41.1705,-7.874,commun,260,Mesão Frio,Mesão Frio,Q1006385,Mesão Frio,Torre da Igreija de São Nicolau.jpg
+PT1705,Mondim de Basto,P17,Nord,6252,41.382,-7.8938,commun,216,Mondim de Basto,Mondim de Basto,Q932771,Mondim de Basto,Mondimv04.jpg
+PT1706,Montalegre,P17,Nord,8662,41.7807,-7.939,commun,186,Montalegre,Montalegre,Q757860,Montalegre,Castelo montalegre.JPG
+PT1707,Murça,P17,Nord,5100,41.4348,-7.4426,commun,237,Murça,Murça,Q513049,Murça,
+PT1708,Peso da Régua,P17,Nord,14421,41.1752,-7.7197,commun,143,Peso da Régua,Peso da Régua,Q757858,Peso da Régua,Régua - Museu do Douro na Região do Alto Douro.jpg
+PT1709,Ribeira de Pena,P17,Nord,5836,41.4819,-7.8276,commun,222,Ribeira de Pena,Ribeira de Pena,Q1006378,Ribeira de Pena,Câmara Municipal de Ribeira de Pena - Portugal (5382566052).jpg
+PT1710,Sabrosa,P17,Nord,5576,41.2299,-7.5959,commun,230,Sabrosa,Sabrosa,Q1006389,Sabrosa,Monumento a Fernão de Magalhães - Sabrosa (cropped).jpg
+PT1711,Santa Marta de Penaguião,P17,Nord,6043,41.2226,-7.7978,commun,219,Santa Marta de Penaguião,Santa Marta de Penaguião,Q1006372,Santa Marta de Penaguião,Câmara Municipal de Santa Marta de Penaguião - Portugal (8190994489).jpg
+PT1712,Valpaços,P17,Nord,14247,41.5862,-7.347,commun,146,Valpaços,Valpaços,Q757856,Valpaços,Igreja Matriz (50736242848).jpg
+PT1713,Vila Pouca de Aguiar,P17,Nord,11794,41.5124,-7.6144,commun,164,Vila Pouca de Aguiar,Vila Pouca de Aguiar,Q1006397,Vila Pouca de Aguiar,Castelo de Aguiar 03.JPG
+PT1714,Vila Real,P17,Nord,52964,41.3338,-7.7075,peucommun,55,Vila Real,Vila Real,Q503856,Vila Real,Pelourinho Vila Real 01.JPG
+PT1801,Armamar,P18,Centre,5545,41.1039,-7.6739,commun,232,Armamar,Armamar,Q558610,Armamar,Armamar - Portugal (14260885930).jpg
+PT1802,Carregal do Sal,P18,Centre,9597,40.4625,-7.9682,commun,179,Carregal do Sal,Carregal do Sal,Q796938,Carregal do Sal,Igreja de S. Brás - Carregal do Sal - Portugal (1519194484).jpg
+PT1803,Castro Daire,P18,Centre,13400,40.9148,-7.93,commun,151,Castro Daire,Castro Daire,Q861199,Castro Daire,Castro Daire (52739329162).jpg
+PT1804,Cinfães,P18,Centre,17485,41.0383,-8.1653,peucommun,126,Cinfães,Cinfães,Q861464,Cinfães,Vila de Cinfães.jpg
+PT1805,Lamego,P18,Centre,24768,41.0867,-7.809,peucommun,101,Lamego,Lamego,Q117591,Lamego,Lamego Avenida2.jpg
+PT1806,Mangualde,P18,Centre,19479,40.5936,-7.7601,peucommun,120,Mangualde,Mangualde,Q597789,Mangualde,
+PT1807,Moimenta da Beira,P18,Centre,9893,40.9638,-7.6371,commun,176,Moimenta da Beira,Moimenta da Beira,Q862822,Moimenta da Beira,Moimenta.jpg
+PT1808,Mortágua,P18,Centre,9185,40.4168,-8.245,commun,183,Mortágua,Mortágua,Q861592,Mortágua,Mortágua tarde.JPG
+PT1809,Nelas,P18,Centre,13941,40.5325,-7.8742,commun,147,Nelas,Nelas,Q687790,Nelas,CM-nelas.jpg
+PT1810,Oliveira de Frades,P18,Centre,10502,40.7192,-8.271,commun,172,Oliveira de Frades,Oliveira de Frades,Q861584,Oliveira de Frades,Oliveirafrades.JPG
+PT1811,Penalva do Castelo,P18,Centre,7160,40.6643,-7.6677,commun,201,Penalva do Castelo,Penalva do Castelo,Q780374,Penalva do Castelo,Igreja matriz de Penalva do Castelo.jpg
+PT1812,Penedono,P18,Centre,2506,40.9588,-7.394,commun,275,Penedono,Penedono,Q861589,Penedono,
+PT1813,Resende,P18,Centre,9535,41.0708,-7.9485,commun,180,Resende,Resende,Q863692,Resende (Portugal),SMMouros 01.jpg
+PT1814,Santa Comba Dão,P18,Centre,11140,40.4043,-8.1121,commun,169,Santa Comba Dão,Santa Comba Dão,Q861208,Santa Comba Dão,Santa comba dão.jpg
+PT1815,São João da Pesqueira,P18,Centre,6458,41.1384,-7.4395,commun,211,São João da Pesqueira,São João da Pesqueira,Q1010466,São João da Pesqueira,Casa do Cabo.jpg
+PT1816,São Pedro do Sul,P18,Centre,15867,40.8191,-8.0523,peucommun,136,São Pedro do Sul,São Pedro do Sul,Q1484005,São Pedro do Sul (Portugal),São-Pedro-do-Sul Rio-Vouga1 PT.jpg
+PT1817,Sátão,P18,Centre,11295,40.7647,-7.6726,commun,168,Sátão,Sátão,Q923784,Sátão,Sátão ( Portugal ).jpg
+PT1818,Sernancelhe,P18,Centre,4949,40.9226,-7.4926,commun,239,Sernancelhe,Sernancelhe,Q1003140,Sernancelhe,Igreja Matriz de Sernancelhe.jpg
+PT1819,Tabuaço,P18,Centre,4516,41.0805,-7.5738,commun,244,Tabuaço,Tabuaço,Q1010659,Tabuaço,Valença do Douro.jpg
+PT1820,Tarouca,P18,Centre,7448,41.0072,-7.7593,commun,198,Tarouca,Tarouca,Q990460,Tarouca,
+PT1821,Tondela,P18,Centre,26912,40.5428,-8.0963,peucommun,92,Tondela,Tondela,Q796656,Tondela,Espigueiro Guardao.jpg
+PT1822,Vila Nova de Paiva,P18,Centre,4405,40.8797,-7.7714,commun,247,Vila Nova de Paiva,Vila Nova de Paiva,Q1003146,Vila Nova de Paiva,Vila Nova de Paiva - Portugal (53216410433).jpg
+PT1823,Viseu,P18,Centre,109166,40.6959,-7.9013,rare,24,Viseu,Viseu,Q117676,Viseu (Portugal),Nt-Viseu-Se de Viseu-traseira.jpg
+PT1824,Vouzela,P18,Centre,9668,40.6539,-8.1809,commun,177,Vouzela,Vouzela,Q1012714,Vouzela,IgrejaMatrizCambra.jpg

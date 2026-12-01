@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '1e21975c41ab';
+const VERSION_JEU = '1091684b4c65';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -2641,6 +2641,18 @@ function bqDepChoixHtml(bq){
       <button class="gl-r bt-fortifier${a ? ' arme' : ''}" data-bq-dep-ici="${echapperTexte(c.code)}">${a ? `Confirmer · ${prix} lingots` : 'Ici'}</button></div>`;
   }).join('') + (mes.length > 6 ? `<p class="gl-vide">+ ${mes.length - 6} autre${mes.length - 6 > 1 ? 's' : ''} : affine la recherche (les moins exposées aux Radars d’abord).</p>` : '');
 }
+// patch573 : le Radar se déplace (s3-100)
+const rdDepPrix = () => Number(btReglage('radar_deplacer_prix', 10)) || 10;
+async function radarDeplacer(code){
+  const { error } = await sb.rpc('radar_deplacer', { p_vers: code });
+  if(error) notifier({ type: 'erreur', titre: 'Déplacer le Radar', texte: messageLisible(error.message) });
+  else {
+    const c = collectionMap.get(code);
+    notifier({ type: 'succes', titre: 'Radar en route', texte: `${c ? c.nom + ' : p' : 'P'}rêt dans ${btReglage('construction_h', 6)} h. Il ne voit rien d’ici là. Tu peux annuler pendant 10 minutes.` });
+  }
+  await chargerBatiments();
+  if(panneauCommune === code && collectionMap.get(code)){ const a = panneauAncre; ouvrirPanneau(code, a ? a.x : 40, a ? a.y : 40); }
+}
 async function banqueDeplacer(code){
   const { error } = await sb.rpc('banque_deplacer', { p_vers: code });
   if(error) notifier({ type: 'erreur', titre: 'Déplacer la Banque', texte: messageLisible(error.message) });
@@ -5063,6 +5075,10 @@ document.getElementById('mapPanneau').addEventListener('click', (e) => {
     b.disabled = true;
     batimentAnnuler(code, t);
     return;
+  }
+  if(quoi === 'bt-rd-dep'){   // patch573 : en deux temps
+    if(btArme !== code + '|rddep'){ btArme = code + '|rddep'; const a = panneauAncre; ouvrirPanneau(code, a ? a.x : 40, a ? a.y : 40); return; }
+    btArme = null; b.disabled = true; radarDeplacer(code); return;
   }
   if(quoi === 'bt-bq-dep'){   // patch375 : en deux temps
     if(btArme !== code + '|bqdep'){ btArme = code + '|bqdep'; const a = panneauAncre; ouvrirPanneau(code, a ? a.x : 40, a ? a.y : 40); return; }
@@ -12188,10 +12204,11 @@ function blocBatimentsEtat(code, c){
   const rd = B.radar && B.radar.code === code ? B.radar : null;   // patch371 : le Radar
   if(rd){
     const pret = btPretDans(rd) <= 0, nv = (rd.voit || []).length + (rd.voit_banques || []).length, po = Number(rd.portee_km) || rdReglage('portee_km', 50);   // patch555   // patch375
+    const route = !!rd.deplacee && !pret;   // patch573
     html += `<div class="bt bt-radar">
-      <div class="bt-haut">${ICONE_RADAR}Radar <b>${pret ? (nv ? nv + ' bâtiment' + (nv > 1 ? 's' : '') + ' en vue' : 'rien en vue') : 'prêt dans ' + formatDuree(btPretDans(rd))}</b></div>
-      <p class="bt-txt">Il voit les Centres de recherche et les Banques à moins de <b>${po} km</b>, même secrets : ils apparaissent sur ta carte, et leur propriétaire est prévenu. Visible de tous : si on te prend ${echapperHtml(c.nom)}, il est détruit. Le détail est dans ${nCombat()} › Bâtiments.</p>
-      ${pret ? '' : btAnnulerHtml(code, 'radar')}
+      <div class="bt-haut">${ICONE_RADAR}Radar <b>${pret ? (nv ? nv + ' bâtiment' + (nv > 1 ? 's' : '') + ' en vue' : 'rien en vue') : (route ? 'en route · ' : '') + 'prêt dans ' + formatDuree(btPretDans(rd))}</b></div>
+      <p class="bt-txt">${route ? '<b>Déplacement en cours</b> : il ne voit rien avant la fin du chantier. ' : ''}Il voit les Centres de recherche et les Banques à moins de <b>${po} km</b>, même secrets : ils apparaissent sur ta carte, et leur propriétaire est prévenu. Visible de tous : si on te prend ${echapperHtml(c.nom)}, il est détruit.${pret ? ` Tu peux le déplacer pour ${rdDepPrix()} lingots : « Déplacer le Radar ici » sur une autre de tes communes.` : ''} Le détail est dans ${nCombat()} › Bâtiments.</p>
+      ${pret ? '' : route ? btDepAnnHtml(rd, 'radar') : btAnnulerHtml(code, 'radar')}
     </div>`;
   }
   const ce = B.centre && B.centre.code === code ? B.centre : null;   // patch260
@@ -12287,6 +12304,11 @@ function blocBatimentsActions(code, c){
     const pr = rdReglage('prix', 30), nl = lingotsActuels();
     const bloque = !nF ? 'Il te faut d’abord une Fonderie' : nl < pr ? `Il te faut ${pr} lingots (tu en as ${nl})` : '';
     boutons.push(`<button class="pc-action bt-action${arme('radar') ? ' arme' : ''}" data-pc="bt-construire" data-bt="radar" ${bloque ? 'disabled' : ''}>${ICONE_RADAR}<span>${arme('radar') ? `Confirmer : ${pr} lingots` : 'Construire le Radar ici'}<small>${bloque || `Prêt dans ${h} h · un seul · <b class="bt-plus">voit les Centres de recherche et les Banques à moins de ${rdReglage('portee_km', 50)} km, même secrets</b> · visible de tous`}</small></span><span class="prix">${pr} ${ICONE_LINGOT}</span></button>`);
+  }
+  if(B.radars_ouverts && B.radar && B.radar.code !== code && btPretDans(B.radar) <= 0){   // patch573 : déplacer le Radar ici
+    const pd = rdDepPrix(), nl = lingotsActuels();
+    const bloque = nl < pd ? `Il te faut ${pd} lingots (tu en as ${nl})` : '';
+    boutons.push(`<button class="pc-action bt-action${arme('rddep') ? ' arme' : ''}" data-pc="bt-rd-dep" ${bloque ? 'disabled' : ''}>${ICONE_RADAR}<span>${arme('rddep') ? `Confirmer : le Radar de ${echapperHtml(B.radar.nom)} vient ici` : 'Déplacer le Radar ici'}<small>${bloque || `Prêt dans ${h} h · ne voit rien pendant le chantier · annulable 10 min`}</small></span><span class="prix">${pd} ${ICONE_LINGOT}</span></button>`);
   }
   if(B.bombes_ouvertes && B.centre && B.centre.code !== code && btPretDans(B.centre) <= 0){   // patch371 : déménager le Centre ici
     const net = crDemenagerPrix(), nl = lingotsActuels(), n = rdRadarsAutour(code);
@@ -12642,11 +12664,12 @@ function radarHtml(){
   if(!r){
     corps = `<p class="gl-vide">${prix} lingots, une Fonderie demandée. Ouvre une de tes communes sur la carte et choisis « Construire le Radar ici ». Il voit les Centres de recherche et les Banques à moins de ${po} km, même secrets, et leur propriétaire est prévenu. Il est visible de tous.</p>`;
   } else {
-    const pret = btPretDans(r) <= 0, a = btArme === r.code + '|annuler-radar';
+    const pret = btPretDans(r) <= 0, a = btArme === r.code + '|annuler-radar', route = !!r.deplacee && !pret;   // patch573
     const fin = pret ? '<span class="btl-etat ok">Actif</span>'
+      : route ? (btDepAnnHtml(r, 'radar') || `<span class="btl-etat cours">en route</span>`)
       : btSousAssaut(r.code) ? `<span class="btl-etat cours">prêt dans ${formatDuree(btPretDans(r))}</span>`
       : `<button type="button" class="gl-r bt-ann${a ? ' arme' : ''}" data-bt-annuler="${echapperTexte(r.code)}" data-bt-type="radar">${a ? 'Confirmer ?' : 'Annuler'}</button>`;
-    const sous = pret ? `Voit à ${po} km autour` : `Prêt dans ${formatDuree(btPretDans(r))} · ${prix} lingots rendus si tu annules`;
+    const sous = pret ? `Voit à ${po} km autour · pour le déplacer (${rdDepPrix()} lingots), touche une autre de tes communes sur la carte` : route ? `En route · prêt dans ${formatDuree(btPretDans(r))}` : `Prêt dans ${formatDuree(btPretDans(r))} · ${prix} lingots rendus si tu annules`;   // patch573
     const V = r.voit || [], VB = r.voit_banques || [];   // patch375
     corps = `<div class="btl"><span class="btl-ic rd-ic">${ICONE_RADAR}</span><span class="btl-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(r.code)}">${echapperTexte(r.nom)} (${echapperTexte(r.dept)})</button><small>${sous}</small></span>${fin}</div>`
       + (!pret ? '' : (V.length || VB.length) ? `<div class="rd-liste">${V.map(x => `<div class="rd-l"><span class="rd-km">${String(x.km).replace('.', ',')} km</span><span class="rd-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(x.code)}">Centre de ${echapperTexte(x.nom)} (${echapperTexte(x.dept)})</button><small>${echapperHtml(x.pseudo || 'un joueur')} · ${x.bombe ? '<b class="rd-rouge">bombe en préparation</b>' : 'pas de bombe en préparation'}${x.pret === false ? ' · en construction' : ''}</small></span></div>`).join('')}${VB.map(x => `<div class="rd-l"><span class="rd-km">${String(x.km).replace('.', ',')} km</span><span class="rd-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(x.code)}">Banque de ${echapperTexte(x.nom)} (${echapperTexte(x.dept)})</button><small>${echapperHtml(x.pseudo || 'un joueur')} · <b class="rd-or">prends sa commune : tu pilles la moitié de son contenu</b>${x.pret === false ? ' · en chantier' : ''}</small></span></div>`).join('')}</div>`

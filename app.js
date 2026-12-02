@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '1091684b4c65';
+const VERSION_JEU = 'd0d147e72023';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -13033,6 +13033,16 @@ function ouvrirMallette(){
   $m('clavier').innerHTML = R.map(r => [...r].map(l => `<button type="button" class="ml-k" data-k="${l}">${l}</button>`).join('')).join('')
     + '<button type="button" class="ml-k ml-eff" data-k="⌫" aria-label="Effacer">⌫</button><button type="button" class="ml-k ml-ok" data-k="OK" id="ml-kOk" disabled>VALIDER</button>';
   $m('clavier').addEventListener('pointerdown', (e) => { const b = e.target.closest('.ml-k'); if(b && !b.disabled){ e.preventDefault(); mlAppuyer(b.dataset.k); } });
+  // patch574 : on cherche la touche sous le doigt (rectangle à l'écran), quel que soit l'élément que le navigateur croit touché
+  fond.addEventListener('pointerdown', (e) => {
+    if(!ML || ML.etat !== 'cible') return;
+    const x = e.clientX, y = e.clientY;
+    const sous = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+    const k = [...fond.querySelectorAll('.ml-k')].find(b => !b.disabled && sous(b));
+    if(k){ e.preventDefault(); e.stopPropagation(); mlAppuyer(k.dataset.k); return; }
+    const s = [...fond.querySelectorAll('.ml-sg')].find(sous);
+    if(s && !s.classList.contains('ml-loin') && !s.classList.contains('ml-vide') && ML.res[+s.dataset.i]){ e.preventDefault(); e.stopPropagation(); mlVerrouiller(ML.res[+s.dataset.i]); }
+  }, true);
   $m('sugg').addEventListener('pointerdown', (e) => { const d = e.target.closest('.ml-sg'); if(!d || d.classList.contains('ml-loin') || d.classList.contains('ml-vide')) return; e.preventDefault(); mlVerrouiller(ML.res[+d.dataset.i]); });
   $m('malle').addEventListener('click', () => { if(ML && ML.etat === 'ferme') mlOuvrir(); });
   $m('cle').addEventListener('click', mlTournerCle);

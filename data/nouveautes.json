@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-02",
+  "nouveautes": [],
+  "correctifs": [
+   "Mallette de frappe : sur téléphone, toutes les touches du clavier répondent (seule la première ligne marchait chez certains)."
+  ]
+ },
+ {
   "date": "2026-12-01",
   "nouveautes": [
    "🏗️ Bâtiments : un déplacement (Fonderie, Forteresse, Banque, Artillerie) s'annule pendant 10 minutes. Le bâtiment revient à sa place, prêt, et tes lingots sont rendus. Idée d'Arkhannou.",

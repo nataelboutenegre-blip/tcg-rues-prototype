@@ -1,7 +1,9 @@
 [
  {
   "date": "2026-12-02",
-  "nouveautes": [],
+  "nouveautes": [
+   "🗺️ Carte en « Raretés » : touche une rareté de la légende pour ne voir qu'elle (toutes les rares, toutes les légendaires…), touche-la encore pour tout revoir (idée d'Arkhannou)."
+  ],
   "correctifs": [
    "Mallette de frappe : sur téléphone, toutes les touches du clavier répondent (seule la première ligne marchait chez certains)."
   ]

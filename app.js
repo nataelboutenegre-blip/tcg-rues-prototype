@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'd0d147e72023';
+const VERSION_JEU = '285e45592a44';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -3361,8 +3361,9 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
       if(parJT){   // patch294 : la couleur de la rareté, puis un seul trait autour de chaque territoire
         for(const [kt, p] of parJT){
           const sep = kt.lastIndexOf('|'), id = kt.slice(0, sep), t = kt.slice(sep + 1);
-          ctx.globalAlpha = opaciteJoueur(id, 0.9);
-          ctx.fillStyle = COULEURS_FILTRE[t] || '#7E8BA0'; ctx.fill(p);
+          const eteinte = CALQUES.rarSeule && CALQUES.rarSeule !== t;   // patch575 : une seule rareté affichée
+          ctx.globalAlpha = eteinte ? 1 : opaciteJoueur(id, 0.9);
+          ctx.fillStyle = eteinte ? '#1C2B45' : (COULEURS_FILTRE[t] || '#7E8BA0'); ctx.fill(p);
           if(interieur > 0){   // patch403
             ctx.globalAlpha = opaciteJoueur(id, 0.55 * interieur);
             ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(0.7); ctx.stroke(p);
@@ -3375,7 +3376,7 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
           if(!bord) continue;
           ctx.save();
           ctx.clip(chemin);
-          ctx.globalAlpha = opaciteJoueur(id, 1);
+          ctx.globalAlpha = opaciteJoueur(id, CALQUES.rarSeule ? 0.3 : 1);   // patch575
           ctx.strokeStyle = j.couleur; ctx.lineWidth = trait(j.moi ? 10 : 8); ctx.stroke(bord);
           ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(2.2); ctx.stroke(bord);
           ctx.restore();
@@ -3570,6 +3571,18 @@ function dessinerMarqueursCanvas(ctx, liste, joueurs, k, legendairesSeules){
   const e = 1 / Math.max(1, mapZoom);
   const vue = vueCarteUnites(12);   // patch145
   const rarCouleur = SAISON2 && CALQUES.couleur === 'raretes' && !zoomDepts();   // patch294, patch514
+  const seuleLoin = SAISON2 && CALQUES.couleur === 'raretes' && zoomDepts() && ['rare', 'epique', 'legendaire'].includes(CALQUES.rarSeule) ? CALQUES.rarSeule : null;   // patch575
+  if(seuleLoin){
+    for(const c of liste){
+      if(c.tier !== seuleLoin || c.x < vue[0] || c.x > vue[2] || c.y < vue[1] || c.y > vue[3] || !joueurs.get(c.joueur)) continue;
+      ctx.globalAlpha = opaciteJoueur(c.joueur, 1);
+      ctx.beginPath(); ctx.arc(c.x, c.y, (seuleLoin === 'rare' ? 2.4 : 3.2) * e, 0, Math.PI * 2);
+      ctx.fillStyle = COULEURS_FILTRE[seuleLoin]; ctx.fill();
+      ctx.strokeStyle = '#07111F'; ctx.lineWidth = 0.8 * e; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
   for(const c of liste){
     const au = auroreFront(c.code);   // patch228
     if(rarCouleur && !au) continue;   // patch294
@@ -3652,7 +3665,7 @@ const CALQUES = (() => {
   // « passage » est eteint au depart : il demande un chargement de plus et
   // n'a de sens que pour un joueur qui a deja perdu des communes
   const defaut = { regions: true, depts: true, communes: true, noms: true,
-                   raretes: true, passage: false, clans: false, batiments: true, motifs: true, figer: false, couleur: 'joueurs', clanVue: 'contour' };   // patch514 : figer   // patch294 : couleur ; patch413 : clanVue
+                   raretes: true, passage: false, clans: false, batiments: true, motifs: true, figer: false, couleur: 'joueurs', clanVue: 'contour', rarSeule: null };   // patch575 : rarSeule   // patch514 : figer   // patch294 : couleur ; patch413 : clanVue
   try {
     const v = JSON.parse(localStorage.getItem(CLE_CALQUES) || '{}');
     return Object.assign(defaut, v);
@@ -30943,6 +30956,12 @@ function couleursRendre(){
         if(typeof frontZone !== 'undefined' && frontZone === 'outremer' && typeof OMF !== 'undefined') for(const d of OMF.tuiles.keys()) omfDessiner(d);
         return;
       }
+      const rs = e.target.closest('[data-rarseule]');   // patch575
+      if(rs){
+        CALQUES.rarSeule = CALQUES.rarSeule === rs.dataset.rarseule ? null : rs.dataset.rarseule;
+        enregistrerCalques(); couleursRendre(); CV.donneesSignature = ''; demanderDessin();
+        return;
+      }
       const b = e.target.closest('[data-couleur]');
       if(!b || b.dataset.couleur === CALQUES.couleur) return;
       CALQUES.couleur = b.dataset.couleur;
@@ -30959,7 +30978,9 @@ function couleursRendre(){
   z.innerHTML = `<span class="mc-lib">Couleurs :</span><span class="mc-seg" role="group" aria-label="Couleurs de la carte">
       <button type="button" data-couleur="joueurs" aria-pressed="${!r}" class="${r ? '' : 'on'}">Joueurs</button>
       <button type="button" data-couleur="raretes" aria-pressed="${r}" class="${r ? 'on' : ''}">Raretés</button></span>
-    ${r ? `<span class="mc-leg">${['commun', 'peucommun', 'rare', 'epique', 'legendaire'].map(t => `<span><i style="background:${COULEURS_FILTRE[t]}"></i>${LIB[t]}</span>`).join('')}</span>` : ''}
+    ${r ? `<span class="mc-leg">${['commun', 'peucommun', 'rare', 'epique', 'legendaire'].map(t => { const s = CALQUES.rarSeule === t, off = CALQUES.rarSeule && !s;   // patch575 : boutons
+        return `<button type="button" class="mc-rar${s ? ' on' : ''}${off ? ' off' : ''}" data-rarseule="${t}" aria-pressed="${s}"><i style="background:${COULEURS_FILTRE[t]}"></i>${LIB[t]}${s ? ' seules' : ''}</button>`; }).join('')}</span>
+      <span class="mc-aide">${CALQUES.rarSeule ? 'Touche-la encore pour tout revoir.' : 'Touche une rareté pour ne voir qu’elle.'}</span>` : ''}
     ${CLANS && CALQUES.clans && !r ? `<span class="mc-clans"><span class="mc-lib">Clans :</span><span class="mc-seg" role="group" aria-label="Territoire des clans">
       <button type="button" data-clanvue="contour" aria-pressed="${CALQUES.clanVue !== 'plein'}" class="${CALQUES.clanVue !== 'plein' ? 'on' : ''}">Contour</button>
       <button type="button" data-clanvue="plein" aria-pressed="${CALQUES.clanVue === 'plein'}" class="${CALQUES.clanVue === 'plein' ? 'on' : ''}">Plein</button></span></span>` : ''}`;   // patch413

@@ -1,0 +1,686 @@
+pays,code,departement,commune,monument,langues,dessin,taille,type,image,wikidata,autres,suivants
+IT,IT058091,IRM,Rome,Colisée,148,antique,grand,stade,Colosseo 2020.jpg,Q10285,458,Panthéon (81) ; Forum Romain (72) ; fontaine de Trevi (68)
+IT,IT063058,INA,Pompei,Pompéi,122,antique,grand,site archéologique,Pompeii (4873744179).jpg,Q43332,11,villa des Mystères (29) ; maison du Faune (19) ; amphithéâtre de Pompéi (18)
+IT,IT050026,IPI,Pise,tour de Pise,119,cathedrale,grand,tour inclinée,Campanile Dôme - Pise (IT52) - 2022-08-31 - 20.jpg,Q39054,9,piazza dei Miracoli (50) ; Dôme de Pise (38) ; église Santa Maria della Spina (16)
+IT,IT015146,IMI,Milan,dôme de Milan,78,cathedrale,grand,église,20110724 Milan Cathedral 5260.jpg,Q18068,56,La Scala (74) ; église Santa Maria delle Grazie de Milan (55) ; château des Sforza (44)
+IT,IT063064,INA,Ercolano,Herculanum,72,antique,grand,musée,"Antigua ciudad de Herculano, Italia, 2023-03-27, DD 141.jpg",Q178813,1,villa des Papyrus (29)
+IT,IT048017,IFI,Florence,cathédrale Santa Maria del Fiore,71,cathedrale,grand,cathédrale,Florence Duomo from Michelangelo hill.jpg,Q191739,55,galerie des Offices (74) ; ponte Vecchio (51) ; palais de la Seigneurie (48)
+IT,IT027042,IVE,Venise,basilique Saint-Marc,65,cathedrale,grand,cathédrale,Venice - St. Marc's Basilica 01.jpg,Q172988,96,palais des Doges (60) ; place Saint-Marc (54) ; pont du Rialto (52)
+IT,IT110001,IBT,Andria,Castel del Monte,58,palais,grand,musée national italien,Castel del Monte - Andria.jpg,Q215897,0,
+IT,IT065025,ISA,Capaccio Paestum,Paestum,57,antique,grand,site archéologique,Aerial image of Paestum (view from the south).jpg,Q329967,0,
+IT,IT061022,ICE,Caserte,palais de Caserte,54,palais,grand,musée d'art,Aerial image of the Palace of Caserta (view from the south).jpg,Q327983,0,
+IT,IT058104,IRM,Tivoli,villa d'Hadrien,52,antique,grand,site archéologique,Tivoli - Wall of the Poikile of Hadrian's Villa (Villa Adriana) - 2019.jpg,Q272777,2,villa d'Este (47) ; temple de Vesta (16)
+IT,IT039014,IRA,Ravenne,basilique Saint-Vital,51,cathedrale,grand,église,Basilica of San Vitale.jpg,Q721817,8,mausolée de Galla Placidia (37) ; basilique Saint-Apollinaire-le-Neuf (33) ; basilique Saint-Apollinaire de Classe (30)
+IT,IT065009,ISA,Ascea,Élée,50,antique,grand,site archéologique de la Grèce antique,Velia Excavation and Tower.jpg,Q272968,0,
+IT,IT054001,IPG,Assise,basilique Saint-François,49,cathedrale,grand,basilique mineure,BasilicaDiSanFrancescoAssisiMar262024 02.jpg,Q207486,7,Portioncule (22) ; basilique Sainte-Marie-des-Anges d'Assise (21) ; San Damiano (19)
+IT,IT063060,INA,Pouzzoles,Cumes,49,antique,grand,site archéologique,Cumae acropolis seen from lower city AvL.JPG,Q243456,1,amphithéâtre de Pouzzoles (14)
+IT,IT086014,IEN,Piazza Armerina,villa romaine du Casale,48,antique,grand,musée,Villa Romana del Casale - Plan (numbered).jpg,Q505617,0,
+IT,IT052032,ISI,Sienne,cathédrale Notre-Dame-de-l'Assomption de Sienne,45,cathedrale,grand,cathédrale catholique,Duomo di Siena-9635.jpg,Q282554,6,piazza del Campo (31) ; Palazzo Pubblico (22) ; torre del Mangia (16)
+IT,IT023091,IVR,Vérone,Arènes de Vérone,44,antique,moyen,théâtre,Arena-XE3F2406a.jpg,Q641556,12,pont de pierre (25) ; cathédrale Santa Maria Matricolare de Vérone (22) ; basilique San Zeno de Vérone (21)
+IT,IT063049,INA,Naples,Teatro San Carlo,44,palais,moyen,opéra,"Teatro de San Carlos, Nápoles, Italia, 2023-03-25, DD 184-186 HDR.jpg",Q628491,38,Castel Nuovo (35) ; cathédrale Notre-Dame-de-l'Assomption de Naples (33) ; palais royal de Naples (30)
+IT,IT081006,ITP,Castelvetrano,Sélinonte,43,antique,moyen,parc archéologique,Sicily Selinunte Temple E (Hera).JPG,Q952173,0,
+IT,IT024116,IVI,Vicence,villa Almerico Capra,39,chateau,moyen,musée privé,07-Villa-Rotonda-Palladio.jpg,Q505574,5,Teatro olimpico (27) ; palais Chiericati (22) ; basilique palladienne (21)
+IT,IT028060,IPD,Padoue,église du Santo,38,abbaye,moyen,basilique mineure,Sant'Antonio (Padua) - Facade.jpg,Q810139,8,chapelle des Scrovegni (38) ; Dôme de Padoue (22) ; Prato della Valle (18)
+IT,IT036023,IMO,Modène,cathédrale de Modène,38,cathedrale,moyen,cathédrale,Duomo di Modena 20.JPG,Q753721,4,torre Ghirlandina (25) ; Piazza Grande (16) ; Palazzo Ducale (12)
+IT,IT084001,IAG,Agrigente,Vallée des Temples,38,antique,moyen,site archéologique,Agrigento TemplesValley 0066.jpg,Q636774,3,temple de la Concorde (21) ; Olympéion d'Agrigente (16) ; cathédrale d'Agrigente (13)
+IT,IT117002,IVS,Barumini,Su Nuraxi,38,antique,moyen,musée,Central tower of the Nuraghe at Saint Antine of Torralba.jpg,Q253241,0,
+IT,IT001272,ITO,Turin,Résidences de la famille royale de Savoie,37,palais,moyen,ensemble architectural,Torino - Palazzo Reale - 1.jpg,Q461272,16,basilique de Superga (35) ; Mole Antonelliana (35) ; cathédrale Saint-Jean-Baptiste de Turin (35)
+IT,IT061097,ICE,Valle di Maddaloni,aqueduc Carolino,37,antique,moyen,aqueduc,Vanvitelli aqueduct.jpg,Q841554,0,
+IT,IT081003,ITP,Calatafimi-Segesta,Ségeste,37,antique,moyen,parc archéologique,"Segesta, Tempio greco.jpg",Q692847,0,
+IT,IT082053,IPA,Palerme,cathédrale de Palerme,36,cathedrale,moyen,cathédrale catholique,Palermo Cathedral BW 2025-04-29 11-57-44.jpg,Q1478407,22,Cappella Palatina (28) ; Teatro Massimo Vittorio Emanuele (28) ; église de la Martorana de Palerme (26)
+IT,IT078029,ICS,Cassano all'Ionio,Sybaris,35,antique,moyen,musée,Sibari-scavi-teatro.jpg,Q220583,0,
+IT,IT082049,IPA,Monreale,abbaye de Monreale,34,cathedrale,moyen,cathédrale,Monreale Cathedral 009 6388.jpg,Q1303856,0,
+IT,IT082070,IPA,Termini Imerese,Himère,31,antique,moyen,parc archéologique,Himera Viktoriatempel.jpg,Q1111219,0,
+IT,IT016024,IBG,Bergame,Académie Carrara,29,palais,petit,musée d'art,Bergamo accademia carrara esterno.jpg,Q338367,3,basilique Santa Maria Maggiore de Bergame (17) ; cathédrale Saint-Alexandre de Bergame (16) ; chapelle Colleoni (15)
+IT,IT055023,ITR,Orvieto,cathédrale d'Orvieto,29,cathedrale,petit,basilique mineure,Duomo di Orvieto 2014.JPG,Q10924,1,puits de Saint Patrick (12)
+IT,IT018072,IPV,Giussago,chartreuse de Pavie,28,abbaye,petit,monastère,748CertosaPaviaChiesa.JPG,Q654443,0,
+IT,IT058046,IRM,Grottaferrata,Tusculum,28,antique,petit,ruine,Rom Tusculum.jpg,Q754314,0,
+IT,IT088009,IRG,Raguse,Camarina,28,antique,petit,site archéologique,Camarina QuartierAltare 02.jpg,Q854843,1,cathédrale Saint Jean-Baptiste (12)
+IT,IT056009,IVT,Bomarzo,jardins de Bomarzo,27,palais,petit,parc,Monster in Parco dei Mostri (Bomarzo).jpg,Q574740,0,
+IT,IT001255,ITO,Sant'Ambrogio di Torino,abbaye Saint-Michel-de-la-Cluse,26,abbaye,petit,abbaye,Sant'Ambrogio di Torino - Sacra di San Michele - 2025-09-29 15-35-04 003.jpeg,Q19881,0,
+IT,IT046017,ILU,Lucques,cathédrale Saint-Martin,26,cathedrale,petit,cathédrale,Dome Lucques Duomo San Martino Lucca.jpg,Q1282278,4,San Frediano (17) ; église San Michele in Foro (16) ; place de l'Amphithéâtre (13)
+IT,IT060019,IFR,Cassino,abbaye du Mont-Cassin,26,abbaye,petit,séminaire,Abbazia Montecassino.jpg,Q334051,0,
+IT,IT077003,IMT,Bernalda,Métaponte,26,antique,petit,site archéologique,Hera Temple at Metaponto (Italy).jpg,Q1058770,0,
+IT,IT084014,IAG,Cattolica Eraclea,Héracléa Minoa,26,antique,petit,site archéologique,Ruins of a residential quarter - Heraclea Minoa - Italy 2015.JPG,Q1502156,0,
+IT,IT001164,ITO,Nichelino,pavillon de chasse de Stupinigi,25,palais,petit,palais,Exterior of the Palazzina di caccia of Stupinigi.jpg,Q19834,0,
+IT,IT020030,IMN,Mantoue,palais du Te,25,chateau,petit,villa,"Palazzo te, loggia di david 03.jpg",Q1261544,4,basilique Saint-André (25) ; palais ducal de Mantoue (23) ; cathédrale Saint-Pierre de Mantoue (18)
+IT,IT042022,IAN,Loreto,basilique de la Sainte Maison de Lorette,25,abbaye,petit,basilique mineure,Basilica Pontificia della Santa Casa di Loreto.jpg,Q654996,0,
+IT,IT056035,IVT,Montalto di Castro,Vulci,25,antique,petit,site archéologique,Vulci site.jpg,Q931172,0,
+IT,IT065087,ISA,Padula,chartreuse de Padula,25,palais,petit,musée national italien,Aerial image of Certosa di Padula (view from the southeast).jpg,Q1051820,0,
+IT,IT089001,ISR,Augusta,Megara Hyblaea,25,antique,petit,site archéologique,Megara Hyblaea 001.jpg,Q1457477,0,
+IT,IT010025,IGE,Gênes,Palazzo Rosso,24,palais,petit,palais,Palazzo rosso 00.JPG,Q2034331,12,dôme San Lorenzo (23) ; Palazzo Ducale (22) ; Opera Carlo Felice Genova (17)
+IT,IT035018,IRE,Canossa,château de Canossa,24,fort,petit,château fort,Castello (Canossa) - lato sud 3 2022-07-23.jpg,Q1033649,0,
+IT,IT038008,IFE,Ferrare,cathédrale Saint-Georges de Ferrare,24,cathedrale,petit,cathédrale,Ferrara 02.jpg,Q671933,3,château d'Este (22) ; palais Schifanoia (16) ; Palazzo dei Diamanti (15)
+IT,IT087015,ICT,Catane,cathédrale Sainte-Agathe de Catane,24,cathedrale,petit,cathédrale,Catania BW 2025-04-25 15-15-28.jpg,Q1499188,3,château d'Ursino (17) ; Teatro Massimo Vincenzo Bellini (14) ; basilique Sainte-Marie-de-l'Aumône de Catane (12)
+IT,IT099014,IRN,Rimini,temple Malatesta,24,cathedrale,petit,église,"Tempio malatestiano, esterno 04.JPG",Q1268593,1,pont de Tibère (16)
+IT,IT034027,IPR,Parme,cathédrale de Parme,23,cathedrale,petit,basilique mineure,Parma - Italy - July 7th 2013 - 07.jpg,Q1287889,5,théâtre Farnèse (16) ; baptistère de Parme (16) ; Teatro Regio (13)
+IT,IT037006,IBO,Bologne,arcades de Bologne,23,palais,petit,site patrimonial,I colori di Via Farini.jpg,Q3909051,17,basilique San Petronio (23) ; fontaine de Neptune (20) ; sanctuaire Madonna di San Luca (19)
+IT,IT058022,IRM,Castel Gandolfo,palais des papes de Castel Gandolfo,23,palais,petit,palais,Pontifical Palace (Castel Gandolfo).jpg,Q2739100,0,
+IT,IT082067,IPA,Santa Flavia,Solonte,23,antique,petit,site archéologique,2009-03-22 03-29 Sizilien 389 Solunto.jpg,Q631432,0,
+IT,IT108033,IMB,Monza,dôme de Monza,23,cathedrale,petit,cathédrale,"Monza, Duomo.jpg",Q1236608,0,
+IT,IT001292,ITO,Venaria Reale,Palais royal de Venaria,22,fort,petit,château fort,Reggia di Venaria Reale (Italy).jpg,Q19838,0,
+IT,IT022205,ITN,Trente,Dôme de Trente,22,cathedrale,petit,basilique mineure,"Trento, cattedrale di San Vigilio 2.jpg",Q621060,2,château du Bon-Conseil (15) ; Trento (12)
+IT,IT040007,IFC,Cesena,bibliothèque Malatestiana,22,palais,petit,bibliothèque publique,Biblioteca Malatestiana - Cesena 1.jpg,Q1113843,0,
+IT,IT041067,IPU,Urbino,palais ducal d'Urbin,22,palais,petit,palais,2012 Urbino - panorama dalla fortezza Albornoz 211.jpg,Q1267721,1,cathédrale d'Urbino (15)
+IT,IT056015,IVT,Caprarola,villa Farnèse,22,palais,petit,palazzo,Palazzo Farnese (Caprarola).jpg,Q597957,0,
+IT,IT065006,ISA,Amalfi,Dôme d'Amalfi,22,cathedrale,petit,cathédrale,Amalfi - Duomo di Sant'Andrea.jpg,Q686306,0,
+IT,IT083032,IME,Giardini-Naxos,Naxos,22,antique,petit,établissement humain,"Walls at Naxos, Sicily (71735239).jpg",Q1233293,0,
+IT,IT013075,ICO,Côme,cathédrale Notre-Dame-de-l'Assomption de Côme,21,cathedrale,petit,basilique mineure,Duomo di Como - panoramio (2).jpg,Q1101730,1,Palazzo Terragni (16)
+IT,IT032006,ITS,Trieste,cathédrale de Trieste,21,cathedrale,petit,cathédrale,Triest Kathedrale - Fassade 1 Campanile.jpg,Q1736225,3,Teatro Verdi (16) ; synagogue de Trieste (14) ; église de la Sainte-Trinité-et-Saint-Spiridion de Trieste (12)
+IT,IT056050,IVT,Tarquinia,nécropole de Monterozzi,21,palais,petit,musée,UrnesMonterozzi.jpg,Q2564175,0,
+IT,IT016098,IBG,Filago,église Saint-Barthélémy de Marne,20,cathedrale,petit,église,Marne Chiesa facciata.JPG,Q3669510,0,
+IT,IT024053,IVI,Lugo di Vicenza,villa Godi Malinverni,20,chateau,petit,villa veneta,VillaGodi 2007 07 07 01 retouched.jpg,Q2084394,0,
+IT,IT033005,IPC,Bobbio,abbaye de Bobbio,20,abbaye,petit,abbaye bénédictine,Abbazia di Bobbio.jpg,Q333844,0,
+IT,IT047014,IPT,Pistoia,dôme de Pistoie,20,cathedrale,petit,cathédrale,"Pistoia -Duomo, esterno-.JPG",Q2557858,1,Pieve Sant'Andrea (12)
+IT,IT058079,IRM,Pomezia,Lavinium,20,antique,petit,site archéologique,Pratica di mare 20140125 n.jpg,Q1352586,0,
+IT,IT010007,IGE,Camogli,Christ des Abysses,19,edifice,petit,statue de Jésus-Christ,Cristo degli abissi.jpg,Q869818,0,
+IT,IT019036,ICR,Crémone,cathédrale Notre-Dame-de-l’Assomption de Crémone,19,cathedrale,petit,cathédrale,20110725 Cremona Cathedral 5933.jpg,Q913182,0,
+IT,IT026039,ITV,Maser,villa Barbaro,19,chateau,petit,villa veneta,Villa Barbaro panoramica fronte Marcok.jpg,Q1071495,0,
+IT,IT051002,IAR,Arezzo,cathédrale San Donato,19,cathedrale,petit,cathédrale,Arezzo-cattedrale05.jpg,Q2263308,1,basilique San Francesco (13)
+IT,IT076048,IPZ,Melfi,château de Melfi,19,fort,petit,château fort,Castello di melfi1.JPG,Q3662690,0,
+IT,IT086002,IEN,Aidone,Morgantina,19,palais,petit,parc archéologique,MORGANTINA PANORAMA DALLA COLLINA OVEST.JPG,Q1947692,0,
+IT,IT115019,IOR,Cabras,Géants de mont Prama,19,antique,petit,site archéologique,"Età nuragica, giganti di monte prama, xiii-ix secolo ac ca., da cabras, guerriero 05, 01.jpg",Q1817134,0,
+IT,IT001219,ITO,Rivoli,château de Rivoli,18,fort,petit,château fort,CastelloRivoli.JPG,Q19844,0,
+IT,IT004179,ICN,Racconigi,château royal de Racconigi,18,fort,petit,château fort,Castello di Racconigi.jpg,Q19851,0,
+IT,IT023040,IVR,Isola della Scala,forteresses du quadrilatère,18,fort,petit,fortification,QuadrilateroAustriaco.png,Q280545,0,
+IT,IT026089,ITV,Vedelago,villa Emo,18,chateau,petit,musée privé,Villa Emo.jpg,Q1258865,0,
+IT,IT027023,IVE,Mira,villa Foscari,18,chateau,petit,musée privé,Villa Foscari 20070710-1.jpg,Q1139609,0,
+IT,IT030004,IUD,Aquileia,basilique patriarcale d'Aquilée,18,cathedrale,petit,basilique mineure,Basilica Patriarcale (Aquileia) - Exterior.jpg,Q810128,0,
+IT,IT036019,IMO,Maranello,musée Ferrari,18,palais,petit,musée d'un organisme public,Ferrari-Museum Maranello 1.JPG,Q2706867,0,
+IT,IT037056,IBO,Sant'Agata Bolognese,musée Lamborghini,18,palais,petit,musée privé,Lamborghini Museum .jpg,Q3329238,0,
+IT,IT038005,IFE,Codigoro,abbaye de Pomposa,18,abbaye,petit,église,Abbazia di pomposa 02.jpg,Q514366,0,
+IT,IT054039,IPG,Pérouse,dôme San Lorenzo,18,cathedrale,petit,cathédrale catholique,Catedral de perugia.jpg,Q1132503,2,Palazzo dei Priori (14) ; Cippe de Pérouse (12)
+IT,IT071033,IFG,Monte Sant'Angelo,sanctuaire Saint-Michel-Archange,18,abbaye,petit,basilique mineure,Sanctuary of Saint Michael the Archangel.jpg,Q1448870,0,
+IT,IT072006,IBA,Bari,cathédrale Santa Maria Assunta,18,cathedrale,petit,cathédrale,Bari BW 2016-10-19 13-57-32.jpg,Q383884,2,Teatro Petruzzelli (15) ; Château normand-souabe de Bari (17)
+IT,IT077021,IMT,Policoro,Héraclée,18,antique,petit,site archéologique,Area archeologica di Herakleia e Siris - 3.jpg,Q1568583,0,
+IT,IT083097,IME,Taormina,théâtre de Taormine,18,palais,petit,théâtre,Taormina BW 2012-10-05 16-23-05 stitch.jpg,Q747484,0,
+IT,IT003106,INO,Novare,basilique San Gaudenzio de Novare,17,cathedrale,petit,basilique mineure,"Novara, Basilica di San Gaudenzio 01.JPG",Q2639843,1,cathédrale Notre-Dame-de-l'Assomption de Novare (12)
+IT,IT013252,ICO,Tremezzina,villa Balbianello,17,chateau,petit,villa,Tremezzina - Villa del Balbianello - 2024-09-08 16-26-39 007.jpg,Q1759446,1,villa Carlotta (13)
+IT,IT018110,IPV,Pavie,basilique San Pietro in Ciel d'Oro,17,abbaye,petit,église,"0311 - Pavia - S. Pietro - Facciata - Foto Giovanni Dall'Orto, Oct 17 2009.jpg",Q2036332,3,cathédrale Saint-Étienne-et-Notre-Dame-de-l'Assomption de Pavie (15) ; basilique San Michele Maggiore (13) ; château Visconti (13)
+IT,IT021101,IBZ,Tirolo,château Tyrol,17,fort,petit,château fort,Tirol Schloss 01.jpg,Q1654198,0,
+IT,IT027031,IVE,Quarto d'Altino,Altinum,17,antique,petit,site archéologique,Altino scavi.JPG,Q441542,0,
+IT,IT053003,IGR,Capalbio,jardin des Tarots,17,palais,petit,musée privé,"Niki de saint-phalle, giardino dei tarocchi, ingresso 02.JPG",Q949846,0,
+IT,IT058029,IRM,Cerveteri,Chisra,17,antique,petit,site archéologique,"Cerveteri, necropoli della banditaccia, via sepolcrale principale, 02.jpg",Q2914373,1,nécropole de Banditaccia (15)
+IT,IT058120,IRM,Fiumicino,Portus,17,antique,petit,site archéologique,Fiumicino 03 (RaBoe).jpg,Q2037271,0,
+IT,IT063059,INA,Portici,palais royal de Portici,17,palais,petit,palais royal,Reggia di Portici1.jpg,Q1041792,0,
+IT,IT075035,ILE,Lecce,basilique Sainte-Croix de Lecce,17,cathedrale,petit,basilique mineure,Puglia Lecce3 tango7174.jpg,Q844111,1,Dôme de Lecce (15)
+IT,IT007027,IAO,Fénis,château de Fénis,16,fort,petit,château fort,CastelloDiFénisJuly292023 06.jpg,Q607126,0,
+IT,IT017029,IBS,Brescia,cathédrale de Brescia,16,cathedrale,petit,cathédrale,Cattedrale di Santa Maria Assunta Duomo nuovo facciata Brescia.jpg,Q2942599,1,Brescia (13)
+IT,IT028064,IPD,Piombino Dese,villa Cornaro,16,chateau,petit,villa veneta,VillaCornaro 2007 07 14 front 1.jpg,Q2698156,0,
+IT,IT030129,IUD,Udine,cathédrale d'Udine,16,cathedrale,petit,cathédrale catholique,UdineDuomoLatosx.jpg,Q1145812,1,Udine (12)
+IT,IT036022,IMO,Mirandola,château des Pic,16,fort,petit,château fort,Castello dei Pico a Mirandola - 1.jpg,Q27875946,1,Mirandola (12)
+IT,IT048035,IFI,Reggello,château de Sammezzano,16,chateau,petit,château,Castello di Sammezzano01.JPG,Q3662857,0,
+IT,IT052021,ISI,Pienza,Dôme de Pienza,16,cathedrale,petit,église,Dom Fassade3- s.jpg,Q620729,1,palais Piccolomini (14)
+IT,IT056008,IVT,Bolsena,Volsinii,16,antique,petit,site archéologique,"Volsinii, areadel.JPG",Q1398480,0,
+IT,IT060006,IFR,Anagni,cathédrale Santa Maria d'Anagni,16,cathedrale,petit,cathédrale,Cattedrale di Santa Maria (Anagni) con campanile.JPG,Q2942522,0,
+IT,IT063006,INA,Bacoli,Piscina mirabilis,16,edifice,petit,citerne romaine,Piscina Mirabilis 2010-by-RaBoe-18.jpg,Q222410,0,
+IT,IT063014,INA,Capri,villa San Michele,16,palais,petit,musée d'art,Villa San Michele Sphinx.jpg,Q1041718,0,
+IT,IT066054,IAQ,Massa d'Albe,Alba Fucens,16,antique,petit,colonie romaine,Remains of Alba Fucens.jpg,Q944515,0,
+IT,IT074007,IBR,Fasano,Egnazia,16,antique,petit,site archéologique,Egnazia from the sky.jpg,Q732732,0,
+IT,IT080092,IRC,Stilo,cathédrale de Stilo,16,cathedrale,petit,église,"La cattolica di stilo, esterno 06.jpg",Q747888,0,
+IT,IT089017,ISR,Syracuse,théâtre grec de Syracuse,16,antique,petit,site archéologique,Greek theater of Syracuse AvL.JPG,Q1058967,2,amphithéâtre de Syracuse (12) ; musée archéologique régional Paolo Orsi de Syracuse (14)
+IT,IT098011,ILO,Caselle Landi,église de Notre Dame de l'Assomption,16,cathedrale,petit,église,Caselle-Landi-chiesa.JPG,Q72861263,0,
+IT,IT100005,IPO,Prato,cathédrale de Prato,16,cathedrale,petit,cathédrale,Piazza del Duomo e Cattedrale Santo Stefano Prato.jpg,Q1236622,1,basilique Santa Maria delle Carceri de Prato (14)
+IT,IT110009,IBT,Trani,cathédrale de Trani,16,cathedrale,petit,cathédrale,2024 Cathedral Trani (06).jpg,Q513023,0,
+IT,IT007009,IAO,Bard,fort de Bard,15,fort,petit,château fort,ForteDiBardHoneAug052023 02.jpg,Q2255867,0,
+IT,IT015182,IMI,Rho,musée historique Alfa Romeo,15,palais,petit,organisation,Museo Storico Alfa Romeo 2017.jpg,Q1851610,0,
+IT,IT029024,IRO,Fratta Polesine,villa Badoer,15,chateau,petit,villa veneta,Villa Badoer Fratta Polesine facciata by Marcok 2009-08-16 n08.jpg,Q2031664,0,
+IT,IT033032,IPC,Plaisance,cathédrale de Plaisance,15,cathedrale,petit,cathédrale,"Duomo (Piacenza), facciata 03.jpg",Q2576211,0,
+IT,IT035033,IRE,Reggio d'Émilie,Reggio d'Émilie AV-Mediopadana,15,edifice,petit,gare à niveaux,,Q1155591,0,
+IT,IT056059,IVT,Viterbe,cathédrale San Lorenzo,15,cathedrale,petit,cathédrale,Kathedrale San Lorenzo (Viterbo) Juli 2023.jpg,Q1736131,1,villa Lante (14)
+IT,IT057027,IRI,Fara in Sabina,abbaye de Farfa,15,abbaye,petit,abbaye bénédictine,Abbazia di Farfa veduta.JPG,Q2634480,0,
+IT,IT062008,IBN,Bénévent,église Sainte-Sophie,15,cathedrale,petit,église,"Santa Sofia, Benevento 01.jpg",Q1456931,0,
+IT,IT065116,ISA,Salerne,cathédrale de Salerne,15,cathedrale,petit,cathédrale,Salerno 2013-05-17 09-37-10.jpg,Q2738834,0,
+IT,IT081008,ITP,Erice,Éryx,15,antique,petit,cité antique,Mount Erice.jpg,Q2275983,0,
+IT,IT089013,ISR,Noto,cathédrale de Noto,15,cathedrale,petit,cathédrale,Noto Cathedral BW 2025-04-26 11-10-58.jpg,Q749677,1,Heloros (14)
+IT,IT112050,ISS,Sassari,mont d'Accoddi,15,antique,petit,musée,Sassari - Complesso prenuragico di Monte d'Accoddi (27).JPG,Q1945976,1,cathédrale de Sassari (13)
+IT,IT001156,ITO,Moncalieri,château de Moncalieri,14,fort,petit,château fort,Castle of Moncalieri 2818.jpg,Q19850,0,
+IT,IT002156,IVC,Varallo,mont Sacré de Varallo,14,cathedrale,petit,église,Sacro Monte (Varallo Sesia) 20.jpg,Q2211082,0,
+IT,IT019035,ICR,Crema,sanctuaire Sainte-Marie-de-la-Croix,14,cathedrale,petit,église,Crema (CR) - basilica di Santa Maria della Croce.jpg,Q3950073,0,
+IT,IT041043,IPU,Pergola,Bronzes dorés de Cartoceto di Pergola,14,edifice,petit,sculpture,Bronzi dorati da Cartoceto di Pergola - 10.JPG,Q1535107,0,
+IT,IT048015,IFI,Fiesole,villa Medicea di Fiesole,14,chateau,petit,villa,"Villa medici di belcanto, veduta 00.JPG",Q206365,0,
+IT,IT050039,IPI,Volterra,cathédrale Santa Maria Assunta de Volterra,14,cathedrale,petit,cathédrale,Duomo di Volterra.JPG,Q2942519,0,
+IT,IT052028,ISI,San Gimignano,collégiale de San Gimignano,14,cathedrale,petit,musée,Duomo (San Gimignano).jpg,Q1097330,0,
+IT,IT054035,IPG,Norcia,basilique Saint-Benoît,14,cathedrale,petit,église,Norcia.jpg,Q3077776,0,
+IT,IT061088,ICE,Sessa Aurunca,Sinuessa,14,antique,petit,site archéologique,Via appia Nardelli 1.3.JPG,Q1349926,0,
+IT,IT063002,INA,Afragola,Naples - Afragola,14,edifice,petit,gare ferroviaire,Stazione-Napoli-Afragola.webp,Q3970269,0,
+IT,IT063083,INA,Torre Annunziata,villa Poppaea,14,antique,petit,site archéologique,Villa Oplontis (8020672959).jpg,Q542944,0,
+IT,IT064050,IAV,Mirabella Eclano,Aeclanum,14,antique,petit,site archéologique,Aeclanum (Thermae-01).jpg,Q380497,0,
+IT,IT066049,IAQ,L'Aquila,Amiternum,14,antique,petit,site archéologique,Rovine di Amiternum.JPG,Q177061,0,
+IT,IT076037,IPZ,Grumento Nova,Grumentum,14,antique,petit,site archéologique,Grumentum-domus-mosaiken.jpg,Q1550380,0,
+IT,IT083048,IME,Messine,cathédrale de Messine,14,cathedrale,petit,cathédrale,Messina duomo 2.JPG,Q733217,0,
+IT,IT087004,ICT,Acireale,cathédrale Notre-Dame-de-l'Annonciation d'Acireale,14,cathedrale,petit,cathédrale,Acirealeren eliza 1.JPG,Q1736162,0,
+IT,IT096004,IBI,Bielle,sanctuaire d'Oropa,14,cathedrale,petit,église,Santuario di Oropa-prima Piazza2.jpg,Q3915491,0,
+IT,IT112054,ISS,Siligo,église Notre-Dame de Mesumundu,14,cathedrale,petit,église,Siligo - Chiesa di Santa Maria di Mesumundu (01).JPG,Q1189476,0,
+IT,IT002158,IVC,Verceil,basilique Saint-André,13,abbaye,petit,basilique mineure,SantAndreaVercelliOct112026 02.jpg,Q2886984,0,
+IT,IT003008,INO,Arona,Colosse de Saint Charles Borromée,13,palais,petit,musée privé,SancarloneFeb032025 04.jpg,Q3683671,0,
+IT,IT007003,IAO,Aoste,Aoste,13,edifice,petit,gare ferroviaire,Gare d'Aoste.JPG,Q3095656,1,cathédrale d'Aoste (12)
+IT,IT007073,IAO,Verrès,château de Verrès,13,fort,petit,château fort,CastelloDiVerresJuly292023 04.jpg,Q937190,0,
+IT,IT017179,IBS,Sirmione,grottes de Catulle,13,antique,petit,site archéologique,Grotto of Catullus from Lake Garda 2012 II.JPG,Q3777121,0,
+IT,IT021022,IBZ,Chiusa,abbaye de Säben,13,abbaye,petit,abbaye,Kloster Säben 3.jpg,Q1227395,0,
+IT,IT024012,IVI,Bassano del Grappa,villa Angarano,13,chateau,petit,villa veneta,VillaAngarano 2007 07 16 01.jpg,Q2299483,1,ponte Vecchio (12)
+IT,IT024062,IVI,Montecchio Precalcino,villa Forni Cerato,13,chateau,petit,villa veneta,VillaForniCerato 2007 07 16 01.jpg,Q2598094,0,
+IT,IT027039,IVE,Stra,villa Pisani,13,chateau,petit,villa,"Città di Stra - Villa Pisani - Facciata 45.407738,12.013244.jpg",Q2060988,0,
+IT,IT034018,IPR,Langhirano,château de Torrechiara,13,fort,petit,château fort,Torrechiara-Drone-2 (27270845692).jpg,Q13291063,0,
+IT,IT041061,IPU,Serra Sant'Abbondio,monastère de Fonte Avellana,13,abbaye,petit,monastère,Fonte Avellana.jpg,Q978549,0,
+IT,IT042044,IAN,Sassoferrato,Sentinum,13,antique,petit,bien immobilier,Sentinum.jpg,Q683244,0,
+IT,IT048046,IFI,Vaglia,villa di Pratolino,13,chateau,petit,villa,Pratolino detail.jpg,Q1376633,0,
+IT,IT052015,ISI,Montepulciano,église San Biagio,13,cathedrale,petit,église,SBiagio von SO2- s.jpg,Q1883452,0,
+IT,IT054005,IPG,Campello sul Clitunno,temple de Campello sul Clitunno,13,palais,petit,temple,Tempietto del clitunno 2.jpg,Q3983167,0,
+IT,IT056012,IVT,Canino,tombe François,13,antique,petit,site archéologique,TombeFrancois.jpg,Q774929,0,
+IT,IT058039,IRM,Frascati,villa Aldobrandini,13,chateau,petit,villa,Frascati-villaaldobrandini01.jpg,Q748743,1,cathédrale San Pietro de Frascati (12)
+IT,IT058050,IRM,Lanuvio,Lanuvium,13,antique,petit,site archéologique,"The portico of the Sanctuary of Juno Sospita at Lanuvium, Lanuvio, Italy (14738079961).jpg",Q2832670,0,
+IT,IT058057,IRM,Marino,Bovillae,13,antique,petit,site archéologique,Campagna Marinese vicino l'antica Bovillae.JPG,Q743694,0,
+IT,IT061015,ICE,Capua,basilique Sant'Angelo in Formis,13,antique,petit,abbaye,SantAngeloinFormis.jpg,Q3603264,1,cathédrale de Capoue (12)
+IT,IT072004,IBA,Altamura,cathédrale d'Altamura,13,cathedrale,petit,cathédrale,Puglia Altamura1 tango7174.jpg,Q277433,0,
+IT,IT075057,ILE,Otranto,cathédrale d'Otrante,13,cathedrale,petit,cathédrale,Otranto cathedral frontside.jpg,Q2942572,0,
+IT,IT077014,IMT,Matera,cathédrale de Matera,13,cathedrale,petit,cathédrale,"Duomo di matera, esterno 01.jpg",Q2942710,0,
+IT,IT080069,IRC,Rosarno,Medma,13,antique,petit,site archéologique,"Medma, figurina di cavaliere barbuto, 490 ac. ca..JPG",Q611318,0,
+IT,IT097043,ILC,Lierna,villa Aurelia,13,chateau,petit,villa,"Lago di Como, Lierna, Lombardy, Italy - panoramio (1).jpg",Q98211889,0,
+IT,IT100004,IPO,Poggio a Caiano,villa médicéenne de Poggio a Caiano,13,palais,petit,palais,Villa di Poggio a Caiano.jpg,Q733389,0,
+IT,IT001103,ITO,Fenestrelle,forteresse de Fenestrelle,12,palais,petit,musée privé,Fenestrelle-PortaReale.JPG,Q256790,0,
+IT,IT004078,ICN,Coni,Coni,12,edifice,petit,gare ferroviaire,Stazione di Cuneo (2).jpg,Q3969509,0,
+IT,IT005005,IAT,Asti,cathédrale Notre-Dame de l'Assomption d'Asti,12,cathedrale,petit,cathédrale,IL DUOMO . Asti.jpg,Q2942518,1,Asti (12)
+IT,IT006003,IAL,Alexandrie,Dôme d'Alexandrie,12,cathedrale,petit,cathédrale,Alessandria piazzaduomo.jpg,Q733472,0,
+IT,IT008055,IIM,Sanremo,Sanremo,12,edifice,petit,gare souterraine,Galleria Stazione Sanremo.jpg,Q801397,0,
+IT,IT008065,IIM,Vintimille,Vintimille,12,edifice,petit,gare ferroviaire,Gare de Ventimiglia.jpg,Q1141602,0,
+IT,IT016243,IBG,Vilminore di Scalve,barrage du Gleno,12,edifice,petit,barrage,Gleno Dam 02.JPG,Q1422147,0,
+IT,IT020054,IMN,Sabbioneta,Teatro all'Antica,12,palais,petit,théâtre,Teatro Olimpico Sabbioneta - Galleria o PERGULA -.jpg,Q194818,0,
+IT,IT021008,IBZ,Bolzano,monument de la victoire de Bolzano,12,edifice,petit,monument,SiegesdenkmalBZ.jpg,Q366647,1,musée archéologique du Haut-Adige (12)
+IT,IT022161,ITN,Rovereto,musée d'Art moderne et contemporain de Trente et Rovereto,12,palais,petit,musée d'un organisme public,MART - ingresso.jpg,Q642603,0,
+IT,IT024013,IVI,Bolzano Vicentino,villa Valmarana,12,chateau,petit,villa veneta,VillaValmaranaScagnolariZen 2007 07 16 01.jpg,Q2721458,0,
+IT,IT024018,IVI,Caldogno,villa Caldogno,12,chateau,petit,villa veneta,VillaCaldognoNordera 2007 07 17 04.jpg,Q738794,0,
+IT,IT024047,IVI,Grumolo delle Abbadesse,villa Chiericati,12,chateau,petit,villa veneta,VillaChiericati 2007 07 18 2.jpg,Q2722026,0,
+IT,IT024052,IVI,Lonigo,villa Pisani,12,chateau,petit,villa veneta,VillaPisani Bagnolo 2007 07 06 2.jpg,Q514069,0,
+IT,IT026086,ITV,Trévise,cathédrale de Trévise,12,cathedrale,petit,cathédrale catholique,Treviso - Duomo - facciata.jpg,Q51149,0,
+IT,IT028056,IPD,Montagnana,villa Pisani,12,chateau,petit,villa veneta,VillaPisani Montagnana2007 07 11 1.jpg,Q2705507,0,
+IT,IT036005,IMO,Carpi,cathédrale de Carpi,12,cathedrale,petit,cathédrale,CarpiBasilicaCattedraleSantaMariaAssunta2.jpg,Q2942618,0,
+IT,IT044007,IAP,Ascoli Piceno,cathédrale d'Ascoli Piceno,12,cathedrale,petit,basilique mineure,La Cattedrale di San Emidio in Ascoli Piceno Italy.jpg,Q2942547,0,
+IT,IT045010,IMS,Massa,cathédrale de Massa,12,cathedrale,petit,cathédrale,"Massa, duomo, esterno, facciata 00,0.jpg",Q379422,0,
+IT,IT053018,IGR,Orbetello,Cosa,12,antique,petit,colonie romaine,Cosa map.jpg,Q546547,0,
+IT,IT058060,IRM,Monte Compatri,Gabies,12,antique,petit,site archéologique,Gabii 0937.jpg,Q614510,0,
+IT,IT058064,IRM,Monte Porzio Catone,villa Mondragone,12,chateau,petit,villa,Villa mondragone view.jpg,Q1241849,0,
+IT,IT058097,IRM,Santa Marinella,Pyrgi,12,antique,petit,site archéologique,Pyrgi sanctuary.png,Q1724661,0,
+IT,IT061010,ICE,Calvi Risorta,Calès,12,antique,petit,site archéologique,Teatro 0000.jpg,Q1026628,0,
+IT,IT062043,IBN,Montesarchio,Caudium,12,antique,petit,cité antique,,Q1051478,0,
+IT,IT067004,ITE,Atri,cathédrale d'Atri,12,cathedrale,petit,basilique mineure,Cattedrale.atri.JPG,Q2942549,0,
+IT,IT089015,ISR,Palazzolo Acreide,Akrai,12,palais,petit,parc archéologique,Palazzolo Acreide Theater.jpg,Q3607385,0,
+IT,IT118006,ICA,Cagliari,cathédrale Sainte-Marie de Cagliari,12,cathedrale,petit,cathédrale,Cagliari kathedrale fassade01.jpg,Q1073495,0,
+DE,DE09777169,D27,Schwangau,château de Neuschwanstein,93,fort,grand,palais,Neuschwanstein Castle 2024-02.jpg,Q4152,1,château de Hohenschwangau (39)
+DE,DE05315000,DA2,Cologne,cathédrale de Cologne,86,cathedrale,grand,cathédrale catholique,Kölner Dom von Osten.jpg,Q4176,20,pont Hohenzollern (27) ; mosquée centrale de Cologne (23) ; synagogue de Cologne (17)
+DE,DE11000000,D40,Berlin,porte de Brandebourg,86,antique,grand,porte de ville,Brandenburger Tor morgens.jpg,Q82425,172,palais du Reichstag (75) ; Fernsehturm de Berlin (58) ; Berliner Dom (51)
+DE,DE05334002,DA2,Aix-la-Chapelle,cathédrale d'Aix-la-Chapelle,64,cathedrale,grand,église,Aachen Germany Imperial-Cathedral-01.jpg,Q5908,2,palais d'Aix-la-Chapelle (22) ; chapelle palatine d'Aix-la-Chapelle (19)
+DE,DE16063105,DG0,Eisenach,château de Wartbourg,58,fort,grand,château fort,Thuringia Eisenach asv2020-07 img23 Wartburg Castle.jpg,Q151545,1,maison de naissance de Jean-Sébastien Bach (15)
+DE,DE07318000,DB3,Spire,cathédrale Notre-Dame-de-l'Assomption-et-Saint-Étienne de Spire,57,cathedrale,grand,cathédrale impériale,Aerial image of the Speyer Cathedral (view from the southwest) (cropped).jpg,Q22720,1,Musée des Techniques de Spire (17)
+DE,DE12054000,D40,Potsdam,Château de Sanssouci,53,palais,grand,palais,.00 2522 Schloss Sanssouci in Potsdam.jpg,Q151330,26,Cecilienhof (32) ; tour Einstein (31) ; pont de Glienicke (29)
+DE,DE09162000,D21,Munich,château Nymphenburg,52,chateau,grand,musée,"Schloss Nymphenburg, Weitwinkelansicht.jpg",Q131631,57,cathédrale Notre-Dame de Munich (44) ; Marienplatz (40) ; Deutsches Museum (55)
+DE,DE08421000,D14,Ulm,cathédrale d’Ulm,51,cathedrale,grand,église,Landappbw 526530 1820 Ulmer Münster Luftaufnahme Ulmer Münster (cropped).jpg,Q44562,1,abbaye de Wiblingen (12)
+DE,DE07211000,DB2,Trèves,Porta Nigra,49,fort,grand,porte de ville,Porta Nigra morgens (100MP).jpg,Q152339,12,cathédrale Saint-Pierre de Trèves (38) ; basilique de Constantin de Trèves (35) ; église Notre-Dame de Trèves (30)
+DE,DE14612000,DD2,Dresde,Frauenkirche,48,cathedrale,grand,église,100130 150006 Dresden Frauenkirche winter blue sky-2.jpg,Q157229,19,Zwinger (42) ; Semperoper (41) ; cathédrale de la Sainte-Trinité de Dresde (35)
+DE,DE08417008,D14,Bisingen,château de Hohenzollern,47,fort,grand,château fort,Burg Hohenzollern ak.jpg,Q156457,0,
+DE,DE09663000,D26,Wurtzbourg,résidence de Würzburg,46,chateau,grand,palais,"Residenz Würzburg, Südfront, 1.jpg",Q156316,3,forteresse de Marienberg (23) ; cathédrale Saint-Kilian de Wurtzbourg (22) ; Würzburg Hbf (12)
+DE,DE05362012,DA2,Brühl,châteaux d'Augustusburg et de Falkenlust,45,palais,grand,ensemble architectural,"Schloss Augustusburg, Southern Facade, November 2017 -01.jpg",Q156292,0,
+DE,DE08236038,D12,Maulbronn,abbaye de Maulbronn,45,abbaye,grand,musée,Kloster Maulbronn 2009.jpg,Q157886,0,
+DE,DE08415092,D14,Lichtenstein,château de Lichtenstein,45,chateau,grand,château,Schloss Lichtenstein 04-2010.jpg,Q155693,0,
+DE,DE09190154,D21,Steingaden,église de Wies,45,cathedrale,grand,église,Wieskirche boenisch okt 2003.jpg,Q156675,0,
+DE,DE06431016,D71,Lorsch,abbaye et Altenmünster de Lorsch,44,abbaye,moyen,musée,Lorsch.jpg,Q157550,0,
+DE,DE13004000,D80,Schwerin,château de Schwerin,43,chateau,moyen,musée,Schwerin-Schloss-gp.jpg,Q573656,1,cathédrale de Schwerin (19)
+DE,DE02000000,DF0,Hambourg,Elbphilharmonie,41,edifice,moyen,hôtel,2019-05-10 Elbphilharmonie Hamburg.jpg,Q673223,22,Chilehaus (35) ; église Saint-Nicolas de Hambourg (31) ; église Saint-Michel de Hambourg (27)
+DE,DE09180115,D21,Ettal,château de Linderhof,41,palais,moyen,palais,Linderhof-1.jpg,Q162052,1,abbaye d'Ettal (22)
+DE,DE06412000,D71,Francfort-sur-le-Main,Messeturm,40,edifice,moyen,gratte-ciel,"Frankfurt am Main, MesseTurm.jpg",Q156198,31,église Saint-Paul de Francfort (31) ; cathédrale Saint-Barthélemy de Francfort (30) ; Main Tower (27)
+DE,DE07137114,DB1,Wierschem,château d'Eltz,40,fort,moyen,château fort,Burg Eltz am frühen Morgen.jpg,Q153426,0,
+DE,DE08221000,D12,Heidelberg,château de Heidelberg,40,fort,moyen,château fort,Heidelberg-Schloß.JPG,Q327265,2,église du Saint-Esprit (15) ; Académie des sciences de Heidelberg (15)
+DE,DE05762020,DA4,Höxter,abbaye de Corvey,39,abbaye,moyen,monastère,Corvey Anlage vom Torhaus.jpg,Q56004,0,
+DE,DE09375130,D23,Donaustauf,Walhalla,39,edifice,moyen,temple de la renommée,Walhalla-Memorial 01.jpg,Q321240,0,
+DE,DE03153017,D91,Goslar,mines de Rammelsberg,36,palais,moyen,géotope,Rammelsberg.jpg,Q155999,0,
+DE,DE03254021,D92,Hildesheim,église Saint-Michel de Hildesheim,36,abbaye,moyen,église,St Michaels Church Hildesheim.jpg,Q158324,3,cathédrale Sainte-Marie de Hildesheim (36) ; église Saint-Gothard de Hildesheim (12) ; musée Roemer et Pelizaeus (12)
+DE,DE09461000,D24,Bamberg,cathédrale Saint-Pierre et Saint-Georges de Bamberg,36,cathedrale,moyen,cathédrale catholique,00 3376 Bamberg - Dom (Adamspforte).jpg,Q5924,1,Cavalier de Bamberg (17)
+DE,DE15084355,DE0,Naumbourg,cathédrale de Naumbourg,36,cathedrale,moyen,église,Naumburger Dom.JPG,Q5938,0,
+DE,DE06611000,D73,Cassel,Bergpark Wilhelmshöhe,35,palais,moyen,site patrimonial,"00 2151 Bergpark Wilhelmshöhe, Kassel - Löwenburg.jpg",Q447441,2,château Wilhelmshöhe (20) ; Cassel-Wilhelmshöhe (14)
+DE,DE09189159,D21,Übersee,château de Herrenchiemsee,35,chateau,moyen,palais,Aerial image of the New Palace Herrenchiemsee.jpg,Q118618,0,
+DE,DE07315000,DB3,Mayence,cathédrale Saint-Martin de Mayence,34,cathedrale,moyen,cathédrale impériale,Cathedral (Mainz) 2.jpg,Q666960,2,église Saint-Étienne de Mayence (14) ; musée Gutenberg (12)
+DE,DE09462000,D24,Bayreuth,opéra des Margraves,34,palais,moyen,musée,Markgräfliches Opernhaus Front 2019-07-29.jpg,Q278908,2,palais des festivals de Bayreuth (34) ; Wahnfried (16)
+DE,DE14713000,DD5,Leipzig,monument de la Bataille des Nations,34,edifice,moyen,site patrimonial,StadtAL 0563 BA 1988 26692.jpg,Q699448,11,église Saint-Thomas de Leipzig (32) ; Gewandhaus (25) ; Breitkopf & Härtel (22)
+DE,DE09564000,D25,Nuremberg,château de Nuremberg,33,fort,moyen,château fort,Nürnberg Burg ArM.jpg,Q707396,11,église Saint-Sébald de Nuremberg (21) ; Nuremberg Hbf (20) ; Frauenkirche (19)
+DE,DE15083565,DE0,Wolmirstedt,pont-canal de Magdebourg,33,edifice,moyen,pont-canal,Magdeburg Kanalbrücke aerial view 13.jpg,Q640980,0,
+DE,DE01003000,DF0,Lübeck,Holstentor,31,fort,moyen,porte de ville,00 3778 Lübeck - Holstentor.jpg,Q321229,6,église Sainte-Marie de Lübeck (29) ; cathédrale de Lübeck (24) ; Grenier à sel de Lübeck (13)
+DE,DE05766032,DA4,Horn-Bad Meinberg,Externsteine,31,antique,moyen,géotope,Externsteine pano.jpg,Q319172,0,
+DE,DE15003000,DE0,Magdebourg,cathédrale Saint-Maurice-et-Sainte-Catherine de Magdebourg,31,cathedrale,moyen,cathédrale,Magdeburger Dom Cathedral (40705658233).jpg,Q668341,0,
+DE,DE09362000,D23,Ratisbonne,cathédrale Saint-Pierre de Ratisbonne,30,cathedrale,moyen,église,00 2273 Regensburger Dom.jpg,Q280268,1,pont de pierre (18)
+DE,DE07235051,DB2,Igel,mausolée d'Igel,29,antique,petit,site archéologique,Igeler Säule (23).jpg,Q338834,0,
+DE,DE14627150,DD2,Moritzburg,château de Moritzburg,29,fort,petit,château fort,Schloss Moritzburg-003.jpg,Q156803,0,
+DE,DE05766020,DA4,Detmold,Hermannsdenkmal,28,edifice,petit,tour,Hermannsdenkmal 2015.jpg,Q664245,0,
+DE,DE08311000,D13,Fribourg-en-Brisgau,cathédrale Notre-Dame de Fribourg,28,cathedrale,petit,cathédrale,Freiburg Münster3 05 03 06.JPG,Q250212,2,Freiburg (Breisgau) Hbf (12) ; musée des Augustins de Fribourg-en-Brisgau (13)
+DE,DE16051000,DG0,Erfurt,cathédrale d'Erfurt,28,cathedrale,petit,église paroissiale,Erfurt Dom Domtreppe Severikirche small.jpg,Q701567,3,synagogue d'Erfurt (21) ; Krämerbrücke (17) ; St. Severi (Erfurt) (12)
+DE,DE07319000,DB3,Worms,cathédrale Saint-Pierre de Worms,27,cathedrale,petit,cathédrale impériale,Worms Dom Ostfassade Vierung2005-05-27a.jpg,Q701996,1,synagogue de Worms (14)
+DE,DE09184135,D21,Oberschleißheim,château de Schleissheim,27,chateau,petit,château,Aerial image of the Schleissheim Palace.jpg,Q680166,0,
+DE,DE15091375,DE0,Wittemberg,église de la Toussaint de Wittemberg,27,cathedrale,petit,église castrale,Wittenberg Schlosskirche.JPG,Q661752,3,Luther Memorials in Eisleben and Wittenberg (13) ; Stadtkirche Wittenberg (13) ; maison de Luther (14)
+DE,DE01059113,DF0,Glücksburg (Ostsee),château de Glücksburg,26,fort,petit,musée,Schloss Gluecksburg msu 2018 -7111.jpg,Q829299,0,
+DE,DE07111000,DB1,Coblence,forteresse d'Ehrenbreitstein,25,fort,petit,forteresse,Festung Ehrenbreitstein Luftbild 080.jpg,Q50712,4,Deutsches Eck (24) ; château de Stolzenfels (19) ; basilique Saint-Castor (13)
+DE,DE08118048,D11,Louisbourg,château de Louisbourg,25,palais,petit,palais,Aerial image of the Ludwigsburg Palace.jpg,Q704831,0,
+DE,DE08128138,D11,Ahorn,limes de Germanie,25,antique,petit,limes,Limes Rhin.png,Q707801,0,
+DE,DE14628210,DD2,Königstein/Sächs.Schw.,forteresse de Königstein,25,fort,petit,forteresse,Festung Koenigstein asv2023-01 img43 Georgenburg.jpg,Q700562,0,
+DE,DE15085235,DE0,Quedlinbourg,abbaye de Quedlinbourg,25,abbaye,petit,monastère,Quedlinburg asv2018-10 img03 Castle.jpg,Q829708,1,église Saint-Cyriaque de Gernrode (14)
+DE,DE07131205,DB1,Glees,abbaye de Maria Laach,24,abbaye,petit,monastère,00 1438 Abteikirche Maria Laach.jpg,Q334032,0,
+DE,DE09676169,D26,Wörth a.Main,limes de Germanie supérieure et de Rhétie,24,antique,petit,limes,Holzwachturm am rätischen Limes (Rekonstruktion) - Wp12 77.jpg,Q17374397,0,
+DE,DE14523260,DD4,Netzschkau,Göltzschtalbrücke,24,edifice,petit,pont en arc,Göltzschtalbrücke 2012.jpg,Q707706,0,
+DE,DE14729080,DD5,Colditz,château de Colditz,24,chateau,petit,hôpital,SCHLOSS COLDITZ1.jpg,Q679115,0,
+DE,DE04011000,D93,Brême,cathédrale Saint-Pierre de Brême,23,cathedrale,petit,cathédrale luthérienne,Bremen Domtürme von Rathausstufen 19h51b4h.jpg,Q695038,1,Kunsthalle de Brême (20)
+DE,DE07141501,DB1,Braubach,Marksburg,23,fort,petit,château fort,Marksburg.jpg,Q257210,0,
+DE,DE08336091,D13,Weil am Rhein,passerelle des Trois-Pays,23,edifice,petit,pont en arc,Weil am Rhein - Dreiländerbrücke10.jpg,Q205682,1,Vitra Design Museum (21)
+DE,DE08437104,D14,Sigmaringen,château de Sigmaringen,23,fort,petit,château fort,Schloss Sigmaringen 2022.jpg,Q569546,0,
+DE,DE13073088,D80,Stralsund,église Sainte-Marie,23,cathedrale,petit,église,Stralsund Marienkirche 2006.jpg,Q704346,1,église Saint-Nicolas de Stralsund (13)
+DE,DE01059075,DF0,Schleswig,château de Gottorf,22,chateau,petit,logement,Schloss Gottorf-msu-2020-2347.jpg,Q647987,1,cathédrale de Schleswig (16)
+DE,DE05314000,DA2,Bonn,Fondation Friedrich-Ebert,22,edifice,petit,think tank,Bonn FES.jpg,Q836469,8,cathédrale Saint-Martin de Bonn (20) ; villa Hammerschmidt (15) ; palais Schaumburg (14)
+DE,DE05515000,DA3,Münster,cathédrale Saint-Paul,22,cathedrale,petit,cathédrale catholique,"Münster, St.-Paulus-Dom -- 2019 -- 3532.jpg",Q708532,2,Fürstbischöfliches Schloss Münster (14) ; Münster Hbf (12)
+DE,DE06414000,D71,Wiesbaden,Office fédéral allemand de la statistique,22,edifice,petit,autorité d'enregistrement,WiesbadenStatistischesBundesamtFensterfront.JPG,Q764739,7,Nerobergbahn (19) ; place du Château (19) ; château de Biebrich (15)
+DE,DE06533009,D72,Limbourg-sur-la-Lahn,cathédrale Saint-Georges,22,cathedrale,petit,cathédrale catholique,Limburger Dom Bild 4.jpg,Q564957,0,
+DE,DE06631009,D73,Fulda,abbaye de Fulda,22,abbaye,petit,monastère,Fulda-abt2.PNG,Q661240,2,cathédrale Saint-Sauveur de Fulda (16) ; église Saint-Michel de Fulda (12)
+DE,DE08111000,D11,Stuttgart,Vieux château de Stuttgart,22,fort,petit,château fort,Aerial image of the Old Castle Stuttgart (view from the east).jpg,Q384841,9,tour de télévision de Stuttgart (19) ; New Palace (17) ; Porsche Museum (27)
+DE,DE08226084,D12,Schwetzingen,château de Schwetzingen,22,chateau,petit,musée,Schwetzingen BW 2014-07-22 16-43-37.jpg,Q702551,0,
+DE,DE09262000,D22,Passau,cathédrale Saint-Étienne de Passau,22,cathedrale,petit,cathédrale,Passauer Dom.jpg,Q267182,0,
+DE,DE09761000,D27,Augsbourg,cathédrale Notre-Dame d'Augsbourg,22,cathedrale,petit,cathédrale catholique,2011-02-26 Augsburg 058 Dom Unserer Lieben Frau (5482533015).jpg,Q279089,0,
+DE,DE03241013,D92,Pattensen,château de Marienburg,21,chateau,petit,château,Aerial image of Marienburg Castle (view from the south).jpg,Q561442,0,
+DE,DE09478165,D24,Bad Staffelstein,basilique de Vierzehnheiligen,21,cathedrale,petit,basilique mineure,Vierzehnheiligen Basilika Luftbild-20220304-RM-115153.jpg,Q694252,1,abbaye de Banz (15)
+DE,DE09778186,D27,Ottobeuren,abbaye d'Ottobeuren,21,abbaye,petit,monastère,Aerial image of the Ottobeuren Abbey (view from the northwest).jpg,Q702001,0,
+DE,DE03101000,D91,Brunswick,église Saint-Blaise de Brunswick,20,cathedrale,petit,église luthérienne,Brunswick - Brunswick Cathedral - 20200830183349.jpg,Q279402,3,musée Herzog Anton Ulrich (23) ; Braunschweig Hauptbahnhof (13) ; château de Brunswick (12)
+DE,DE03103000,D91,Wolfsburg,Autostadt,20,palais,petit,musée,14-01-18-autostadt-wob-037.jpg,Q702661,0,
+DE,DE06534014,D72,Marbourg,église Sainte-Élisabeth,20,cathedrale,petit,église,Marburg asv2022-02 img25 Elisabethkirche.jpg,Q695891,1,château de Marbourg (15)
+DE,DE08212000,D12,Karlsruhe,château de Karlsruhe,20,chateau,petit,château,Karlsruhe asv2022-10 img07 Schloss Karlsruhe.jpg,Q517334,3,Badisches Staatstheater Karlsruhe (13) ; Staatliche Kunsthalle Karlsruhe (16) ; ZKM Centre d'Art et des Médias Karlsruhe (13)
+DE,DE09261000,D22,Landshut,église Saint-Martin,20,cathedrale,petit,église,Landshut altstadt.jpg,Q560855,1,château de Trausnitz (15)
+DE,DE09273137,D22,Kelheim,abbaye de Weltenbourg,20,abbaye,petit,monastère,"Weltenburg, Klosterkirche St Georg und Martin (102).JPG",Q260108,1,Befreiungshalle (18)
+DE,DE09463000,D24,Cobourg,Forteresse de Cobourg,20,fort,petit,forteresse,Aerial image of the Coburg Fortress.jpg,Q561923,1,palais Ehrenbourg (14)
+DE,DE16055000,DG0,Weimar,Bibliothèque Duchesse Anna Amalia,20,palais,petit,bibliothèque de recherche,Anna amalia bib weimar.jpg,Q50711,6,"Weimar classique (18) ; Bauhaus et ses sites à Weimar, Dessau et Bernau (14) ; théâtre national allemand (14)"
+DE,DE05774032,DA4,Paderborn,cathédrale Saint-Liboire de Paderborn,19,cathedrale,petit,cathédrale catholique,Paderborn Dom asv2024-05 img13.jpg,Q383958,0,
+DE,DE07131070,DB1,Remagen,pont de Remagen,19,edifice,petit,pont en treillis,Ludendorff Bridge from Erpeler Ley.jpg,Q677754,1,église Saint-Apollinaire (12)
+DE,DE07135020,DB1,Cochem,Reichsburg Cochem,19,chateau,petit,musée,Reichsburg Cochem.jpg,Q506465,0,
+DE,DE08226085,D12,Sinsheim,musée automobile et technologique de Sinsheim,19,palais,petit,musée de l'automobile,"Technik Museum Sinsheim, Tu-144, Concorde.jpg",Q374459,0,
+DE,DE09171112,D21,Burghausen,château de Burghausen,19,fort,petit,château fort,Burghausen - Hauptburg (1).JPG,Q258217,0,
+DE,DE12073572,D40,Templin,Carinhall,19,edifice,petit,bâtiment,"Bundesarchiv Bild 146-1979-175-10, Carinhall, Göring begrüßt SS-Führer.jpg",Q222728,0,
+DE,DE05113000,DA1,Essen,cathédrale d’Essen,18,cathedrale,petit,cathédrale catholique,Dom-Essen-mit-Burgplatz-und-Rathaus-2016.jpg,Q135737,7,Vierge d'or d'Essen (17) ; abbaye de Werden (13) ; musée Folkwang (20)
+DE,DE05170052,DA1,Xanten,limes de Germanie inférieure,18,antique,petit,limes,Limes1.png,Q1265889,3,église Saint-Victor de Xanten (16) ; Colonia Ulpia Traiana (15) ; Vetera (12)
+DE,DE06432014,D71,Mühltal,château Frankenstein,18,fort,petit,château fort,Burg Frankenstein.jpg,Q702906,0,
+DE,DE06533007,D72,Hadamar,Hadamar,18,palais,petit,musée,Hadamar 012.JPG,Q470564,0,
+DE,DE07137097,DB1,Sankt Johann,château de Bürresheim,18,chateau,petit,musée,Buerresheim 1.jpg,Q322433,0,
+DE,DE07316000,DB3,Neustadt an der Weinstraße,château de Hambach,18,fort,petit,château fort,Hambacherschloss.jpg,Q523286,0,
+DE,DE08317093,D13,Oberwolfach,Institut de recherches mathématiques d'Oberwolfach,18,palais,petit,institut de recherche,MFO 278.jpg,Q656142,0,
+DE,DE09188117,D21,Andechs,abbaye d'Andechs,18,abbaye,petit,abbaye bénédictine,"Andechs, Kloster Andechs, Exterior 003.JPG",Q259971,0,
+DE,DE14511000,DD4,Chemnitz,Monument à Karl Marx,18,edifice,petit,sculpture,Chemnitz karl marx monument.jpg,Q315569,0,
+DE,DE03358016,D93,Munster,musée allemand des blindés de Munster,17,palais,petit,musée militaire,Panzermuseum Munster Entrance.jpg,Q387064,0,
+DE,DE05111000,DA1,Düsseldorf,Rheinturm Düsseldorf,17,edifice,petit,tour de télévision,Rheinturm - Gesamtansicht vom Medienhafen.jpg,Q679491,2,château de Benrath (12) ; Museum Kunstpalast (13)
+DE,DE06434006,D71,Kronberg im Taunus,château-hôtel de Kronberg,17,chateau,petit,hôtel,Schlosshotel-kronberg002.jpg,Q510121,0,
+DE,DE06439013,D71,Rüdesheim am Rhein,Niederwalddenkmal,17,edifice,petit,monument aux morts,RÜD-140308-001.jpg,Q646012,1,abbaye Sainte-Hildegarde d'Eibingen (12)
+DE,DE07232296,DB2,Prüm,abbaye de Prüm,17,abbaye,petit,abbaye,Abtei+Basilika von Norden o. Mauer.jpg,Q334114,0,
+DE,DE08222000,D12,Mannheim,château de Mannheim,17,chateau,petit,musée,Barockschloss Mannheim.jpg,Q574723,3,Yavuz Sultan Selim Mosque (15) ; église des Jésuites de Mannheim (12) ; Kunsthalle Mannheim (15)
+DE,DE08437005,D14,Beuron,abbaye de Beuron,17,abbaye,petit,monastère,Aerial image of the Beuron Archabbey (view from the southeast).jpg,Q450038,0,
+DE,DE09178124,D21,Freising,cathédrale Sainte-Marie-et-Saint-Corbinien de Freising,17,cathedrale,petit,cathédrale,Dom freising.jpg,Q262769,0,
+DE,DE09188137,D21,Pöcking,château de Possenhofen,17,chateau,petit,château,Aerial image of the Possenhofen Castle (view from the south).jpg,Q646276,0,
+DE,DE14627140,DD2,Meissen,Albrechtsburg,17,fort,petit,château fort,Albrechtsburg-2007.jpg,Q679009,1,cathédrale de Meissen (15)
+DE,DE03404000,D94,Osnabrück,cathédrale Saint-Pierre d'Osnabrück,16,cathedrale,petit,cathédrale,Osnabrück Dom Westseite.jpg,Q471633,0,
+DE,DE04012000,D93,Bremerhaven,U-2540,16,palais,petit,U-Boot,U boat wilhelm bauer.JPG,Q683457,0,
+DE,DE05116000,DA1,Mönchengladbach,Bökelbergstadion,16,edifice,petit,stade de football,Bökelbergstadion.jpg,Q820157,2,abbaye de Mönchengladbach (12) ; Museum Abteiberg (13)
+DE,DE05158024,DA1,Mettmann,musée de l'Homme de Néanderthal,16,palais,petit,musée,Museum1.JPG,Q464416,0,
+DE,DE05366032,DA2,Nettersheim,aqueduc de l'Eifel,16,antique,petit,site archéologique,Mechernich-Vussem Aquäduktbrücke.jpg,Q751092,0,
+DE,DE05382024,DA2,Königswinter,château de Drachenburg,16,chateau,petit,musée,Aerial image of Schloss Drachenburg (view from the northeast).jpg,Q315089,0,
+DE,DE05558028,DA3,Nordkirchen,château de Nordkirchen,16,chateau,petit,palais,Aerial image of Schloss Nordkirchen (view from the southeast).jpg,Q677420,0,
+DE,DE07140133,DB1,Sankt Goar,château de Rheinfels,16,chateau,petit,château de l'éperon,Burg rheinfels 2004.jpg,Q567643,0,
+DE,DE07141069,DB1,Kaub,château de Pfalzgrafenstein,16,fort,petit,château fort,Burg Pfalzgrafenstein 2017.jpg,Q696951,0,
+DE,DE08118012,D11,Eberdingen,sépulture de Hochdorf,16,antique,petit,musée,Keltengrabhuegel Hochdorf.jpg,Q641907,0,
+DE,DE14625020,DD2,Bautzen,cathédrale Saint-Pierre de Bautzen,16,cathedrale,petit,cathédrale,St Petri church Bautzen 101.JPG,Q317346,1,Musée sorabe (15)
+DE,DE15084170,DE0,Goseck,cercle de Goseck,16,palais,petit,établissement humain,WoodHenge-Goseck-Germany-Ringwalk.jpg,Q675018,0,
+DE,DE16065085,DG0,Kyffhäuserland,monument du Kyffhäuser,16,edifice,petit,sculpture,Kyffhäuserdenkmal 20210914 HOF05972 RAW-Export 20220415002107corr Kopie.jpg,Q573639,0,
+DE,DE01057043,DF0,Laboe,mémorial naval de Laboe,15,palais,petit,tour,00 1244 Marine-Ehrenmal Laboe.jpg,Q538382,0,
+DE,DE03254028,D92,Sarstedt,GEO600,15,dome,petit,Interféromètre de Michelson,2015 GEO 600.jpg,Q697906,0,
+DE,DE03351006,D93,Celle,château de Celle,15,chateau,petit,château,Celler Schloss April 2010.jpg,Q472403,0,
+DE,DE06434001,D71,Bad Homburg vor der Höhe,Fort romain Saalburg,15,antique,petit,camp romain,Saalburg Main Gate (Porta Praetoria).jpg,Q542329,0,
+DE,DE07339003,DB3,Bacharach,château Stahleck,15,fort,petit,château fort,Burg Stahleck.jpg,Q449088,0,
+DE,DE08118019,D11,Gerlingen,château de la Solitude,15,chateau,petit,maison de plaisance,Solitude pan-pjt.jpg,Q561962,0,
+DE,DE08216043,D12,Rastatt,château de Rastatt,15,chateau,petit,château,Aerial image of Schloss Rastatt (view from the southwest).jpg,Q315030,0,
+DE,DE08437044,D14,Herbertingen,Heuneburg,15,palais,petit,oppidum,Heuneburg.jpg,Q428756,0,
+DE,DE09171111,D21,Altötting,sanctuaire Notre-Dame d'Altötting,15,abbaye,petit,chapelle,00 7668 2 Altötting - Gnadenkapelle und St. Magdalena.jpg,Q322678,1,basilique Sainte-Anne d'Altötting (13)
+DE,DE09172116,D21,Berchtesgaden,Prévôté de Berchtesgaden,15,abbaye,petit,monastère,,Q683488,0,
+DE,DE09172132,D21,Schönau a.Königssee,"St. Bartholomew's Church, Berchtesgaden",15,cathedrale,petit,église de pèlerinage,Bartholomae-2005.jpg,Q176502,0,
+DE,DE09377158,D23,Waldsassen,abbaye de Waldsassen,15,abbaye,petit,monastère,Kloster Waldsassen.jpg,Q531466,0,
+DE,DE09477128,D24,Kulmbach,château de Plassenburg,15,fort,petit,château fort,"Plassenburg, Kulmbach from Rehturm edit.jpg",Q678992,0,
+DE,DE09661000,D26,Aschaffenbourg,château de Johannisburg,15,chateau,petit,musée,Schloss Johannisberg (Aschaffenburg) II.jpg,Q705848,0,
+DE,DE09780133,D27,Oberstdorf,Tremplin Heini Klopfer,15,edifice,petit,tour inclinée,Heini Klopfer Schanze Worldchampionships 2008.JPG,Q699832,0,
+DE,DE15002000,DE0,Halle-sur-Saale,Marktkirche Unser Lieben Frauen,15,cathedrale,petit,église,MarienkircheHalle Ostseite 2.jpg,Q538370,1,château de Moritzburg (13)
+DE,DE03452011,D94,Hinte,tour penchée de Suurhusen,14,cathedrale,petit,tour inclinée,"Suurhusen Church, East Frisia, Germany. Pic 05.jpg",Q132031,0,
+DE,DE05112000,DA1,Duisbourg,Duisbourg-Ville,14,edifice,petit,pôle d'échanges ferroviaire,Duisburg Hauptbahnhof Panorama.jpg,Q567024,0,
+DE,DE05558024,DA3,Lüdinghausen,château de Vischering,14,fort,petit,château fort,Burg Vischering Lüdinghausen.jpg,Q449031,0,
+DE,DE06411000,D71,Darmstadt,musée régional de la Hesse,14,palais,petit,musée,Darmstadt Friedensplatz 1 Hessisches Landesmuseum 001.JPG,Q452362,0,
+DE,DE07141121,DB1,Sankt Goarshausen,château de Maus,14,fort,petit,château fort,Maus 4.JPG,Q315120,1,château du Katz (14)
+DE,DE07235068,DB2,Konz,écomusée Roscheider Hof,14,palais,petit,musée en plein air,RoscheiderHof-Hofgut-10-2008-1.jpg,Q315313,0,
+DE,DE07339058,DB3,Trechtingshausen,château de Rheinstein,14,chateau,petit,château de l'éperon,Rheinstein.jpg,Q573635,0,
+DE,DE08136045,D11,Neresheim,abbaye de Neresheim,14,abbaye,petit,monastère,Aerial image of the Neresheim Abbey (view from the southeast).jpg,Q334064,0,
+DE,DE08416041,D14,Tübingen,abbaye de Bebenhausen,14,abbaye,petit,monastère,Bebenhausen Klosterkirche von außen.jpg,Q518676,0,
+DE,DE09176123,D21,Eichstätt,cathédrale d'Eichstätt,14,cathedrale,petit,cathédrale catholique,Eichstaett Cathedral.JPG,Q252555,0,
+DE,DE12060020,D40,Bernau bei Berlin,Bernau,14,edifice,petit,gare ferroviaire,Bahnhof Bernau (2009).jpg,Q479789,0,
+DE,DE12068353,D40,Rheinsberg,château de Rheinsberg,14,palais,petit,palais,Rheinsberg Schloss und Park asv2024-03 img04.jpg,Q317840,0,
+DE,DE13072006,D80,Bad Doberan,cathédrale de Doberan,14,cathedrale,petit,église,"Bad Doberan, Doberaner Münster -- 2024 -- 5096.jpg",Q461397,0,
+DE,DE14626420,DD2,Ostritz,abbaye de Marienthal,14,abbaye,petit,monastère,Kloster St. Marienthal.jpg,Q513610,0,
+DE,DE15085135,DE0,Halberstadt,cathédrale de Halberstadt,14,cathedrale,petit,cathédrale,Halberstadt Dom 2023.jpg,Q316414,0,
+DE,DE15085370,DE0,Wernigerode,château de Wernigerode,14,chateau,petit,château,00 3286 Schloss Wernigerode (Harz).jpg,Q538989,0,
+DE,DE01062001,DF0,Ahrensburg,château d'Ahrensburg,13,fort,petit,château fort,Schloss Ahrensburg von Südosten.JPG,Q315682,0,
+DE,DE05122000,DA1,Solingen,château des comtes de Berg,13,fort,petit,château fort,Schloss-burg-20040223-135s.jpg,Q573688,0,
+DE,DE05162024,DA1,Neuss,basilique Saint-Quirin de Neuss,13,cathedrale,petit,cathédrale,2009 Turm Quirinusmünster Neuss.jpg,Q896410,0,
+DE,DE05366036,DA2,Schleiden,Ordensburg Vogelsang,13,fort,petit,musée,Burg Vogelsang.PNG,Q151195,0,
+DE,DE05913000,DA5,Dortmund,Westfalenhallen,13,palais,petit,palais des congrès,Messe dortmund westfalenhallen 2.jpg,Q516072,0,
+DE,DE05914000,DA5,Hagen,Hagen-Ville,13,edifice,petit,gare de passage,Berliner Platz Hbf Hagen.jpg,Q529644,0,
+DE,DE06532003,D72,Braunfels,Schloss Braunfels,13,chateau,petit,château,Schloss Braunfels.jpg,Q885086,0,
+DE,DE07339005,DB3,Bingen am Rhein,basilique Saint-Martin de Bingen,13,cathedrale,petit,basilique mineure,StMartinBingenSuedseite.jpg,Q317249,2,Mäuseturm de Bingen (12) ; abbaye de Rupertsberg (12)
+DE,DE08117026,D11,Göppingen,château de Hohenstaufen,13,chateau,petit,ruine de château,Burg Hohenstaufen 2019 001.jpg,Q650474,0,
+DE,DE08135027,D11,Niederstotzingen,grotte de Vogelherd,13,antique,petit,site archéologique,Vogelherdhoehle innen.JPG,Q2529989,0,
+DE,DE08235085,D12,Calw,abbaye de Hirsau,13,abbaye,petit,monastère,Kloster Hirsau 2010.jpg,Q532415,0,
+DE,DE08337097,D13,St. Blasien,abbaye Saint-Blaise,13,abbaye,petit,monastère,Dom zu St. Blasien.jpg,Q532367,0,
+DE,DE08425020,D14,Blaubeuren,Geißenklösterle,13,antique,petit,grotte,Geißenklösterle.jpg,Q1282892,0,
+DE,DE08435036,D14,Meersburg,château de Meersburg,13,fort,petit,château fort,Bodensee Meersburg asv2022-10 img2.jpg,Q552305,0,
+DE,DE12052000,D40,Cottbus,Wendisches Museum,13,palais,petit,musée,Wendisches Museum-Cottbus.JPG,Q501944,0,
+DE,DE12065256,D40,Oranienbourg,Oranienbourg,13,edifice,petit,gare ferroviaire,BfOranienburgStrassenseite2.jpg,Q2341669,0,
+DE,DE13003000,D80,Rostock,église Sainte-Marie de Rostock,13,cathedrale,petit,église,Marienkirche in Rostock.jpg,Q666923,1,église Saint-Pierre de Rostock (12)
+DE,DE14628270,DD2,Pirna,Sonnenstein Castle,13,chateau,petit,château,Pirna Schloss Sonnenstein Panorama 2011 (01-2).jpg,Q606631,0,
+DE,DE15001000,DE0,Dessau-Roßlau,bâtiment du Bauhaus,13,palais,petit,musée,Dessau Bauhaus-Gebäude asv2024-06 img1.jpg,Q516770,0,
+DE,DE03155001,D91,Bad Gandersheim,abbaye de Gandersheim,12,abbaye,petit,monastère,00 7482 Bad Gandersheim - Stift Gandersheim.jpg,Q315067,0,
+DE,DE03241001,D92,Hanovre,Leineschloss,12,chateau,petit,château,2021-04-26 Leineschloss Hannover 03.JPG,Q450982,2,Baitus Sami (12) ; Marktkirche (12)
+DE,DE03256025,D92,Rehburg-Loccum,abbaye cistercienne de Loccum,12,abbaye,petit,église,Kloster Loccum in Loccum-Rehburg IMG 6114.jpg,Q314258,0,
+DE,DE03355022,D93,Lunebourg,église Saint-Jean de Lunebourg,12,cathedrale,petit,église,Lueneburg St Johannis IMGP9335 wp.jpg,Q319037,0,
+DE,DE03452014,D94,Krummhörn,phare de Pilsum,12,phare,petit,phare,Pilsumer Leuchtturm (1).jpg,Q539709,0,
+DE,DE05378004,DA2,Bergisch Gladbach,château de Bensberg,12,chateau,petit,hôtel,Aerial image of the Bensberg Castle (view from the southeast).jpg,Q153847,0,
+DE,DE05711000,DA4,Bielefeld,Bielefeld Hbf,12,edifice,petit,gare de passage,Bielefeld Hauptbahnhof 2.jpg,Q564750,0,
+DE,DE05911000,DA5,Bochum,Bochum-Ville,12,edifice,petit,gare de passage,BochumHBF.JPG,Q453861,0,
+DE,DE06532023,D72,Wetzlar,église Notre-Dame de Wetzlar,12,cathedrale,petit,église simultanée,Südwestansicht Wetzlarer Dom-MJ.jpg,Q535398,0,
+DE,DE07141091,DB1,Nassau,Nassau Castle,12,fort,petit,château fort,Burg-Nassau-JR-G6-4572-2010-05-23.jpg,Q144672,0,
+DE,DE07141503,DB1,Balduinstein,château de Schaumbourg,12,chateau,petit,château,Aerial image of the Schaumburg Castle.jpg,Q871412,0,
+DE,DE07312000,DB3,Kaiserslautern,Kaiserslautern Hbf,12,edifice,petit,gare ferroviaire,Bahnhof Kaiserslautern-2.jpg,Q547299,0,
+DE,DE07337501,DB3,Annweiler am Trifels,château de Trifels,12,chateau,petit,château de roche,Aerial image of Trifels Castle (view from the southeast).jpg,Q559202,0,
+DE,DE08116054,D11,Owen,Teck,12,fort,petit,château fort,Burg Teck Vorderansicht.jpg,Q771389,0,
+DE,DE08118011,D11,Ditzingen,Guerrier de Hirschlanden,12,edifice,petit,statue,Krieger von Hirschlanden.jpg,Q571515,0,
+DE,DE08211000,D12,Baden-Baden,musée Fabergé de Baden-Baden,12,palais,petit,musée d'art,Fabergé Museum Baden-Baden.JPG,Q561944,0,
+DE,DE08215009,D12,Bruchsal,château de Bruchsal,12,chateau,petit,château,Bruchsal-Schloss-120-Ehrenhof-2026-gje.jpg,Q880134,0,
+DE,DE08415027,D14,Gomadingen,centre d'extermination nazi de Grafeneck,12,chateau,petit,château,Grafeneckklein2.jpg,Q319744,0,
+DE,DE08416036,D14,Rottenburg am Neckar,cathédrale Saint-Martin de Rottenburg,12,cathedrale,petit,cathédrale,Rottenburg Dom (2739749832).jpg,Q872821,0,
+DE,DE08426087,D14,Ochsenhausen,abbaye d'Ochsenhausen,12,abbaye,petit,monastère,OchsenhausenKloster.jpg,Q561312,0,
+DE,DE08435066,D14,Uhldingen-Mühlhofen,église de Birnau,12,cathedrale,petit,basilique mineure,Aerial image of the Wallfahrtskirche Birnau (view from the southwest).jpg,Q874076,0,
+DE,DE08436082,D14,Weingarten,abbaye de Weingarten,12,abbaye,petit,monastère,Aerial image of Weingarten Abbey (view from the southwest).jpg,Q334353,0,
+DE,DE09173137,D21,Münsing,château de Berg,12,chateau,petit,manoir,Schloss berg.jpg,Q74247,0,
+DE,DE09271138,D22,Niederalteich,abbaye de Niederaltaich,12,abbaye,petit,abbaye,Niederaltaich Basilika 2.jpg,Q458116,0,
+DE,DE09763000,D27,Kempten,St. Lorenz Basilica,12,antique,petit,basilique mineure,St. Lorenz Basilika in Kempten.jpg,Q2320318,0,
+DE,DE09779169,D27,Kaisheim,abbaye de Kaisheim,12,abbaye,petit,monastère,Aerial image of the Kaisheim Abbey (view from the southeast).jpg,Q749658,0,
+DE,DE12053000,D40,Francfort-sur-l'Oder,Francfort-sur-l'Oder,12,edifice,petit,gare ferroviaire,Frankfurt (Oder) asv2022-08 img1 Bahnhof.jpg,Q445993,0,
+DE,DE12060172,D40,Niederfinow,ascenseur à bateaux de Niederfinow,12,edifice,petit,ascenseur à bateaux,17-05-23-Fotoflug Barnim-a RR70818.jpg,Q99437,0,
+DE,DE12061112,D40,Eichwalde,Eichwalde,12,edifice,petit,gare ferroviaire,Eichwalde - S-Bahnhof (7713275912).jpg,Q19274479,0,
+DE,DE12061260,D40,Königs Wusterhausen,Königs Wusterhausen,12,edifice,petit,gare ferroviaire,Koenigswusterhausen bahnhof.JPG,Q178002,0,
+DE,DE12061572,D40,Zeuthen,Zeuthen,12,edifice,petit,gare du S-Bahn de Berlin,Zeuthener Bahnhof- auf Bahnsteig zu Gleisen 3 und 4 1.8.2012.JPG,Q8069824,0,
+DE,DE12065036,D40,Birkenwerder,Birkenwerder (b Berlin),12,edifice,petit,gare ferroviaire,BfBirkenwerderOverview.jpg,Q2343634,0,
+DE,DE13074007,D80,Blowatz,Reric,12,antique,petit,grad,,Q569174,0,
+DE,DE14522180,DD4,Freiberg,cathédrale de Freiberg,12,cathedrale,petit,église,Fg080509 10dom.jpg,Q592392,0,
+DE,DE14524030,DD4,Crimmitschau,château de Blankenhain,12,chateau,petit,musée,Castle Blankenhain - main castle (aka).jpg,Q249264,0,
+DE,DE14626110,DD2,Görlitz,St. Jakobus,12,cathedrale,petit,cathédrale catholique,Goerlitz Kathedrale St Jakobus.jpg,Q321403,0,
+DE,DE14730330,DD5,Wermsdorf,château d'Hubertsbourg,12,chateau,petit,pavillon de chasse,Hubertusburg.JPG,Q517828,0,
+DE,DE16053000,DG0,Iéna,JenTower,12,edifice,petit,immeuble de grande hauteur,Jena - JenTower (aka).jpg,Q574155,0,
+DE,DE16063099,DG0,Bad Liebenstein,château d'Altenstein,12,chateau,petit,palais,"Schloss Altenstein, 2.jpg",Q458439,0,
+DE,DE16067029,DG0,Gotha,château de Friedenstein,12,chateau,petit,château,Gotha-schloss-friedenstein-westen.jpg,Q875568,0,
+NL,NL0363,NNH,Amsterdam,Rijksmuseum,70,palais,grand,jeu de données,Rijksmuseum in Amsterdam.jpg,Q190804,55,ligne de défense d'Amsterdam (39) ; Concertgebouw (38) ; palais royal d'Amsterdam (37)
+NL,NL0518,NZH,La Haye,palais de la Paix,45,palais,grand,palais de justice,Friedenspalast Den Haag (100MP).jpg,Q834448,9,Bibliothèque royale (41) ; Mauritshuis (49) ; Binnenhof (29)
+NL,NL1900,NFR,Súdwest-Fryslân,Afsluitdijk,42,edifice,moyen,barrage,Afsluitdijk 1031.jpg,Q240960,0,
+NL,NL0228,NGE,Ede,musée Kröller-Müller,32,palais,moyen,musée,Entrance Kröller-Müller Museum.JPG,Q1051928,0,
+NL,NL0344,NUT,Utrecht,cathédrale Saint-Martin d'Utrecht,29,cathedrale,petit,cathédrale,DomTorenUtrechtNederland.jpg,Q936545,5,maison Schröder de Rietveld (36) ; Utrecht Centraal (20) ; château de Haar (19)
+NL,NL0479,NNH,Zaanstad,Zaanse Schans,29,palais,petit,musée en plein air,"The Windmills of Zaanse Schans, Netherlands.jpg",Q136661,0,
+NL,NL1940,NFR,De Fryske Marren,station de pompage à vapeur de D.F. Wouda,29,palais,petit,musée,Woudagemaal 1.jpg,Q1121835,0,
+NL,NL1949,NFR,Waadhoeke,planétarium Eise Eisinga,29,palais,petit,musée,"Franeker, Planetarium.jpg",Q601223,0,
+NL,NL0599,NZH,Rotterdam,usine Van Nelle,28,edifice,petit,usine,Rotterdam van nelle fabriek.jpg,Q2328849,13,pont Érasme (27) ; Euromast (25) ; Rotterdam Centraal (20)
+NL,NL0503,NZH,Delft,Nieuwe Kerk,25,cathedrale,petit,église,00 0725 Tower of Nieuwe Kerk - Delft.jpg,Q678611,3,Oude Kerk (21) ; hôtel de ville de Delft (12) ; Prinsenhof de Delft (14)
+NL,NL0308,NUT,Baarn,palais de Soestdijk,24,palais,petit,palais,Palace Soestdijk.jpg,Q234048,0,
+NL,NL0200,NGE,Apeldoorn,palais Het Loo,22,palais,petit,palais,Het loo front.jpg,Q692381,1,Apeldoorn (12)
+NL,NL1942,NNH,Gooise Meren,Muiderslot,21,fort,petit,wasserburg,"Muiden, Muiderslot. 09-05-2022. (actm.) 07.jpg",Q2426916,0,
+NL,NL0297,NGE,Zaltbommel,château de Loevestein,18,fort,petit,château fort,2024-08-14 Slot Loevestein ZvD 55.jpg,Q2177577,0,
+NL,NL0546,NZH,Leyde,"Universiteitsbibliotheek. Leyde, Pays-Bas",18,palais,petit,bibliothèque académique,Leiden 1610.jpg,Q638395,3,Rijksmuseum van Oudheden (19) ; Wereldmuseum Leiden (18) ; Hortus Botanicus Leiden (14)
+NL,NL1676,NZE,Schouwen-Duiveland,pont de Zélande,18,edifice,petit,pont à poutres en porte-à-faux,"Luchtopname Zeelandbrug, Bestanddeelnr 123-1014.jpg",Q184390,0,
+NL,NL0106,NDR,Assen,musée régional de Drenthe,17,palais,petit,musée,Drents Museum.jpg,Q1258370,0,
+NL,NL0392,NNH,Haarlem,église Saint-Bavon de Haarlem,17,cathedrale,petit,église,"00 1615 Grote Kerk, Haarlem.jpg",Q1545193,3,cathédrale Saint-Bavon de Haarlem (15) ; musée Frans-Hals (21) ; musée Teyler (20)
+NL,NL0935,NLI,Maastricht,basilique Saint-Servais,17,cathedrale,petit,basilique mineure,"Sint-Servaasbasiliek, Maastricht-40299.jpg",Q253935,3,basilique Notre-Dame (15) ; Maastricht (14) ; musée des Bons-Enfants (16)
+NL,NL0080,NFR,Leeuwarden,Oldehove,16,cathedrale,petit,tour inclinée,"Leeuwarden, Netherlands - panoramio (26).jpg",Q2018608,0,
+NL,NL0796,NNB,Bois-le-Duc,cathédrale de Bois-le-Duc,16,cathedrale,petit,cathédrale,Sint-Jans-Hertogenbosch.jpg,Q2050553,1,Bois-le-Duc (12)
+NL,NL1581,NUT,Utrechtse Heuvelrug,Maison Doorn,16,chateau,petit,maison,DoornCastle.jpg,Q559460,1,château d'Amerongen (12)
+NL,NL0014,NGR,Groningue,cathédrale Saint-Joseph de Groningue,15,cathedrale,petit,cathédrale catholique,Sint-Jozefkathedraal2.jpg,Q1848887,4,Groningue (14) ; tour Martini (14) ; église Saint-Martin de Groningue (14)
+NL,NL0202,NGE,Arnhem,Arnhem Centraal,15,edifice,petit,gare ferroviaire,23 april 2016 CS Arnhem.jpg,Q800399,1,écomusée des Pays-Bas (19)
+NL,NL0758,NNB,Breda,église Notre-Dame de Bréda,15,cathedrale,petit,église,"Breda, de toren van de Grote of Onze Lieve Vrouwekerk RM10305 vanaf de Grote Markt foto6 2014-12-28 10.39 (cropped).jpg",Q1431827,2,cathédrale Saint-Antoine-de-Padoue de Bréda (14) ; Breda (13)
+NL,NL0983,NLI,Venlo,incident de Venlo,15,palais,petit,enlèvement,"Grensincident Venlo Reconstructie met Lemmens, Bestanddeelnr 902-6030.jpg",Q605575,1,Venlo (12)
+NL,NL0307,NUT,Amersfoort,Amersfoort Centraal,14,edifice,petit,gare ferroviaire,Station Amersfoort Centraal (2 mei 2024).jpg,Q49854,0,
+NL,NL0957,NLI,Ruremonde,cathédrale Saint-Christophe de Ruremonde,14,cathedrale,petit,cathédrale,Roermond kathedraal.jpg,Q634410,0,
+NL,NL0193,NOV,Zwolle,Sassenpoort,13,fort,petit,porte de ville,Zwolle Sassenpoort.jpg,Q2221010,2,Zwolle (13) ; museum de Fundatie (12)
+NL,NL0353,NUT,IJsselstein,tour Gerbrandy,13,edifice,petit,tour,20131110 Gerbrandytoren.jpg,Q778390,0,
+NL,NL1674,NNB,Roosendaal,Rosendael,13,edifice,petit,gare ferroviaire,Station Roosendaal (2025).jpg,Q801378,0,
+NL,NL0034,NFL,Almere,Almere-Centre,12,edifice,petit,gare ferroviaire,Station almere centrum.jpg,Q594100,0,
+NL,NL0153,NOV,Enschede,Enschede,12,edifice,petit,gare ferroviaire,Enschede stationsplein.JPG,Q743359,0,
+NL,NL0312,NUT,Bunnik,Fectio,12,antique,petit,site archéologique,Romeinse wachttoren fort vechten netherlands.jpg,Q2311719,0,
+NL,NL0402,NNH,Hilversum,Institut néerlandais de l'image et du son,12,palais,petit,musée,Beeld-en-Geluid-Hay-Kranen-07.JPG,Q1131877,0,
+NL,NL0505,NZH,Dordrecht,"Grote Kerk, Dordrecht",12,cathedrale,petit,église,"Dordrecht, Grote Kerk foto2 2010-06-27 17.48.JPG",Q2024749,0,
+NL,NL0606,NZH,Schiedam,Schiedam-Centre,12,edifice,petit,gare ferroviaire,"Schiedam, treinstation Schiedam Centrum foto3 2016-03-13 13.51.jpg",Q801405,0,
+NL,NL0664,NZE,Goes,Goes,12,edifice,petit,gare ferroviaire,NS-station Goes.jpg,Q615222,0,
+NL,NL0687,NZE,Middelbourg,Middelbourg,12,edifice,petit,gare ferroviaire,".00 2826 Bahnhof der Stadt Middelburg, Niederlande.jpg",Q801182,0,
+NL,NL0703,NZE,Reimerswaal,Kruiningen-Yerseke,12,edifice,petit,gare ferroviaire,Station Kruiningen-Yerseke 2008.JPG,Q801039,0,
+NL,NL0772,NNB,Eindhoven,Eindhoven Centraal,12,edifice,petit,gare ferroviaire,Station Eindhoven Centraal (2023).jpg,Q689942,1,musée Van Abbe (14)
+NL,NL0917,NLI,Heerlen,château de Hoensbroek,12,chateau,petit,musée,Heerlen-Kasteel Hoensbroek-1.JPG,Q572230,0,
+PT,PT1106,P11,Lisbonne,tour de Belém,57,fort,grand,tour fortifiée,Belem Tower - April 2019 (2).jpg,Q215003,52,monastère des Hiéronymites (53) ; pont du 25-Avril (34) ; Assemblée de la République (33)
+PT,PT1004,P10,Batalha,monastère de Saint Marie de la Victoire à Batalha,43,abbaye,moyen,patrimoine culturel,Batalha September 2021-53.jpg,Q174779,0,
+PT,PT1111,P11,Sintra,palais national de Pena,41,abbaye,moyen,palais,Sintra - Palacio da Pena (20332995770).jpg,Q69513,5,palais royal de Queluz (26) ; palais national de Sintra (26) ; château des Maures (22)
+PT,PT1418,P14,Tomar,couvent de l'ordre du Christ,39,abbaye,moyen,monastère,"Casa do Capítulo, Convento de Cristo 81.jpg",Q736692,1,synagogue de Tomar (14)
+PT,PT0914,P09,Vila Nova de Foz Côa,Sites d'art rupestre préhistorique de la vallée de Côa,33,antique,moyen,pétroglyphe,Rock Art Foz Coa 01.jpg,Q552106,0,
+PT,PT1109,P11,Mafra,palais National de Mafra,31,abbaye,moyen,palais,Europa - Portugal - Lisboa - Mafra - Palacio (cropped).jpg,Q599223,0,
+PT,PT1312,P13,Porto,pont Dom-Luís,31,edifice,moyen,patrimoine culturel,"Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 13.JPG",Q1322447,12,Casa da Música (26) ; cathédrale de Porto (23) ; palais de la Bourse (21)
+PT,PT0303,P03,Braga,sanctuaire du Bon-Jésus-du-Mont de Braga,28,cathedrale,petit,basilique mineure,Stairs in Bom Jesus from miradouro 03.jpg,Q2707216,3,cathédrale de Braga (20) ; basilique Notre-Dame de Sameiro (12) ; funiculaire de Bom Jesus (12)
+PT,PT1317,P13,Vila Nova de Gaia,pont Maria Pia,23,edifice,petit,patrimoine culturel,Ponte D. Maria Pia-Porto.JPG,Q1550899,0,
+PT,PT0308,P03,Guimarães,château de Guimarães,22,fort,petit,château fort,Castelo de Guimaraes (9).jpg,Q2658498,1,Citânia de Briteiros (13)
+PT,PT0705,P07,Évora,cathédrale d'Évora,20,cathedrale,petit,cathédrale,Main facade of Sé Catedral de Évora 98.jpg,Q650037,2,Capela dos Ossos (17) ; temple romain d'Évora (14)
+PT,PT1503,P15,Almada,sanctuaire du Christ-Roi,19,abbaye,petit,patrimoine culturel,Cristo Rei (36211699613) (cropped).jpg,Q805446,0,
+PT,PT0603,P06,Coimbra,cathédrale Velha de Coimbra,18,cathedrale,petit,cathédrale,Main facade of Sé Velha de Coimbra 51.jpg,Q2351947,3,monastère de la Sainte-Croix de Coïmbre (18) ; Biblioteca Joanina (16) ; cathédrale de Coimbra (14)
+PT,PT1421,P14,Ourém,sanctuaire de Notre-Dame de Fátima,17,abbaye,petit,patrimoine culturel,Panoramas of Santuário de Fátima 32.jpg,Q2627029,0,
+PT,PT3103,P30,Funchal,cathédrale de Funchal,17,cathedrale,petit,cathédrale,"Catedral, Funchal, Madeira, Portugal, 2019-05-29, DD 34.jpg",Q1004331,0,
+PT,PT0104,P01,Arouca,516 Arouca,16,edifice,petit,pont suspendu,Aerial Paiva 2022 (1).jpg,Q100166601,0,
+PT,PT0604,P06,Condeixa-a-Nova,Conimbriga,16,antique,petit,patrimoine culturel,P1080406 Ruinas Conimbriga (Condeixa-a-Nova).jpg,Q66942507,0,
+PT,PT1420,P14,Vila Nova da Barquinha,château d'Almourol,16,fort,petit,château fort,Almourol 034.jpg,Q2599326,0,
+PT,PT0709,P07,Portel,barrage d'Alqueva,15,edifice,petit,barrage voûte,Alqueva dam.JPG,Q2165228,0,
+PT,PT1012,P10,Óbidos,château de Óbidos,15,fort,petit,château fort,Obidos April 2009-4b.jpg,Q2579998,0,
+PT,PT0406,P04,Miranda do Douro,Cathedral of Miranda do Douro,13,cathedrale,petit,cathédrale,Igreja Matriz de Miranda do Douro.jpg,Q15207999,0,
+PT,PT0805,P08,Faro,cathédrale de Faro,13,cathedrale,petit,cathédrale,FaroKesklinn.jpg,Q648397,0,
+PT,PT0813,P08,Silves,château de Silves,13,antique,petit,château fort,Silves - Portugal (52157551779).jpg,Q1971757,1,cathédrale de Silves (12)
+PT,PT0907,P09,Guarda,cathédrale de Guarda,13,cathedrale,petit,cathédrale,A view over the cathedral (33583837563).jpg,Q3487144,0,
+PT,PT1210,P12,Marvão,Château de Marvão,13,fort,petit,château fort,CastillodeMarvao.jpg,Q3811187,0,
+PT,PT1714,P17,Vila Real,palais de Mateus,13,palais,petit,palais,MateusPalace1.jpg,Q1410441,0,
+ES,ES08019,E08,Barcelone,Sagrada Família,110,cathedrale,grand,basilique mineure,SF maig 2026.jpg,Q48435,62,Université de Barcelone (58) ; parc Güell (55) ; Casa Milà (52)
+ES,ES18087,E18,Grenade,Alhambra,96,palais,grand,palais,Alhambra detail.jpg,Q47476,8,Generalife (47) ; Iglesia Catedral de la Anunciación (32) ; Université de Grenade (38)
+ES,ES28131,E28,San Lorenzo de El Escorial,monastère royal de San Lorenzo de El Escorial,82,palais,grand,palais royal,Monasterio de El Escorial en Madrid.jpg,Q28471,0,
+ES,ES28079,E28,Madrid,musée du Prado,81,palais,grand,organisation,Museo del Prado 2016 (25185969599).jpg,Q160112,77,bibliothèque nationale d'Espagne (67) ; palais royal de Madrid (45) ; cathédrale de l'Almudena (43)
+ES,ES39076,E39,Santillana del Mar,grotte d'Altamira,76,edifice,grand,Stone Age site,Techo de Altamira (replica)-Museo Arqueológico Nacional.jpg,Q133575,2,grotte d’Altamira et art rupestre paléolithique du nord de l’Espagne (27) ; Collegiate Church of Santa Juliana (12)
+ES,ES48020,E48,Bilbao,musée Guggenheim Bilbao,68,palais,grand,musée,"Museo Guggenheim, Bilbao (31273245344).jpg",Q179199,8,cathédrale de Bilbao (30) ; Tour Iberdrola (16) ; Bilbao-Abando-Indalecio-Prieto (15)
+ES,ES15078,E15,Saint-Jacques-de-Compostelle,cathédrale de Saint-Jacques-de-Compostelle,66,cathedrale,grand,église,Santiago cathedral 2021.jpg,Q205136,4,Porche de la Gloire (20) ; hôpital des Rois-Catholiques (19) ; Castle da Rocha Forte (13)
+ES,ES41091,E41,Séville,cathédrale Notre-Dame-du-Siège de Séville,63,cathedrale,grand,cathédrale catholique,CATEDRAL DE SEVILLA.jpg,Q231606,12,alcazar de Séville (46) ; Giralda (44) ; Torre del Oro (34)
+ES,ES14021,E14,Cordoue,mosquée-cathédrale de Cordoue,62,cathedrale,grand,mosquée du vendredi,"Mezquita de Córdoba desde el aire (Córdoba, España).jpg",Q33200,4,pont romain de Cordoue (26) ; Alcázar Nuevo (22) ; tour de la Calahorra (15)
+ES,ES40194,E40,Ségovie,aqueduc de Ségovie,58,antique,grand,pont en arc,Aqueduct of Segovia 08.jpg,Q244947,1,cathédrale de Ségovie (31)
+ES,ES09059,E09,Burgos,cathédrale Sainte-Marie de Burgos,55,cathedrale,grand,monument,FP Burgos Cathedral 2026 - West Façade.jpg,Q744420,2,abbaye de las Huelgas de Burgos (22) ; chartreuse Santa María de Miraflores (15)
+ES,ES15030,E15,La Corogne,Tour d'Hercule,53,phare,grand,phare,Torre de Hércules 2023.jpg,Q245151,3,Castro de Elviña (15) ; La Corogne-San Cristóbal (12) ; Casa del Hombre (La Coruña) (13)
+ES,ES38038,E38,Santa Cruz de Tenerife,auditorium de Ténérife,52,palais,grand,opéra,Auditorio de Tenerife 2015 (50MP).jpg,Q28964,6,Torres de Santa Cruz (22) ; église Nuestra Señora de la Concepción (20) ; château de San Andrés (18)
+ES,ES48078,E48,Portugalete,pont de Biscaye,47,edifice,grand,pont suspendu,Bizkaia zubia - Puente Bizkaia.jpg,Q331996,0,
+ES,ES45168,E45,Tolède,cathédrale Sainte-Marie de Tolède,44,cathedrale,moyen,cathédrale catholique,FP Toledo Cathedral 2025 - West façade.jpg,Q1123180,9,alcazar de Tolède (29) ; mosquée Bab al-Mardum (17) ; château de San Servando (15)
+ES,ES38023,E38,San Cristóbal de La Laguna,cathédrale de La Laguna,41,cathedrale,moyen,monument,La Laguna 2022 - main facade.jpg,Q34562,2,sanctuaire royal du Santísimo Cristo de La Laguna (19) ; église de la Concepción (16)
+ES,ES28013,E28,Aranjuez,palais royal d'Aranjuez,40,palais,moyen,musée,Palacio Real de Aranjuez (5).jpg,Q530129,0,
+ES,ES46250,E46,Valence,cité des arts et des sciences,40,palais,moyen,musée,20211115.Valencia.-048.jpg,Q239935,9,cathédrale Sainte-Marie de Valence (30) ; palais des Arts Reina Sofía (24) ; Pabellón Municipal Fuente San Luis (15)
+ES,ES50297,E50,Saragosse,basilique Notre-Dame-du-Pilier de Saragosse,39,abbaye,moyen,basilique mineure,Zaragoza - Basilica de Nuestra Señora del Pilar 01.jpg,Q810684,3,palais de l'Aljaferia (33) ; cathédrale Saint-Sauveur de Saragosse (26) ; Saragosse-Delicias (15)
+ES,ES10087,E10,Guadalupe,monastère royal de Sainte Marie de Guadalupe,38,abbaye,moyen,monastère,Royal Monastery of Santa Maria de Guadalupe.jpg,Q750248,0,
+ES,ES24089,E24,León,cathédrale de León,38,cathedrale,moyen,monument,Catedral Gótica de León.jpg,Q175874,2,Casa Botines (17) ; basilique de San Isidoro de León (16)
+ES,ES41089,E41,Santiponce,Italica,36,antique,moyen,site archéologique,"Amphitheatre Italica, Spain.jpg",Q658893,0,
+ES,ES10008,E10,Alcántara,pont d'Alcántara,35,antique,moyen,pont routier,Bridge Alcantara.JPG,Q996197,0,
+ES,ES38020,E38,Güímar,Pyramides de Güímar,34,antique,moyen,parc,Güímar BW 1.JPG,Q619588,0,
+ES,ES07040,E07,Palma,cathédrale de Palma de Majorque,33,cathedrale,moyen,basilique mineure,Kathedrale von Palma II.jpg,Q1298819,3,château de Bellver (28) ; palais royal de l'Almudaina (15) ; Fondation Pilar-et-Joan-Miró (12)
+ES,ES38011,E38,Candelaria,basilique de la Candelaria,33,cathedrale,moyen,basilique mineure,At Tenerife 2021 0288.jpg,Q34485,0,
+ES,ES31201,E31,Pampelune,cathédrale Santa Maria de Pampelune,31,cathedrale,moyen,église,Pamplona 2022 - west facade front.jpg,Q389210,1,Parlement de Navarre (14)
+ES,ES33044,E33,Oviedo,église Santa María del Naranco d'Oviedo,31,cathedrale,moyen,église,Santa María del Naranco 2021.jpg,Q1246842,11,cathédrale San Salvador d'Oviedo (31) ; église Saint-Michel-de-Lillo d'Oviedo (19) ; La Foncalada (17)
+ES,ES29067,E29,Málaga,Iglesia Catedral de la Encarnación,30,cathedrale,moyen,basilique mineure,"Cathedral of Málaga, 2016.jpg",Q1582758,6,Alcazaba (24) ; château du Gibralfaro (13) ; mosquée de Al-Andalus (12)
+ES,ES17066,E17,Figueres,théâtre-musée Dalí,29,palais,petit,musée,Teatro-Museo Dalí.jpg,Q1143722,0,
+ES,ES22149,E22,Loarre,château de Loarre,29,abbaye,petit,château fort,Castillo de Loarre 2.jpg,Q1049259,0,
+ES,ES27028,E27,Lugo,muraille de Lugo,29,fort,petit,monument,Lugo 2023 - Roman Walls.jpg,Q2733427,1,cathédrale de Lugo (20)
+ES,ES04013,E04,Almería,Alcazaba y Murallas del Cerro de San Cristóbal,27,fort,petit,musée,Alcazaba de Almería.jpg,Q24024872,1,Iglesia Catedral de Nuestra Señora de la Encarnación (15)
+ES,ES17062,E17,L'Escala,Empúries,27,antique,petit,polis,Paleochristian Basilica - Empúries - 2005-03-27.JPG,Q1229367,0,
+ES,ES17079,E17,Gérone,cathédrale Sainte-Marie de Gérone,26,cathedrale,petit,cathédrale catholique,Girona Cathedral 2020.jpg,Q2261322,1,Gérone (15)
+ES,ES37274,E37,Salamanque,nouvelle cathédrale de Salamanque,26,cathedrale,petit,monument,WLM14ES - Catedral Nueva de Salamanca. - julianrdc edited.jpg,Q2462558,3,vieille cathédrale de Salamanque (20) ; Casa de las Conchas (14) ; plaza Mayor (14)
+ES,ES40181,E40,Real Sitio de San Ildefonso,palais royal de la Granja de San Ildefonso,26,palais,petit,musée,La Granja Palacio.jpg,Q1540732,0,
+ES,ES05019,E05,Ávila,cathédrale d'Ávila,25,cathedrale,petit,cathédrale catholique,Avila Cathedral 2023 - West façade.jpg,Q1402296,2,muraille d'Ávila (18) ; Ávila (13)
+ES,ES30030,E30,Murcie,cathédrale de Murcie,25,cathedrale,petit,monument,Murcia 2022 - West facade 1.jpg,Q2419290,1,Murcia del Carmen (12)
+ES,ES44216,E44,Teruel,cathédrale de Teruel,25,cathedrale,petit,cocathédrale,Teruel Cathedral 2024 - South façade.jpg,Q513893,0,
+ES,ES23050,E23,Jaén,Jaén Cathedral,24,cathedrale,petit,monument,Jaen Cathedral 2023 - west façade 1.jpg,Q425898,0,
+ES,ES26130,E26,San Millán de la Cogolla,monastère de San Millán de la Cogolla,24,abbaye,petit,monastère,Monasterio de Suso (2).jpg,Q2284354,1,Monastery of San Millán de Suso (16)
+ES,ES33004,E33,Avilés,centre culturel international Oscar Niemeyer,24,palais,petit,musée d'art,CentroNiemeyer72.jpg,Q971028,0,
+ES,ES49275,E49,Zamora,cathédrale de Zamora,24,cathedrale,petit,monument,Zamora cathedral 2021 - north façade.jpg,Q2942864,1,Zamora (12)
+ES,ES06083,E06,Mérida,Augusta Emerita,23,antique,petit,site archéologique,Maqueta Emerita-Augusta.JPG,Q1583842,4,théâtre romain de Mérida (22) ; pont romain (20) ; aqueduc des Miracles (17)
+ES,ES10068,E10,Cuacos de Yuste,monastère de Yuste,23,abbaye,petit,monastère,"Claustro renacentista del monasterio de Yuste, Cáceres.jpg",Q936453,0,
+ES,ES22130,E22,Jaca,cathédrale San Pedro de Jaca,23,cathedrale,petit,église,"Jaca, Catedral de San Pedro-PM 32162.jpg",Q2410105,0,
+ES,ES29015,E29,Antequera,dolmen de Menga,23,antique,petit,dolmen,"Dolmen de Menga, vista exterior.jpg",Q1143218,3,dolmen de Viera (21) ; site de dolmens d'Antequera (21) ; dolmen d'El Romeral (19)
+ES,ES08127,E08,Monistrol de Montserrat,Vierge de Montserrat,22,edifice,petit,titre de Marie,"51 Basílica de Santa Maria de Montserrat, cambril de la Mare de Déu, amb relleus de Ramon Sunyer.jpg",Q301779,0,
+ES,ES11012,E11,Cadix,Cádiz Cathedral,22,cathedrale,petit,cathédrale catholique,Vistas desde la Torre Tavira (20026849533).jpg,Q650007,0,
+ES,ES19257,E19,Sigüenza,cathédrale de Sigüenza,22,cathedrale,petit,basilique mineure,Sigüenza Cathedral 2022 - west façade.jpg,Q2942824,0,
+ES,ES24008,E24,Astorga,cathédrale Sainte-Marie d'Astorga,22,cathedrale,petit,église,Astorga Cathedral Façade.jpg,Q2942496,1,palais épiscopal d'Astorga (21)
+ES,ES27019,E27,Foz,basilique Saint-Martin de Mondoñedo,22,cathedrale,petit,cathédrale,"San Martiño de Mondoñedo, Foz.jpg",Q8243797,0,
+ES,ES29084,E29,Ronda,pont Neuf,22,edifice,petit,pont en arc,"Puente Nuevo, Ronda.jpg",Q2004707,0,
+ES,ES06015,E06,Badajoz,cathédrale de Badajoz,21,cathedrale,petit,cocathédrale,Badajoz Cathedral 2024 - West Façade.jpg,Q2942592,0,
+ES,ES07033,E07,Manacor,grottes du Drach,21,antique,petit,site archéologique,Interior de las Cuevas del Drach.jpg,Q429431,0,
+ES,ES32054,E32,Ourense,cathédrale d'Ourense,21,cathedrale,petit,monument,Ourense cathedral 2021 - west façade.jpg,Q1361548,2,Ourense-Empalme (14) ; Ponte Vella (12)
+ES,ES37096,E37,Castillejo de Martín Viejo,Siega Verde,21,antique,petit,pétroglyphe,Siega Verde.JPG,Q2717874,0,
+ES,ES02009,E02,Almansa,château d'Almansa,20,fort,petit,château fort,Castillo de Almansa sobre el cerro del Aguila.jpg,Q1049138,0,
+ES,ES08279,E08,Terrassa,cathédrale du Saint-Esprit de Terrassa,20,cathedrale,petit,église,Basílica del Sant Esperit (Terrassa).jpg,Q2942870,0,
+ES,ES09358,E09,Santo Domingo de Silos,abbaye Saint-Dominique de Silos,20,edifice,petit,monument,Monasterio de Santo Domingo de Silos (Burgos). Entrada.jpg,Q1340405,0,
+ES,ES20069,E20,Saint-Sébastien,palais Kursaal,20,palais,petit,auditorium,Donostia - 52508974437.jpg,Q2349872,2,cathédrale du Bon-Pasteur de Saint-Sébastien (17) ; Saint-Sébastien (12)
+ES,ES35016,E35,Las Palmas de Gran Canaria,cathédrale des Canaries,20,cathedrale,petit,basilique mineure,Catedral Basílica de Santa Ana.jpg,Q1385934,0,
+ES,ES47186,E47,Valladolid,cathédrale Notre-Dame-de-l'Assomption de Valladolid,20,cathedrale,petit,monument,Valladolid Cathedral 2023 - Main Façade with Sunstar.jpg,Q2722123,2,Valladolid-Campo Grande (12) ; musée national de la sculpture (17)
+ES,ES01059,E01,Vitoria-Gasteiz,cathédrale Santa María de Vitoria,19,cathedrale,petit,église,Capilla de San Juan Bautista.jpg,Q2942524,1,Vitoria-Gasteiz (12)
+ES,ES08298,E08,Vic,cathédrale Saint-Pierre de Vic,19,cathedrale,petit,église,Cathedral of Vic (4).jpg,Q2509421,0,
+ES,ES11020,E11,Jerez de la Frontera,Palace of Viceroy Laserna,19,palais,petit,palais,Palaciovirreylaserna.jpg,Q21006949,1,cathédrale de Jerez de la Frontera (18)
+ES,ES22078,E22,Canfranc,gare internationale de Canfranc,19,edifice,petit,gare ferroviaire,Vista general de la façana de l'Estació Internacional de Canfranc 01.JPG,Q800612,0,
+ES,ES33033,E33,Lena,église Sainte-Christine de Lena,19,abbaye,petit,église,Santa Cristina de Lena.jpg,Q665154,0,
+ES,ES34120,E34,Palencia,cathédrale Saint-Antonin,19,cathedrale,petit,monument,Palencia Cathedral 2023 - South Façade.jpg,Q2942521,0,
+ES,ES39024,E39,Comillas,Le Caprice de Gaudí,19,palais,petit,maison,Palacio de Gaudí - Comillas (España).JPG,Q2096776,0,
+ES,ES40057,E40,Coca,château de Coca,19,fort,petit,château fort,Castillo de Coca.jpg,Q11845,0,
+ES,ES52001,E52,Melilla,Parc Hernandez,19,edifice,petit,parc,"Parque Hernández, puerta principal.jpg",Q24021593,2,place d'Espagne (13) ; Parque Lobera (12)
+ES,ES08244,E08,Santa Coloma de Cervelló,crypte de la colonie Güell,18,cathedrale,petit,église,Cripta Güell02.jpg,Q2160663,0,
+ES,ES16078,E16,Cuenca,cathédrale Sainte-Marie-et-Saint-Julien de Cuenca,18,cathedrale,petit,cathédrale catholique,Cuenca. Cathedral. Castilla - La Mancha. Spain (4150596368).jpg,Q2942514,1,Casas Colgadas (14)
+ES,ES25203,E25,La Seu d'Urgell,cathédrale Sainte-Marie d'Urgell,18,cathedrale,petit,basilique mineure,Seu urgell.jpg,Q951104,0,
+ES,ES25207,E25,Solsona,cathédrale Sainte-Marie de Solsona,18,cathedrale,petit,basilique mineure,"Catedral de Santa María de Solsona, en Lérida (España).jpg",Q2942509,0,
+ES,ES31135,E31,Javier,château de Javier,18,fort,petit,château fort,Castillo de Javier Aircraft Turismo de Navarra.jpg,Q112738,0,
+ES,ES31191,E31,Olite/Erriberri,palais royal d'Olite,18,fort,petit,château fort,Palacio de Olite.JPG,Q1934670,0,
+ES,ES35005,E35,Artenara,paysage culturel de Risco Caído et des montagnes sacrées de Gran Canaria,18,antique,petit,site archéologique,Risco Caído 20191231 134943.jpg,Q55495511,0,
+ES,ES39075,E39,Santander,cathédrale de Santander,18,cathedrale,petit,basilique mineure,Santander Cathedral 2021 - exterior panoramic.jpg,Q922172,0,
+ES,ES46023,E46,Alfauir,monastère de Saint-Jérôme de Cotalba,18,abbaye,petit,monastère,MSJeroni.JPG,Q1321720,0,
+ES,ES02003,E02,Albacete,cathédrale d'Albacete,17,cathedrale,petit,monument,Albacete Cathedral 2021 - west façade.jpg,Q2293995,1,Albacete-Los Llanos (12)
+ES,ES05241,E05,El Tiemblo,Taureaux de Guisando,17,antique,petit,mégalithe,Toros de Guisando.jpg,Q2454775,0,
+ES,ES19335,E19,Zorita de los Canes,Recopolis,17,antique,petit,château fort,Arco románico en la basílica de Recopolis.jpg,Q1236430,0,
+ES,ES20018,E20,Azpeitia,sanctuaire Saint-Ignace,17,cathedrale,petit,monument,Basilica of St. Ignatius in Loyola.jpg,Q2167317,0,
+ES,ES21055,E21,Palos de la Frontera,monastère de la Rábida,17,abbaye,petit,monastère,Monasterio de La Rábida 2024.jpg,Q2580841,0,
+ES,ES22125,E22,Huesca,cathédrale de Huesca,17,cathedrale,petit,cathédrale catholique,Exterior of cathedral of Huesca 02.jpg,Q2942691,0,
+ES,ES26036,E26,Calahorra,cathédrale de Calahorra,17,cathedrale,petit,cocathédrale,Calahorra 2021 - main façade.jpg,Q2942608,0,
+ES,ES28005,E28,Alcalá de Henares,cathédrale d'Alcalá de Henares,17,cathedrale,petit,cathédrale catholique,Alcala cathedral 2023 - western façade.jpg,Q2365820,1,palais archiépiscopal d'Alcalá de Henares (12)
+ES,ES36052,E36,Silleda,Monastery of Carboeiro,17,abbaye,petit,monastère,"Mosteiro de Carboeiro, lado sur.JPG",Q3394959,0,
+ES,ES47085,E47,Medina del Campo,château de La Mota,17,fort,petit,château fort,Castillo de la Mota 2021.jpg,Q2969574,0,
+ES,ES48013,E48,Barakaldo,Bizkaia Arena,17,edifice,petit,bâtiment de salle de concert,Bizkaia Arena Supercopa España 2007.jpg,Q879272,0,
+ES,ES03014,E03,Alicante,château de Santa Barbara,16,fort,petit,château fort,Alicante Castillo de Santa Bárbara 01.jpg,Q429562,2,Alicante-Terminal (14) ; musée archéologique d'Alicante (14)
+ES,ES07019,E07,Escorca,sanctuaire de Lluc,16,abbaye,petit,monastère,18-11-01-Mallorca-Lluc-DJI 0556-0558-HDR.jpg,Q1478640,0,
+ES,ES07026,E07,Ibiza,cathédrale d'Ibiza,16,cathedrale,petit,cathédrale,EIVISSA 03 (1590953434).jpg,Q2942557,0,
+ES,ES18089,E18,Guadix,cathédrale de Guadix,16,cathedrale,petit,cathédrale,Cathedral - Guadix - Spain - 20110808.jpg,Q2942680,0,
+ES,ES26138,E26,Santo Domingo de la Calzada,cathédrale de Santo Domingo de la Calzada,16,cathedrale,petit,église,Sto Domingo Calzada 2021 - south facade.jpg,Q2942804,0,
+ES,ES32074,E32,San Amaro,Castro de San Cibrán de Lás,16,antique,petit,site archéologique,Corpo de guardia da porta principal San Cibrao de Las.jpg,Q2742973,0,
+ES,ES42043,E42,Burgo de Osma-Ciudad de Osma,cathédrale d'El Burgo de Osma,16,cathedrale,petit,cocathédrale,Osma 2021 - south facade.jpg,Q509931,0,
+ES,ES43148,E43,Tarragone,cathédrale de Tarragone,16,cathedrale,petit,basilique mineure,FP Tarragona Cathedral 2026 - West Façade.jpg,Q974716,2,amphithéâtre de Tarragone (13) ; aqueduc de Tarragone (13)
+ES,ES51001,E51,Ceuta,cathédrale de Ceuta,16,cathedrale,petit,monument,"Catedral de Ceuta, Ceuta, España, 2015-12-10, DD 04.JPG",Q2942635,1,Murailles Royales de Ceuta (12)
+ES,ES03140,E03,Villena,Atalaya Castle,15,fort,petit,château fort,"Castillo Atalaya, desde inicio sendero a salvatierra y mina de los colores2.jpg",Q2986978,0,
+ES,ES07010,E07,Bunyola,Ferrocarril de Sóller,15,palais,petit,opérateur ferroviaire,"3, Spain, Balearic Islands, Majorca, Soller - Mirador del Pujol d'en Banya stretch (Trainpix 171906).jpg",Q926263,0,
+ES,ES08114,E08,Martorell,pont du Diable,15,antique,petit,pont,Pont romà (Martorell i Castellbisbal) - 18.jpg,Q250523,0,
+ES,ES08211,E08,Sant Feliu de Llobregat,cathédrale Saint-Laurent de Sant Feliu de Llobregat,15,cathedrale,petit,cathédrale,Església de Sant Llorenç P1370610.JPG,Q2942382,0,
+ES,ES11016,E11,Chipiona,phare de Chipiona,15,phare,petit,phare,Chipiona faro 02.jpg,Q1190267,0,
+ES,ES12104,E12,Segorbe,cathédrale de Segorbe,15,cathedrale,petit,basilique mineure,Segorbe Cathedral 2022 - north façade 2.jpg,Q2942814,0,
+ES,ES13034,E13,Ciudad Real,cathédrale de Ciudad Real,15,cathedrale,petit,basilique mineure,Ciudad Real 2022 - west façade.jpg,Q2942638,1,Ciudad Real (12)
+ES,ES24115,E24,Ponferrada,château de Ponferrada,15,fort,petit,château fort,Castillo ponferrada 2005.jpg,Q1049270,0,
+ES,ES25242,E25,Verdú,musée des Jouets et Automates,15,palais,petit,musée,Museu de joguets de Verdú.JPG,Q944404,0,
+ES,ES28125,E28,Robledo de Chavela,Madrid Deep Space Communication Complex,15,palais,petit,complexe immobilier,"Edificio museo, Madrid Deep Space Communications Complex.jpg",Q618721,0,
+ES,ES29028,E29,Benaoján,grotte de la Pileta,15,antique,petit,grotte,Pileta interior.jpg,Q97688683,0,
+ES,ES30016,E30,Carthagène,théâtre romain de Carthago Nova,15,antique,petit,théâtre romain,Teatro Romano Cartagena vista panorámica.jpg,Q2627735,1,cathédrale de Carthagène (14)
+ES,ES36038,E36,Pontevedra,Pontevedra,15,edifice,petit,gare ferroviaire,Pontevedra Capital Estación RENFE.jpg,Q11681671,1,ruines de Saint-Dominique (15)
+ES,ES43155,E43,Tortose,cathédrale de Tortosa,15,cathedrale,petit,église,Tortosa Cathedral 2022 - west façade.jpg,Q2942840,0,
+ES,ES48907,E48,Kortezubi,Grotte de Santimamiñe,15,antique,petit,grotte,Santimamiñe.jpg,Q2993079,0,
+ES,ES50251,E50,Tarazona,cathédrale de Tarazona,15,cathedrale,petit,cathédrale catholique,Tarazona 2021 - façade.jpg,Q2942832,0,
+ES,ES07015,E07,Ciutadella de Menorca,cathédrale de Ciutadella,14,cathedrale,petit,basilique mineure,Menorca 2022 - west façade.jpg,Q730526,0,
+ES,ES10085,E10,El Gordo,dolmen de Guadalperal,14,antique,petit,dolmen,Dolmen Guadalperal Verano 2019.jpg,Q20170929,0,
+ES,ES13031,E13,Carrión de Calatrava,Calatrava la Vieja,14,antique,petit,château fort,Calatrava Vieja arrabal sur.JPG,Q371063,0,
+ES,ES14005,E14,Almodóvar del Río,château d'Almodovar del Río,14,fort,petit,château fort,Almodovar del Rio Castle.jpg,Q626232,0,
+ES,ES14050,E14,Pedro Abad,Basharat Mosque,14,cathedrale,petit,mosquée,BasharatMosque1.jpg,Q249463,0,
+ES,ES19032,E19,Anguita,Grotte de Los Casares,14,edifice,petit,grotte,Hierogamia de Los Casares.gif,Q579585,0,
+ES,ES19130,E19,Guadalajara,cocathédrale de Guadalajara,14,cathedrale,petit,cocathédrale,"Concatedral de Santa María, Guadalajara, España, 2023-01-02, DD 31.jpg",Q1826864,0,
+ES,ES22195,E22,Quicena,château de Montearagón,14,abbaye,petit,monastère,Castillo de Montearagón - exterior 2.jpg,Q2970002,0,
+ES,ES22251,E22,Villanueva de Sigena,monastère Sainte-Marie de Sigena,14,abbaye,petit,monastère,Monasterio de Sigena - Vista general 02.jpg,Q3572674,0,
+ES,ES26089,E26,Logroño,cathédrale de Logroño,14,cathedrale,petit,église,Logroño 2021 - main façade.jpg,Q1627991,0,
+ES,ES28065,E28,Getafe,cathédrale de la Magdaléenne,14,cathedrale,petit,monument,Getafe Cathedral 2021 - West Facade Frontal.jpg,Q2942676,0,
+ES,ES28082,E28,Manzanares el Real,nouveau château de Le Manzanares,14,fort,petit,château fort,Castillo de Manzanares el Real - 51678844221.jpg,Q1013093,0,
+ES,ES42173,E42,Soria,cathédrale Saint-Pierre de Soria,14,cathedrale,petit,église catholique,Soria 2021 - façade.jpg,Q2942449,0,
+ES,ES50192,E50,Nuévalos,abbaye de Piedra,14,palais,petit,destination touristique,Exterior del monasterio-monasterio de piedra-nuevalos-2010 (3).JPG,Q1775814,0,
+ES,ES18114,E18,La Calahorra,château de La Calahorra,13,fort,petit,château fort,Castillo de la Calahorra01.jpg,Q1049198,0,
+ES,ES19059,E19,Campillo de Dueñas,château de Zafra,13,fort,petit,château fort,Castillo de Zafra - Exterior.JPG,Q3571719,0,
+ES,ES24079,E24,Gradefes,église Saint-Michel d'Escalada,13,abbaye,petit,monastère,Monasterio de San Miguel de Escalada 51.jpg,Q203741,0,
+ES,ES25043,E25,La Vall de Boí,église Saint-Clément de Taüll,13,cathedrale,petit,église,Església de Sant Climent de Taüll (La Vall de Boí) - 1.jpg,Q2117586,0,
+ES,ES25120,E25,Lérida,nouvelle cathédrale de Lérida,13,cathedrale,petit,église,FP Lleida Cathedral 2026 - Main Façade.jpg,Q2942938,1,fontaine de la Sirène de Lleida (12)
+ES,ES27030,E27,Mondoñedo,cathédrale de Mondoñedo,13,cathedrale,petit,basilique mineure,Mondoñedo Cathedral 2023 - West Façade.jpg,Q2942729,0,
+ES,ES29054,E29,Fuengirola,château Sohail,13,fort,petit,château fort,Castillo de Sohail 27.jpg,Q842129,0,
+ES,ES35021,E35,Santa Brígida,Monument naturel de la Caldeira de Bandama,13,edifice,petit,monument naturel,Bandama Caldera 2.jpg,Q368857,0,
+ES,ES36055,E36,Tui,cathédrale de Tui,13,cathedrale,petit,cocathédrale,Cathedral of Tui 2021 - exterior.jpg,Q1575647,0,
+ES,ES42097,E42,Gormaz,château de Gormaz,13,fort,petit,château fort,"Gormaz, Fortaleza califal pña.jpg",Q511688,0,
+ES,ES47114,E47,Peñafiel,château de Peñafiel,13,fort,petit,château fort,030518 1323 Peñafiel Judería Duratón Castillo T91.JPG,Q1013495,0,
+ES,ES50165,E50,Mequinenza,Castillo de Mequinenza,13,fort,petit,château fort,Castillo00002.jpg,Q1049220,0,
+ES,ES03043,E03,Biar,Castle of Biar,12,fort,petit,château fort,Castillo de Biar.jpg,Q269470,0,
+ES,ES04098,E04,Vélez-Blanco,château de Vélez-Blanco,12,fort,petit,château fort,Castillo Vélez-Blanco.JPG,Q922097,0,
+ES,ES08047,E08,Cardona,Castle of Cardona,12,fort,petit,château fort,CASTELL DE CARDONA - IB-803.jpg,Q975868,0,
+ES,ES08270,E08,Sitges,cellier Güell,12,edifice,petit,bâtiment,Celler Güell01.jpg,Q2326886,0,
+ES,ES09086,E09,Castrillo del Val,monastère de San Pedro de Cardeña,12,edifice,petit,monument,Cardeña fachada principal 03322.jpg,Q1024723,0,
+ES,ES10082,E10,Garrovillas de Alconétar,pont d'Alconétar,12,antique,petit,pont,"Puente de Alconétar, Cáceres Province, Spain. Drawing 04.jpg",Q967119,0,
+ES,ES12040,E12,Castellón de la Plana,cathédrale de Castellón de la Plana,12,cathedrale,petit,cocathédrale,Castelló Cocathedral 2022 - west façade daytime.jpg,Q2942630,0,
+ES,ES15022,E15,Cedeira,sanctuaire Saint-André-de-Teixido,12,cathedrale,petit,église de pèlerinage,2014. Igrexa de Santo André de Teixido. Cedeira. Galiza. Tx10.jpg,Q12400104,0,
+ES,ES17140,E17,El Port de la Selva,monastère de Sant Pere de Rodes,12,abbaye,petit,monastère bénédictine,Monasterio Sant Pere de Rodes.JPG,Q798606,0,
+ES,ES20045,E20,Irun,Irun,12,edifice,petit,gare ferroviaire,Irun - Estacion de tren.jpg,Q3095803,0,
+ES,ES23009,E23,Baeza,cathédrale de Baeza,12,cathedrale,petit,cathédrale,Baeza Cathedral 2023 - South façade.jpg,Q2942581,0,
+ES,ES25076,E25,El Cogul,Roca de los Moros,12,antique,petit,site archéologique,"062 Pintures de la cova dels Moros, exposició al Museu de Gavà.JPG",Q3390174,0,
+ES,ES29069,E29,Marbella,mosquée du Roi Abdelaziz,12,cathedrale,petit,mosquée,Mosque of King Abdelaziz.JPG,Q945281,0,
+ES,ES31232,E31,Tudela,cathédrale de Tudela,12,cathedrale,petit,cathédrale catholique,Tudela 2021 - north façade.jpg,Q2942843,0,
+ES,ES35002,E35,Agüimes,Monument naturel du ravin de Guayadeque,12,antique,petit,cours d'eau,Barrango Guayadeque hacia el mar.JPG,Q128508347,0,
+ES,ES37107,E37,Ciudad Rodrigo,cathédrale de Ciudad Rodrigo,12,cathedrale,petit,monument,Catedral3.JPG,Q2942639,0,
+ES,ES39016,E39,Camargo,grotte du Pendu,12,antique,petit,site archéologique,Cueva de El Pendo.jpg,Q798018,0,
+ES,ES39022,E39,Cillorigo de Liébana,église Sainte-Marie de Lebeña,12,cathedrale,petit,église,Santa María de Lebeña 01.jpg,Q1131940,0,
+ES,ES43001,E43,Aiguamúrcia,abbaye de Santes Creus,12,edifice,petit,monument,Monestir de Santes Creus (Aiguamúrcia) - 36.jpg,Q159615,0,
+ES,ES43047,E43,Constantí,Villa-mausolée de Centcelles,12,antique,petit,mausolée,"Centcelles, termes.jpg",Q1053521,0,
+ES,ES43131,E43,Roda de Berà,arc de Berà,12,antique,petit,arc de triomphe,Arco de Barà.jpg,Q631051,0,
+SM,SM07,SMR,Saint-Marin,basilique de Saint-Marin,21,cathedrale,petit,basilique mineure,"Contrada della Pieve, 1, Città di San Marino, San Marino - panoramio.jpg",Q810102,2,palais public de Saint-Marin (20) ; Cesta (17)
+VA,VA00,VAT,Vatican,basilique Saint-Pierre,133,cathedrale,grand,basilique majeure,Basilica di San Pietro in Vaticano September 2015-1a.jpg,Q12512,32,chapelle Sixtine (90) ; bibliothèque apostolique vaticane (74) ; place Saint-Pierre (66)
+LI,LI11,LIE,Vaduz,château de Vaduz,41,fort,moyen,château fort,Liechtenstein asv2022-10 img22 Vaduz Schloss.jpg,Q694782,5,cathédrale Saint-Florin de Vaduz (25) ; Liechtensteinische Landesbibliothek (19) ; musée des Beaux-Arts du Liechtenstein (21)
+LI,LI01,LIE,Balzers,château de Gutenberg,17,fort,petit,château fort,Liechtenstein asv2022-10 img25 Balzers Burg Gutenberg.jpg,Q1012141,0,
+MT,MT61,MLT,Xagħra,Ġgantija,49,antique,grand,temple,Ggantija Temple on Gozo (cropped).jpg,Q216862,1,temples mégalithiques de Malte (46)
+MT,MT39,MLT,Paola,Hypogée de Ħal Saflieni,47,antique,grand,hypogée,Malta Hypogeum Modell.jpg,Q755514,1,Mariam Al-Batool Mosque (12)
+MT,MT60,MLT,La Valette,co-cathédrale Saint-Jean,35,cathedrale,moyen,cathédrale,"Concatedral de San Juan, La Valeta, isla de Malta, Malta, 2021-08-25, DD 246-248 HDR.jpg",Q613619,18,bibliothèque nationale de Malte (30) ; palais des Grands-Maîtres (27) ; City Gate (26)
+MT,MT44,MLT,Qrendi,Mnajdra,33,antique,moyen,site archéologique,"02005 Mnajdra Temples, copper age, 2800 BC.jpg",Q584366,1,Ħaġar Qim (30)
+MT,MT59,MLT,Tarxien,Tarxien,29,antique,petit,site archéologique,Tarxien temple.jpg,Q1064331,0,
+MT,MT29,MLT,Mdina,cathédrale Saint-Pierre-et-Saint-Paul de Mdina,26,cathedrale,petit,cathédrale,"Catedral de San Pablo, Mdina, isla de Malta, Malta, 2021-08-25, DD 137.jpg",Q1630170,0,
+MT,MT05,MLT,Birżebbuġa,Għar Dalam,25,antique,petit,musée,GharDalam-VueGrotte.jpg,Q742598,0,
+MT,MT50,MLT,San Lawrenz,tour de Dwejra,25,edifice,petit,tour de garde,"Torre de Dwejra, isla de Gozo, Malta, 2021-08-22, DD 38.jpg",Q19401632,0,
+MT,MT03,MLT,Birgu,fort Sant'Angelo,23,fort,petit,fort,"Fuerte de San Ángel, Birgu, isla de Malta, Malta, 2021-08-25, DD 193.jpg",Q2207146,0,
+MT,MT31,MLT,Mġarr,Ta' Ħaġrat,22,antique,petit,site archéologique,Ta'Hagrat2.jpg,Q991637,1,Skorba (18)
+MT,MT45,MLT,Victoria (Gozo),citadelle de Gozo,21,fort,petit,citadelle,Citadel-Gozo.jpg,Q867647,1,cathédrale de Gozo (13)
+MT,MT21,MLT,Kalkara,fort Ricasoli,20,fort,petit,hôpital,"Fuerte Ricasoli, Kalkara, isla de Malta, Malta, 2021-08-25, DD 200.jpg",Q1431801,0,
+MT,MT32,MLT,Mosta,basilique Notre-Dame-de-l'Assomption de Mosta,20,cathedrale,petit,église,"Rotonda de Mosta, isla de Malta, Malta, 2021-08-25, DD 84.jpg",Q153816,0,
+MT,MT01,MLT,Attard,palais Saint-Antoine,18,palais,petit,palais,Malta Attard San Anton Palace BW 2011-10-09 10-06-16.jpg,Q1549852,0,
+MT,MT55,MLT,Siġġiewi,palais Verdala,17,palais,petit,palais,Malta-Schloss.JPG,Q991665,1,Clapham Junction (14)
+MT,MT64,MLT,Żabbar,Triq il-Wiesgħa Tower,15,edifice,petit,tour côtière,Sudika Xghajra towers.jpg,Q19726688,0,
+MT,MT12,MLT,Gżira,fort Manoel,14,fort,petit,fortification bastionnée,Gzira Fort Manoel 20090321.jpg,Q1366489,0,
+MT,MT14,MLT,Għarb,sanctuaire national Ta' Pinu,13,cathedrale,petit,basilique mineure,Malta Gozo Ta Pinu BW 2011-10-08 10-18-54.JPG,Q248511,0,
+MT,MT30,MLT,Mellieħa,tour Sainte-Agathe,13,edifice,petit,tour côtière,Red Tower 2 (6810149614).jpg,Q1738896,0,
+MT,MT09,MLT,Il-Furjana,Porte des Bombes,12,edifice,petit,porte,Malta - Floriana - Triq Nazzjonali - Porte des Bombes (N) 02 ies.jpg,Q7231541,0,
+MT,MT20,MLT,Isla,fort Saint-Michel,12,fort,petit,cavalier,Senglea Land Front 1725.jpg,Q1997378,0,
+MT,MT24,MLT,Lija,Villa Parisio,12,chateau,petit,villa,Lija Walking 11.jpg,Q20949754,0,
+MT,MT41,MLT,Pietà,Villa Guardamangia,12,chateau,petit,villa,Villa Guardamangia.jpeg,Q20949752,0,
+MT,MT48,MLT,San Ġiljan,Portomaso Business Tower,12,edifice,petit,immeuble de grande hauteur,Malta - St. Julian's - Vjal Portomaso+Portomaso Tower 01 ies.jpg,Q815493,0,
+AD,AD07,AND,Andorre-la-Vieille,bibliothèque nationale d'Andorre,28,palais,petit,bibliothèque nationale,Biblioteca Nacional d'Andorra.JPG,Q2633467,4,casa de la Vall (21) ; église Sainte-Colombe de Santa Coloma (15) ; pont de la Margineda (14)
+AD,AD02,AND,Canillo,nouveau sanctuaire de Meritxell,14,abbaye,petit,basilique mineure,Santuari nou de Meritxell - 30.jpg,Q1024946,1,église Saint-Jean de Caselles (12)
+MC,MC00,MCO,Monaco,Palais du Prince,32,palais,moyen,palais,Palais Princier de Monaco.jpg,Q1164788,6,casino de Monte-Carlo (28) ; cathédrale Notre-Dame-Immaculée de Monaco (27) ; opéra de Monte-Carlo (20)

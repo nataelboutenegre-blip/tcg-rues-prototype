@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '5c0c155807eb';
+const VERSION_JEU = '8942384981c1';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -26762,7 +26762,7 @@ function ncConstruire(){
     for(const x of d.clanE.recus){
       items.push({ cle: `cle|${x.id}`, sec: 'afaire', c: 'clan', i: '🛡️', mode: 'front',
         t: `<b>${echapperTexte(x.pseudo || 'Un membre')}</b> te propose un échange ${x.solo ? 'sans clan' : x.inter ? 'entre clans' : 'de clan'}`,   // patch398, patch561
-        s: `Tu reçois ${echapperTexte((x.donne && x.donne.nom) || '')}, tu donnes ${echapperTexte((x.recoit && x.recoit.nom) || '')}`,
+        s: `Tu reçois ${echapperTexte((x.recoit && x.recoit.nom) || '')}, tu donnes ${echapperTexte((x.donne && x.donne.nom) || '')}`,   // patch579
         a: 'Voir', aller: () => ncAller('front', 'clan') });
     }
   }

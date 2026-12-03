@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '98ce9ada0508';
+const VERSION_JEU = '8840e5568ab9';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -4585,7 +4585,7 @@ function ouvrirPanneau(code, xCss, yCss){
     </div>
     ${eccBlocFiche(code, c, !!mienne)}
     ${allie && clanP ? `<p class="pc-allie-bandeau">${blasonHtml(clanP.tag, clanP.couleur, true)}<span>Commune de ton clan</span></p>` : ''}
-    ${alerte}${typeof s3OrdreFiche === 'function' ? s3OrdreFiche(code, c, !!mienne, !!allie) : ''}
+    ${alerte}${typeof capsFiche === 'function' ? capsFiche(code) : ''}${typeof s3OrdreFiche === 'function' ? s3OrdreFiche(code, c, !!mienne, !!allie) : ''}
     ${gnBloc}${btEtat}${typeof s3EtatFiche === 'function' ? s3EtatFiche(code, c, !!mienne) : ''}${typeof s4EtatPort === 'function' ? s4EtatPort(code, c, !!mienne) : ''}
     ${propose ? `<p class="pc-propose">${ICONES_PC.echange}<span>${echapperHtml(propose)}</span></p>` : ''}
     <div class="pc-lignes">${lignes.map(([a, b]) => `<div class="pc-ligne"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
@@ -12283,6 +12283,7 @@ async function chargerBatiments(){
     if(typeof mfoRendre === 'function') mfoRendre();   // patch366
     if(btEcranOuvert() && BTE.vue === 'miens') btEcranRendre();
     if(typeof s3Charger === 'function') s3Charger();   // patch456
+    if(typeof capsCharger === 'function') capsCharger();   // patch585
     if(typeof objCharger === 'function') objCharger();   // patch458
     document.body.classList.toggle('art-on', !!BATIMENTS.artilleries_ouvertes);   // patch457
     document.body.classList.toggle('troupes-on', !!(BATIMENTS.troupes && BATIMENTS.troupes.actif));   // patch584
@@ -22142,14 +22143,15 @@ function renderClan(){
   const c = moi.clan;
   const rang = c ? classement.findIndex(x => x.clan_id === c.id) : -1;
   const lignesClassement = classement.length
-    ? classement.map((x, i) => `<div class="cl-bloc"><button type="button" class="cl-ligne cl-depli${c && x.clan_id === c.id ? ' moi' : ''}" data-clan-voir="${x.clan_id}" aria-expanded="${clansOuverts.has(x.clan_id)}"><b>${i + 1}</b>${blasonHtml(x.tag, x.couleur, true)}<span class="cl-nom">${echapperTexte(x.nom)}${!c ? candEtiquette(x) : ''}</span><span class="cl-score">${nbClan(x.moyenne)}<small>${clScoreUniteLong(x.actifs != null)}</small></span>${CHEVRON_CLAN}</button>${clansOuverts.has(x.clan_id) ? membresClanHtml(x) + candPostulerHtml(x) : ''}</div>`).join('') + `<p class="clan-note">${!c && CAND ? 'Touche un clan pour voir ses membres et postuler. 3 candidatures en attente au plus ; sans réponse, elles expirent au bout de 3 jours.' : 'Touche un clan pour voir ses membres.'}</p>`
+    ? classement.map((x, i) => `<div class="cl-bloc"><button type="button" class="cl-ligne cl-depli${c && x.clan_id === c.id ? ' moi' : ''}" data-clan-voir="${x.clan_id}" aria-expanded="${clansOuverts.has(x.clan_id)}"><b>${i + 1}</b>${blasonHtml(x.tag, x.couleur, true)}<span class="cl-nom">${echapperTexte(x.nom)}${typeof capsBadge === 'function' ? capsBadge(x.clan_id) : ''}${!c ? candEtiquette(x) : ''}</span><span class="cl-score">${nbClan(x.moyenne)}<small>${clScoreUniteLong(x.actifs != null)}</small></span>${CHEVRON_CLAN}</button>${clansOuverts.has(x.clan_id) ? membresClanHtml(x) + candPostulerHtml(x) : ''}</div>`).join('') + `<p class="clan-note">${!c && CAND ? 'Touche un clan pour voir ses membres et postuler. 3 candidatures en attente au plus ; sans réponse, elles expirent au bout de 3 jours.' : 'Touche un clan pour voir ses membres.'}</p>`
     : '<p class="collection-empty">Aucun clan classé pour l\'instant (il faut 3 membres).</p>';
   // patch176 : les clans de 1 ou 2 membres, pour pouvoir demander une invitation
   const formation = (clanCache.formation || []).filter(x => !c || x.clan_id !== c.id);
   const blocFormation = formation.length ? `<h3 class="cl-formation-titre">En formation <small>${formation.length} clan${formation.length > 1 ? 's' : ''} cherche${formation.length > 1 ? 'nt' : ''} des membres</small></h3>
     ${formation.map(x => `<div class="cl-bloc"><button type="button" class="cl-ligne cl-depli formation" data-clan-voir="${x.clan_id}" aria-expanded="${clansOuverts.has(x.clan_id)}">${blasonHtml(x.tag, x.couleur, true)}<span class="cl-nom">${echapperTexte(x.nom)}<small>${x.chef ? 'chef : ' + echapperTexte(x.chef) : ''}</small>${!c ? candEtiquette(x) : ''}</span><span class="cl-score">${x.membres} / 3<small>membres</small></span>${CHEVRON_CLAN}</button>${clansOuverts.has(x.clan_id) ? membresClanHtml(x, x.chef || 'son chef') + candPostulerHtml(x) : ''}</div>`).join('')}
     <p class="clan-note">${CAND ? 'Pour en rejoindre un, déplie-le et postule, ou demande une invitation à son chef.' : 'Pour en rejoindre un, demande une invitation à son chef (sur le Discord, salon recrutement-clans).'} Il sera classé à partir de 3 membres.</p>` : '';
-  const blocClassement = `<div class="clan-carte"><h2>Classement des clans</h2>${lignesClassement}
+  if(typeof capsCharger === 'function') capsCharger();   // patch585
+  const blocClassement = `<div class="clan-carte"><h2>Classement des clans</h2>${lignesClassement}${typeof capsBloc === 'function' ? capsBloc() : ''}
     <p class="clan-note">${CL_TOP5 ? clNoteClassement() : 'À la moyenne de communes du Front par membre actif (jeu ouvert dans les 7 derniers jours), jamais au total : un gros clan n\'a pas d\'avantage, et un membre absent ne fait pas baisser son clan.'}</p>${blocFormation}</div>`;
 
   let gauche;
@@ -36037,6 +36039,40 @@ function clNoteClassement(){
     : 'Moyenne de communes du Front par membre actif (jeu ouvert dans les 7 derniers jours) : un gros clan n\'a pas d\'avantage.';
 }
 const CL_CALC_CLANS_TOP5 = `<p class="cl-calc-txt">On additionne les <b>points du classement du Front</b> (cartes, combats, territoires, bâtiments) des <b>5 meilleurs membres actifs</b> du clan (jeu ouvert dans les 7 derniers jours). Une recrue ne fait jamais baisser le score : au pire elle ne compte pas, au mieux elle prend la place du 5e. Un membre absent ne compte pas. Un clan est classé à partir de <b>3 membres</b>.</p>`;
+// patch585 : les capitales (s4-4). Rien tant que capitale_points vaut 0.
+const S4_CAP_CODES = { ES28079: 'Madrid', CH351: 'Berne', BE21004: 'Bruxelles', LU0304: 'Luxembourg', IT058091: 'Rome', DE11000000: 'Berlin', NL0363: 'Amsterdam', PT1106: 'Lisbonne' };
+const S4_CAP_ORDRE = ['Paris', 'Madrid', 'Rome', 'Berlin', 'Lisbonne', 'Amsterdam', 'Bruxelles', 'Berne', 'Luxembourg'];
+let CAPS = null, capsLu = 0;
+async function capsCharger(force){
+  if(!CLANS || (!force && Date.now() - capsLu < 60e3)) return;
+  capsLu = Date.now();
+  try{
+    const { data, error } = await sb.rpc('capitales_etat');
+    if(error || !data) return;
+    const avant = JSON.stringify(CAPS);
+    CAPS = data;
+    document.body.classList.toggle('capitales-on', capsOn());
+    if(avant !== JSON.stringify(CAPS)){ try{ if(clanCache) renderClan(); }catch(e){} }
+  }catch(e){}
+}
+function capsOn(){ return !!(CAPS && Number(CAPS.points) > 0); }
+function capNomDe(code){ code = String(code); return S4_CAP_CODES[code] || (/^751\d\d$/.test(code) ? 'Paris' : null); }
+function capsDe(clanId){ return capsOn() ? (CAPS.capitales || []).filter(k => k.clan_id === clanId).map(k => k.capitale) : []; }
+function capsBadge(clanId){ const l = capsDe(clanId); return l.length ? `<small class="cl-cap">👑 ${l.map(echapperTexte).join(' · ')}</small>` : ''; }
+function capsBloc(){
+  if(!capsOn()) return '';
+  return `<div class="cap-bloc"><h3>Capitales <small>+${nbClan(CAPS.points)} points chacune au clan qui la tient</small></h3><div class="cap-grille">${S4_CAP_ORDRE.map(n => {
+      const k = (CAPS.capitales || []).find(x => x.capitale === n);
+      return `<div class="cap-l${k ? ' prise' : ''}"><span>👑 ${n}</span><span>${k ? `${blasonHtml(k.tag, k.couleur, true)}${echapperTexte(k.tag)}` : '<em>libre</em>'}</span></div>`;
+    }).join('')}</div><p class="clan-note">Une capitale compte pour un clan tant qu’un de ses membres la tient. Paris : il faut au moins ${CAPS.paris_min || 11} arrondissements sur 20.</p></div>`;
+}
+function capsFiche(code){
+  const nom = capNomDe(code);
+  if(!nom || !capsOn()) return '';
+  const k = (CAPS.capitales || []).find(x => x.capitale === nom);
+  const qui = k ? `tenue par le clan <b>${echapperHtml(k.clan || k.tag)}</b>` : nom === 'Paris' ? `aucun clan n’en tient ${CAPS.paris_min || 11} arrondissements` : 'aucun clan ne la tient';
+  return `<p class="cap-bandeau"><span aria-hidden="true">👑</span><span><b>${nom === 'Paris' ? 'Paris, capitale' : 'Capitale'}</b> · +${nbClan(CAPS.points)} points au classement des clans${nom === 'Paris' ? ` pour le clan qui tient au moins ${CAPS.paris_min || 11} arrondissements sur 20` : ' pour le clan qui la tient'} · ${qui}</span></p>`;
+}
 function clScoreServeur(c){   // patch466 : les points viennent du serveur (clans_classement), pas d'un recomptage
   const r = (clanCache && clanCache.classement || []).find(x => c && x.clan_id === c.id);
   return r ? nbClan(r.moyenne) : '—';

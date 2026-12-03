@@ -1,0 +1,574 @@
+// TerraFront — la « Vue relief » (saison 4). Chargé à la demande par app.js (reliefBasculer).
+// Principe : la carte que le jeu dessine déjà (dessinerCanvas : couleurs, motifs, bâtiments, sièges…) est peinte
+// dans une image, et cette image est posée sur le relief. Rien du jeu n'est redessiné ici.
+// - le relief : relief/base.json (grille d'ensemble) + relief/t/X_Y.json (dalles fines, à la demande), voir _donnees/relief/relief3d.py
+// - la caméra suit mapZoom / mapPanX / mapPanY (le centre de l'écran et l'échelle), plus une pente et un cap
+// - ecranVersCarte() passe par R3.ecranVersCarte : un toucher trouve la commune sous le doigt, relief compris
+(function(){
+'use strict';
+const R3 = window.R3 = { actif: false, peint: false, pret: false, erreur: null };
+const rad = (d) => d * Math.PI / 180, borne = (v, a, b) => Math.min(b, Math.max(a, v));
+const FOV = rad(34), TANF = Math.tan(FOV / 2), PENTE_MAX = 55, PENTE_DEPART = 46, EXAG = 2.3;
+const MER = [13 / 255, 31 / 255, 58 / 255];
+let gl, GL2, prog, U = {}, toileGL, wrap, K, HB, BW, BH, NF, NB, NC;
+let X0, Z0, TX, TZ, KM, HK;                 // origine et taille d'une dalle en unités de carte ; km par unité ; unités par mètre (exagéré)
+let morceaux = [], idx = {}, bufMer;
+const tuiles = new Map(); let enCours = 0, tGestion = 0, DALLES_MAX = 8;
+const cam = { x: 500, y: 0, z: 500, d: 2000, pente: 0, cap: 0 };
+let VP = new Float32Array(16), base = null, larg = 1, haut = 1, dpr = 1;
+let aDessiner = true, aPeindre = true, anim = null, memo = [0, 0, 0], ecrit = false, boucle = 0;
+let seuilAvant = null, cacheBase = [null, '', null];
+let texB, texD, toileB, toileD, rectD = [0, 0, 1, 1], detailPret = false, tPeintBase = -1e9, signBase = '', TEXD = 2048;
+
+// ---------- géographie ----------
+const versX = (lon) => (lon - mapBounds.lonMin) / (mapBounds.lonMax - mapBounds.lonMin) * MAP_W;
+const versZ = (lat) => (mapBounds.latMax - lat) / (mapBounds.latMax - mapBounds.latMin) * MAP_H;
+function bil(A, w, a, b){ const i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, k = j * w + i; return (A[k] * (1 - u) + A[k + 1] * u) * (1 - v) + (A[k + w] * (1 - u) + A[k + w + 1] * u) * v; }
+function altitude(x, z){   // en mètres : la dalle fine si elle est chargée, sinon la grille d'ensemble
+  const fx = (x - X0) / TX, fz = (z - Z0) / TZ;
+  if(fx < 0 || fz < 0 || fx >= K.ntx || fz >= K.nty) return 0;
+  const tx = Math.floor(fx), ty = Math.floor(fz), t = tuiles.get(tx + '_' + ty);
+  if(t && t.pret) return bil(t.H, NF + 1, borne((fx - tx) * NF, 0, NF - .001), borne((fz - ty) * NF, 0, NF - .001));
+  return bil(HB, BW, borne(fx * NB, 0, BW - 1.001), borne(fz * NB, 0, BH - 1.001));
+}
+function decoder(b64, w){   // entiers 16 bits (demi-mètres), chaque ligne en différences → mètres
+  const bin = atob(b64), n = bin.length >> 1, H = new Float32Array(n);
+  for(let i = 0, v = 0; i < n; i++){
+    const d = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+    v = i % w ? (v + d) & 65535 : d;
+    H[i] = v * K.unite;
+  }
+  return H;
+}
+
+// ---------- caméra ----------
+function calculerBase(){
+  const sb = Math.sin(rad(cam.cap)), cb = Math.cos(rad(cam.cap)), sp = Math.sin(rad(cam.pente)), cp = Math.cos(rad(cam.pente));
+  const r = [cb, 0, sb], u = [sb * cp, sp, -cb * cp], f = [sb * sp, -cp, -cb * sp];
+  const C = [cam.x - f[0] * cam.d, cam.y - f[1] * cam.d, cam.z - f[2] * cam.d];
+  base = { r, u, f, C, t: TANF, a: larg / haut, pres: Math.max(.02, cam.d * .03), loin: cam.d * 7 + 320 / KM, brume: cam.d * 3.3 };
+  return base;
+}
+function calculerVP(){
+  const B = calculerBase(), { r, u, f, C } = B, fo = 1 / B.t, n = B.pres, l = B.loin;
+  const P = [fo / B.a, 0, 0, 0, 0, fo, 0, 0, 0, 0, (l + n) / (n - l), -1, 0, 0, 2 * l * n / (n - l), 0];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const V = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, C), -dot(u, C), dot(f, C), 1];
+  for(let c = 0; c < 4; c++) for(let li = 0; li < 4; li++){
+    let s = 0; for(let k = 0; k < 4; k++) s += P[k * 4 + li] * V[c * 4 + k];
+    VP[c * 4 + li] = s;
+  }
+}
+function rayon(sx, sy){
+  const B = base || calculerBase(), nx = sx / larg * 2 - 1, ny = 1 - sy / haut * 2;
+  const d = [0, 1, 2].map(i => B.f[i] + B.r[i] * nx * B.t * B.a + B.u[i] * ny * B.t);
+  const n = Math.hypot(d[0], d[1], d[2]);
+  return [d[0] / n, d[1] / n, d[2] / n];
+}
+function surPlan(sx, sy, yPlan){   // où le rayon de l'écran touche le plan horizontal y = yPlan
+  const d = rayon(sx, sy), C = base.C;
+  if(d[1] > -.03) return null;
+  const t = (yPlan - C[1]) / d[1];
+  return t > 0 ? [C[0] + d[0] * t, yPlan, C[2] + d[2] * t] : null;
+}
+function surRelief(sx, sy){   // où le rayon de l'écran touche le relief
+  const d = rayon(sx, sy), C = base.C, loin = base.loin, pas0 = .12 / KM;
+  let t = 0, avant = 0;
+  while(t < loin){
+    avant = t; t += Math.max(pas0, t * .012);
+    const x = C[0] + d[0] * t, y = C[1] + d[1] * t, z = C[2] + d[2] * t;
+    if(y < altitude(x, z) * HK){
+      let a = avant, b = t;
+      for(let i = 0; i < 10; i++){ const m = (a + b) / 2; if(C[1] + d[1] * m < altitude(C[0] + d[0] * m, C[2] + d[2] * m) * HK) b = m; else a = m; }
+      return [C[0] + d[0] * b, C[1] + d[1] * b, C[2] + d[2] * b];
+    }
+    if(y < -1) break;
+  }
+  return null;
+}
+function limites(){
+  const ech = echelleCarte();
+  return [haut / (2 * ech * zoomMaxCarte() * TANF), haut / (2 * ech * MAP_ZOOM_MIN * TANF)];
+}
+function limiter(){
+  const [dMin, dMax] = limites();
+  cam.pente = borne(cam.pente, 0, PENTE_MAX); cam.d = borne(cam.d, dMin, dMax);
+  cam.x = borne(cam.x, 0, MAP_W); cam.z = borne(cam.z, 0, MAP_H);
+  cam.cap = ((cam.cap + 180) % 360 + 360) % 360 - 180;
+}
+// la caméra d'après la vue du jeu (centre de l'écran, échelle)
+function lire(){
+  const e = echelleCarte() * mapZoom;
+  if(!(e > 0)) return;
+  cam.x = (larg / 2 - mapPanX) / e; cam.z = (haut / 2 - mapPanY) / e; cam.d = haut / (2 * e * TANF);
+  memo = [mapZoom, mapPanX, mapPanY]; aDessiner = true;
+}
+// la vue du jeu d'après la caméra (après un geste)
+function ecrire(){
+  limiter();
+  const e = haut / (2 * cam.d * TANF), z = e / echelleCarte(), avant = mapZoom;
+  mapZoom = z; mapPanX = larg / 2 - cam.x * e; mapPanY = haut / 2 - cam.z * e;
+  if(franchitUnSeuil(avant, z)) setTimeout(renderMapOverlay, 0);
+  ecrit = true;
+  try{ applyMapTransform(); } finally { ecrit = false; }
+  cam.x = (larg / 2 - mapPanX) / e; cam.z = (haut / 2 - mapPanY) / e;   // le jeu garde la carte dans son cadre
+  memo = [mapZoom, mapPanX, mapPanY]; aDessiner = true;
+}
+// change la caméra en gardant sous le point d'écran (sx, sy) le même point du sol
+function ancrer(sx, sy, changer, sx2, sy2){
+  calculerBase();
+  const avant = surPlan(sx, sy, cam.y);
+  changer();
+  limiter(); calculerBase();
+  const apres = surPlan(sx2 == null ? sx : sx2, sy2 == null ? sy : sy2, cam.y);
+  if(avant && apres){ cam.x += avant[0] - apres[0]; cam.z += avant[2] - apres[2]; }
+  ecrire();
+}
+function allerA(c, duree){
+  const but = Object.assign({ pente: cam.pente, cap: cam.cap }, c);
+  const dc = ((but.cap - cam.cap + 540) % 360) - 180;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || duree === 0){ cam.pente = but.pente; cam.cap = but.cap; anim = null; aDessiner = true; aPeindre = true; return; }
+  anim = { t0: performance.now(), duree: duree || 800, de: { pente: cam.pente, cap: cam.cap }, but, dc };
+  aDessiner = true;
+}
+
+// ---------- WebGL ----------
+const VS = `attribute vec2 aP; attribute float aH; attribute vec2 aG;
+uniform mat4 uVP; uniform float uEx;
+varying vec2 vP; varying vec3 vN; varying float vH; varying vec3 vW;
+void main(){ vec3 w = vec3(aP.x, aH * uEx, aP.y); vW = w; vH = aH; vP = aP;
+  vN = vec3(-aG.x * uEx, 1., -aG.y * uEx); gl_Position = uVP * vec4(w, 1.); }`;
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D uTB; uniform sampler2D uTD; uniform vec4 uRB; uniform vec4 uRD; uniform float uOnD;
+uniform vec3 uCam; uniform vec3 uFond; uniform float uLoin;
+varying vec2 vP; varying vec3 vN; varying float vH; varying vec3 vW;
+void main(){
+  vec2 ub = (vP - uRB.xy) * uRB.zw, ud = (vP - uRD.xy) * uRD.zw;
+  vec3 c = texture2D(uTB, ub).rgb;
+  vec2 m = min(ud, 1. - ud);
+  float w = uOnD * smoothstep(0., .035, min(m.x, m.y));
+  if(w > 0.) c = mix(c, texture2D(uTD, ud).rgb, w);
+  vec3 n = normalize(vN);
+  float d = max(dot(n, normalize(vec3(-.55, .62, -.56))), 0.);
+  float pente = 1. - n.y;
+  float l = .46 + .87 * d;                                   // 1 sur le plat : les couleurs du jeu sont gardées
+  l *= mix(1., .86, smoothstep(.2, .75, pente));
+  c *= l;
+  c += vec3(.16, .19, .24) * max(d - .62, 0.) * 2.2;         // les versants au soleil s'éclairent, même sur une terre sombre
+  c = mix(c, vec3(.90, .94, 1.) * min(l, 1.2), .22 * smoothstep(2300., 3300., vH));   // un voile de neige en haute montagne
+  float f = smoothstep(uLoin * .52, uLoin, distance(vW, uCam));
+  gl_FragColor = vec4(mix(c, uFond, f * .9), 1.); }`;
+function initGL(){
+  const opt = { antialias: true, alpha: false, powerPreference: 'high-performance' };
+  gl = toileGL.getContext('webgl2', opt); GL2 = !!gl;
+  if(!gl){ gl = toileGL.getContext('webgl', opt); if(!gl || !gl.getExtension('OES_element_index_uint')) throw new Error('Cet appareil n’affiche pas la carte en relief.'); }
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  ['aP', 'aH', 'aG'].forEach((n, i) => gl.bindAttribLocation(prog, i, n));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  for(const n of ['uVP', 'uEx', 'uTB', 'uTD', 'uRB', 'uRD', 'uOnD', 'uCam', 'uFond', 'uLoin']) U[n] = gl.getUniformLocation(prog, n);
+  for(let i = 0; i < 3; i++) gl.enableVertexAttribArray(i);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(MER[0], MER[1], MER[2], 1);
+  gl.uniform3fv(U.uFond, MER); gl.uniform1i(U.uTB, 0); gl.uniform1i(U.uTD, 1);
+  TEXD = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 2048);
+  texB = gl.createTexture(); texD = gl.createTexture();
+}
+// les triangles d'un morceau de n x n mailles, plus sa jupe (un bord qui descend, pour cacher les raccords entre morceaux)
+function indices(n){
+  if(idx[n]) return idx[n];
+  const m = n + 1, a = new Uint32Array(n * n * 6 + 4 * n * 6); let q = 0;
+  for(let j = 0; j < n; j++) for(let i = 0; i < n; i++){ const p = j * m + i; a[q++] = p; a[q++] = p + m; a[q++] = p + 1; a[q++] = p + 1; a[q++] = p + m; a[q++] = p + m + 1; }
+  const S = m * m, bords = [(k) => k, (k) => n * m + k, (k) => k * m, (k) => k * m + n];
+  bords.forEach((f, e) => { for(let k = 0; k < n; k++){ const p = f(k), p2 = f(k + 1), s = S + e * m + k; a[q++] = p; a[q++] = p2; a[q++] = s; a[q++] = p2; a[q++] = s + 1; a[q++] = s; } });
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, a, gl.STATIC_DRAW);
+  return idx[n] = { b, nb: a.length };
+}
+// un morceau de relief : n x n mailles prises tous les « pas » points dans la grille A (large de w points), à partir de (i0, j0)
+function creerMorceau(A, w, i0, j0, n, pas, x0, z0, px, pz, chute){
+  const m = n + 1, hmax = A.length / w - 1, v = new Float32Array((m * m + 4 * m) * 5);
+  const h = (i, j) => A[borne(j, 0, hmax) * w + borne(i, 0, w - 1)];
+  for(let j = 0, o = 0; j < m; j++) for(let i = 0; i < m; i++, o += 5){
+    const I = i0 + i * pas, J = j0 + j * pas, i1 = Math.min(w - 1, I + pas), i2 = Math.max(0, I - pas), j1 = Math.min(hmax, J + pas), j2 = Math.max(0, J - pas);
+    v[o] = x0 + i * px * pas; v[o + 1] = z0 + j * pz * pas; v[o + 2] = h(I, J);
+    v[o + 3] = (h(i1, J) - h(i2, J)) / ((i1 - i2) * px); v[o + 4] = (h(I, j1) - h(I, j2)) / ((j1 - j2) * pz);
+  }
+  const bords = [(k) => k, (k) => n * m + k, (k) => k * m, (k) => k * m + n];
+  bords.forEach((f, e) => { for(let k = 0; k < m; k++){ const s = f(k) * 5, o = (m * m + e * m + k) * 5; v[o] = v[s]; v[o + 1] = v[s + 1]; v[o + 2] = v[s + 2] - chute; v[o + 3] = v[s + 3]; v[o + 4] = v[s + 4]; } });
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+  return b;
+}
+function envoyerTexture(tex, unite, toile, mip){
+  gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, toile);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  if(mip){ gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+  else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  const an = gl.getExtension('EXT_texture_filter_anisotropic');
+  if(an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  gl.activeTexture(gl.TEXTURE0);
+}
+function visible(cx, cz, r){   // la boule de rayon r autour du morceau touche-t-elle le champ ?
+  const w = VP[3] * cx + VP[11] * cz + VP[15], x = VP[0] * cx + VP[8] * cz + VP[12], y = VP[1] * cx + VP[9] * cz + VP[13], k = r * 9;
+  return w > -r && Math.abs(x) < w + k && Math.abs(y) < w + k * 1.6;
+}
+function dessinerMorceau(vbo, n){
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 8); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 20, 12);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx[n].b);
+  gl.drawElements(gl.TRIANGLES, idx[n].nb, gl.UNSIGNED_INT, 0);
+  R3.triangles += idx[n].nb / 3;
+}
+
+// ---------- le relief ----------
+function preparerRelief(){
+  X0 = versX(K.lon0); Z0 = versZ(K.lat1);
+  TX = K.dlon / (mapBounds.lonMax - mapBounds.lonMin) * MAP_W; TZ = K.dlat / (mapBounds.latMax - mapBounds.latMin) * MAP_H;
+  KM = (mapBounds.lonMax - mapBounds.lonMin) * Math.cos(rad((mapBounds.latMin + mapBounds.latMax) / 2)) * 111.32 / MAP_W;
+  HK = EXAG / (1000 * KM);
+  NC = NB / 3;
+  indices(NB); indices(NC); indices(NF);
+  morceaux = [];
+  const fines = new Set(K.fines);
+  for(let ty = 0; ty < K.nty; ty++) for(let tx = 0; tx < K.ntx; tx++){
+    const x0 = X0 + tx * TX, z0 = Z0 + ty * TZ;
+    if(x0 + TX < 0 || z0 + TZ < 0 || x0 > MAP_W || z0 > MAP_H) continue;   // hors de la carte du jeu
+    let hm = 0;
+    for(let j = 0; j <= NB; j++) for(let i = 0; i <= NB; i++){ const h = HB[(ty * NB + j) * BW + tx * NB + i]; if(h > hm) hm = h; }
+    if(hm < 1) continue;   // la mer et les plaines au niveau de la mer : le grand plan suffit
+    const cle = tx + '_' + ty;
+    morceaux.push({ cle, tx, ty, x0, z0, cx: x0 + TX / 2, cz: z0 + TZ / 2, hm, fine: fines.has(cle),
+                    loin: creerMorceau(HB, BW, tx * NB, ty * NB, NC, 3, x0, z0, TX / NB, TZ / NB, 400), pres: null });
+  }
+  // le grand plan au niveau de la mer (la mer, les terres sans relief)
+  const g = 40, mx = MAP_W * 2, mz = MAP_H * 2, v = new Float32Array((g + 1) * (g + 1) * 5), ix = new Uint32Array(g * g * 6);
+  for(let j = 0, o = 0; j <= g; j++) for(let i = 0; i <= g; i++, o += 5){ v[o] = -mx / 4 + i / g * mx; v[o + 1] = -mz / 4 + j / g * mz; v[o + 2] = -1; }
+  for(let j = 0, q = 0; j < g; j++) for(let i = 0; i < g; i++){ const p = j * (g + 1) + i; ix[q++] = p; ix[q++] = p + g + 1; ix[q++] = p + 1; ix[q++] = p + 1; ix[q++] = p + g + 1; ix[q++] = p + g + 2; }
+  bufMer = { v: gl.createBuffer(), i: gl.createBuffer(), nb: ix.length };
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufMer.v); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufMer.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+}
+async function chargerTuile(m){
+  const t = { cle: m.cle, pret: false, x0: m.x0, z0: m.z0, cx: m.cx, cz: m.cz };
+  tuiles.set(m.cle, t); enCours++;
+  try{
+    const R = await fetch('relief/t/' + m.cle + '.json?v=' + K.version).then(r => { if(!r.ok) throw new Error('dalle'); return r.json(); });
+    if(tuiles.get(m.cle) !== t || !gl) return;
+    t.H = decoder(R.b64, NF + 1);
+    t.vbo = creerMorceau(t.H, NF + 1, 0, 0, NF, 1, t.x0, t.z0, TX / NF, TZ / NF, 350);
+    t.pret = true; aDessiner = true;
+  }catch(e){ if(tuiles.get(m.cle) === t){ tuiles.delete(m.cle); m.rate = (m.rate || 0) + 1; } }
+  finally{ enCours--; }
+}
+function gererTuiles(t){
+  if(t - tGestion < 200) return;
+  tGestion = t;
+  const veut = [];
+  if(cam.d * KM < 340){
+    // le sol le plus proche de la caméra occupe le plus de place à l'écran : on charge d'abord de ce côté
+    const av = -cam.d * .24 * Math.sin(rad(cam.pente)), cx = cam.x + Math.sin(rad(cam.cap)) * av, cz = cam.z - Math.cos(rad(cam.cap)) * av, R = borne(cam.d * KM * .7, 80, 190) / KM;
+    for(const m of morceaux){ if(!m.fine || m.rate > 2) continue; const dd = Math.hypot(m.cx - cx, m.cz - cz); if(dd < R + 42 / KM) veut.push([dd, m]); }
+    veut.sort((a, b) => a[0] - b[0]); veut.length = Math.min(veut.length, DALLES_MAX);
+  }
+  for(const [, m] of veut) if(!tuiles.has(m.cle) && enCours < 3) chargerTuile(m);
+  if(tuiles.size > DALLES_MAX + 5){   // on libère les dalles les plus lointaines
+    const garde = new Set(veut.map(v => v[1].cle));
+    const loin = [...tuiles.values()].filter(x => x.pret && !garde.has(x.cle)).sort((a, b) => Math.hypot(b.cx - cam.x, b.cz - cam.z) - Math.hypot(a.cx - cam.x, a.cz - cam.z));
+    for(const x of loin.slice(0, tuiles.size - DALLES_MAX - 3)){ gl.deleteBuffer(x.vbo); tuiles.delete(x.cle); }
+  }
+}
+
+// ---------- la carte du jeu, peinte dans une image ----------
+function peindreToile(toile, zoom, dens, x0, y0){
+  const sv = [CV.ctx, CV.dpr, CV.largeur, CV.hauteur, mapZoom, mapPanX, mapPanY, CV.geste];
+  const e = echelleCarte() * zoom;
+  CV.ctx = toile.g; CV.dpr = dens; CV.largeur = toile.width / dens; CV.hauteur = toile.height / dens;
+  mapZoom = zoom; mapPanX = -x0 * e; mapPanY = -y0 * e; CV.geste = false;
+  R3.peint = true;
+  try{ dessinerCanvas(); }
+  catch(err){ R3.erreur = err; }
+  finally{ R3.peint = false; [CV.ctx, CV.dpr, CV.largeur, CV.hauteur, mapZoom, mapPanX, mapPanY, CV.geste] = sv; }
+}
+function signature(){
+  try{ return [jetonCarte(collectionMap), collectionMap.size, jetonCarte(othersMap), othersMap.size, showOthers ? 1 : 0, Object.keys(CALQUES).map(k => CALQUES[k] ? 1 : 0).join('')].join('|'); }
+  catch(e){ return ''; }
+}
+// le sol que l'écran montre : son cadre (en unités de carte), borné en profondeur
+function empreinte(){
+  calculerBase();
+  const C = base.C, lim = cam.d * 2.4, P = [];
+  for(const [sx, sy] of [[0, 0], [larg, 0], [larg, haut], [0, haut], [larg / 2, haut]]){
+    const d = rayon(sx, sy);
+    let t = d[1] < -.02 ? (0 - C[1]) / d[1] : lim;
+    t = Math.min(t, lim);
+    P.push([C[0] + d[0] * t, C[2] + d[2] * t]);
+  }
+  const xs = P.map(p => p[0]), zs = P.map(p => p[1]);
+  return [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), C[0], C[2]];
+}
+function peindre(t){
+  if(!toileB){
+    toileB = document.createElement('canvas'); toileB.width = 1024; toileB.height = Math.max(64, Math.round(1024 * MAP_H / MAP_W)); toileB.g = toileB.getContext('2d');
+    toileD = document.createElement('canvas'); toileD.width = toileD.height = TEXD; toileD.g = toileD.getContext('2d');
+  }
+  const ech = echelleCarte(), s = signature(), t0 = performance.now();
+  // 1. la carte entière, de loin (les départements) : sert au loin, hors du cadre net
+  if(s !== signBase || t - tPeintBase > 30000){
+    signBase = s; tPeintBase = t;
+    // l'image d'ensemble garde ses propres listes : celles du jeu (la commune sous le doigt…) restent au zoom affiché
+    const sv = [CV.donnees, CV.donneesSignature, CV.reperage];
+    [CV.donnees, CV.donneesSignature, CV.reperage] = cacheBase;
+    R3.sansNoms = true;
+    peindreToile(toileB, MAP_ZOOM_MIN, toileB.width / (MAP_W * ech * MAP_ZOOM_MIN), 0, 0);
+    R3.sansNoms = false;
+    cacheBase = [CV.donnees, CV.donneesSignature, CV.reperage];
+    [CV.donnees, CV.donneesSignature, CV.reperage] = sv;
+    envoyerTexture(texB, 0, toileB, GL2);
+    R3.msBase = Math.round(performance.now() - t0);
+  }
+  // 2. le cadre net, autour de ce que l'écran montre, à l'échelle de l'écran
+  // L'image suit la forme de ce sol (en hauteur sur un téléphone tenu droit) ; si elle ne peut pas tout couvrir
+  // en restant nette, elle couvre le côté de la caméra et le lointain garde l'image d'ensemble.
+  const e = ech * mapZoom, [ax, az, bx, bz, fx, fz] = empreinte(), t1 = performance.now();
+  const lw = (bx - ax) * 1.05, lh = (bz - az) * 1.05, forme = lw / lh;
+  const tw = forme < .7 ? TEXD / 2 : TEXD, th = forme > 1.43 ? TEXD / 2 : TEXD;
+  if(toileD.width !== tw || toileD.height !== th){ toileD.width = tw; toileD.height = th; }
+  const densMax = Math.min(2, window.devicePixelRatio || 1), densMin = Math.min(1.25, densMax);
+  const dens = borne(Math.min(tw / (lw * e), th / (lh * e)), densMin, densMax);
+  const cw = tw / (dens * e), ch = th / (dens * e);
+  const placer = (a, b, f, c) => (b - a) <= c ? (a + b) / 2 - c / 2 : (f < (a + b) / 2 ? a - c * .02 : b - c * .98);
+  const x0 = placer(ax, bx, fx, cw), z0 = placer(az, bz, fz, ch);
+  peindreToile(toileD, mapZoom, dens, x0, z0);
+  envoyerTexture(texD, 1, toileD, true);
+  rectD = [x0, z0, 1 / cw, 1 / ch]; detailPret = true;
+  R3.msDetail = Math.round(performance.now() - t1); R3.dens = dens;
+  aDessiner = true;
+}
+
+// ---------- dessin ----------
+function taille(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  larg = wrap.clientWidth || 1; haut = wrap.clientHeight || 1;
+  const w = Math.round(larg * dpr), h = Math.round(haut * dpr);
+  if(toileGL.width !== w || toileGL.height !== h){ toileGL.width = w; toileGL.height = h; }
+  gl.viewport(0, 0, w, h); DALLES_MAX = larg < 700 ? 7 : 10;
+  aDessiner = true; aPeindre = true;
+}
+function image(t){
+  if(!R3.actif){ boucle = 0; return; }
+  boucle = requestAnimationFrame(image);
+  if(!wrap.clientWidth || !wrap.clientHeight) return;   // carte cachée
+  if(wrap.clientWidth !== larg || wrap.clientHeight !== haut){ taille(); lire(); }
+  if(anim){
+    const k = Math.min(1, (t - anim.t0) / anim.duree), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    cam.pente = anim.de.pente + (anim.but.pente - anim.de.pente) * e; cam.cap = anim.de.cap + anim.dc * e;
+    if(k >= 1){ anim = null; aPeindre = true; }
+    limiter(); aDessiner = true; majBoussole();
+  }
+  gererTuiles(t);
+  const sol = altitude(cam.x, cam.z) * HK;
+  if(Math.abs(sol - cam.y) > .0005 * cam.d){ cam.y += (sol - cam.y) * .14; aDessiner = true; }
+  if(aPeindre && !CV.geste && (!anim || !detailPret)){ aPeindre = false; peindre(t); }
+  if(!aDessiner) return;
+  aDessiner = false;
+  calculerVP();
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform1f(U.uEx, HK); gl.uniform3fv(U.uCam, base.C); gl.uniform1f(U.uLoin, base.brume);
+  gl.uniform4f(U.uRB, 0, 0, 1 / MAP_W, 1 / MAP_H); gl.uniform4f(U.uRD, rectD[0], rectD[1], rectD[2], rectD[3]); gl.uniform1f(U.uOnD, detailPret ? 1 : 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texD); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texB);
+  R3.triangles = 0;
+  // le plan de la mer
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufMer.v);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 8); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 20, 12);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufMer.i); gl.drawElements(gl.TRIANGLES, bufMer.nb, gl.UNSIGNED_INT, 0);
+  // le relief : la dalle fine si elle est prête, sinon la grille d'ensemble (plus ou moins serrée selon la distance)
+  const C = base.C, pres = 1300 / KM, r = Math.hypot(TX, TZ) * .75;
+  for(const m of morceaux){
+    if(!visible(m.cx, m.cz, r)) continue;
+    const dm = Math.hypot(m.cx - C[0], m.cz - C[2], C[1]);
+    if(dm > base.brume + r) continue;   // perdu dans la brume
+    const f = tuiles.get(m.cle);
+    if(f && f.pret){ dessinerMorceau(f.vbo, NF); continue; }
+    if(dm < pres){
+      if(!m.pres) m.pres = creerMorceau(HB, BW, m.tx * NB, m.ty * NB, NB, 1, m.x0, m.z0, TX / NB, TZ / NB, 400);
+      dessinerMorceau(m.pres, NB);
+    } else dessinerMorceau(m.loin, NC);
+  }
+  R3.images = (R3.images || 0) + 1;
+}
+
+// ---------- gestes (à la place de ceux de la carte à plat, tant que le relief est affiché) ----------
+function brancher(){
+  const surCarte = (e) => R3.actif && e.target && (e.target.id === 'mapCanvas' || e.target === wrap);
+  const pos = (c) => { const r = wrap.getBoundingClientRect(); return [c.clientX - r.left, c.clientY - r.top]; };
+  const C = { capture: true, passive: false };
+  let prise = null, deux = null, pts = [], souris = null;
+  const saisir = (p) => { calculerBase(); const sol = surRelief(p[0], p[1]); return { y: sol ? sol[1] : cam.y, sol: sol || surPlan(p[0], p[1], cam.y) }; };
+  const glisser = (p) => {
+    if(!prise || !prise.sol) return;
+    calculerBase();
+    const q = surPlan(p[0], p[1], prise.y);
+    if(q){ cam.x += prise.sol[0] - q[0]; cam.z += prise.sol[2] - q[2]; ecrire(); }
+  };
+  wrap.addEventListener('touchstart', (e) => {
+    if(!surCarte(e)) return;
+    e.stopPropagation(); anim = null;
+    pts = [...e.touches].map(pos);
+    if(pts.length === 1){ prise = saisir(pts[0]); deux = null; }
+    else if(pts.length === 2){
+      const [a, b] = pts;
+      deux = { mode: null, a0: a.slice(), b0: b.slice(), d0: Math.hypot(a[0] - b[0], a[1] - b[1]), ang0: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+      prise = null;
+    }
+  }, C);
+  wrap.addEventListener('touchmove', (e) => {
+    if(!surCarte(e)) return;
+    e.stopPropagation(); e.preventDefault();
+    const now = [...e.touches].map(pos);
+    if(now.length === 1 && prise) glisser(now[0]);
+    else if(now.length === 2 && deux && pts.length === 2){
+      const [a0, b0] = pts, [a1, b1] = now;
+      if(!deux.mode){
+        const dya = a1[1] - deux.a0[1], dyb = b1[1] - deux.b0[1], d = Math.hypot(a1[0] - b1[0], a1[1] - b1[1]);
+        let da = Math.atan2(b1[1] - a1[1], b1[0] - a1[0]) - deux.ang0; da = Math.atan2(Math.sin(da), Math.cos(da));
+        const ecart = Math.abs(d - deux.d0), arc = Math.abs(da) * deux.d0;
+        if(dya * dyb > 0 && Math.min(Math.abs(dya), Math.abs(dyb)) > 7 && ecart < 14 && arc < 14) deux.mode = 'pencher';
+        else if(Math.max(ecart, arc, Math.abs(dya), Math.abs(dyb), Math.abs(a1[0] - deux.a0[0]), Math.abs(b1[0] - deux.b0[0])) > 12) deux.mode = 'pincer';
+      }
+      if(deux.mode === 'pencher'){
+        cam.pente += ((a0[1] - a1[1]) + (b0[1] - b1[1])) * .2;
+        ecrire(); majBoussole();
+      } else if(deux.mode === 'pincer'){
+        const c0 = [(a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2], c1 = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2];
+        const d0 = Math.hypot(a0[0] - b0[0], a0[1] - b0[1]), d1 = Math.hypot(a1[0] - b1[0], a1[1] - b1[1]);
+        let da = Math.atan2(b1[1] - a1[1], b1[0] - a1[0]) - Math.atan2(b0[1] - a0[1], b0[0] - a0[0]); da = Math.atan2(Math.sin(da), Math.cos(da));
+        ancrer(c0[0], c0[1], () => { if(d1 > 1) cam.d *= d0 / d1; cam.cap -= da * 180 / Math.PI; }, c1[0], c1[1]);
+        majBoussole();
+      }
+    }
+    pts = now;
+  }, C);
+  const finDoigt = (e) => {
+    if(!R3.actif || (!prise && !deux)) return;
+    e.stopPropagation();
+    pts = [...e.touches].map(pos);
+    if(pts.length === 1){ prise = saisir(pts[0]); deux = null; }   // un doigt levé pendant un pincement : on continue à déplacer
+    else if(pts.length === 0){ prise = null; deux = null; aPeindre = true; if(typeof majPleinEcran === 'function') majPleinEcran(); }
+  };
+  wrap.addEventListener('touchend', finDoigt, C); wrap.addEventListener('touchcancel', finDoigt, C);
+  // souris : glisser = déplacer ; clic droit ou Maj + glisser = tourner et pencher
+  wrap.addEventListener('mousedown', (e) => {
+    if(!surCarte(e)) return;
+    e.stopPropagation(); anim = null;
+    const p = pos(e);
+    souris = { tourne: e.button === 2 || e.shiftKey || e.ctrlKey, p };
+    if(!souris.tourne) prise = saisir(p);
+  }, C);
+  window.addEventListener('mousemove', (e) => {
+    if(!souris || !R3.actif) return;
+    const p = pos(e);
+    if(souris.tourne){ cam.cap += (p[0] - souris.p[0]) * .3; cam.pente -= (p[1] - souris.p[1]) * .3; ecrire(); majBoussole(); }
+    else glisser(p);
+    souris.p = p;
+  });
+  window.addEventListener('mouseup', () => { if(souris){ souris = null; prise = null; aPeindre = true; } });
+  wrap.addEventListener('contextmenu', (e) => { if(surCarte(e)) e.preventDefault(); });
+  wrap.addEventListener('wheel', (e) => {
+    if(!surCarte(e)) return;
+    e.stopPropagation(); e.preventDefault(); anim = null;
+    const p = pos(e);
+    let dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY; dy = borne(dy, -150, 150);
+    if(e.shiftKey && !e.ctrlKey){ cam.pente -= dy * .08; ecrire(); majBoussole(); return; }
+    ancrer(p[0], p[1], () => { cam.d *= Math.exp(dy * (e.ctrlKey ? .012 : .002)); });
+  }, C);
+  // pincement et rotation du pavé tactile sur Safari (Mac)
+  let g0 = null;
+  wrap.addEventListener('gesturestart', (e) => { if(!R3.actif) return; e.stopPropagation(); e.preventDefault(); g0 = { d: cam.d, cap: cam.cap }; }, C);
+  wrap.addEventListener('gesturechange', (e) => {
+    if(!R3.actif || !g0) return;
+    e.stopPropagation(); e.preventDefault();
+    if(pts.length) return;   // au doigt, le pincement est déjà géré
+    const p = pos(e);
+    ancrer(p[0], p[1], () => { cam.d = g0.d / (e.scale || 1); cam.cap = g0.cap + (e.rotation || 0); });
+    majBoussole();
+  }, C);
+  wrap.addEventListener('gestureend', (e) => { if(!R3.actif) return; e.stopPropagation(); e.preventDefault(); g0 = null; }, C);
+}
+function majBoussole(){
+  const b = document.getElementById('mapBoussole');
+  if(!b) return;
+  const a = b.firstElementChild; if(a) a.style.transform = 'rotate(' + (-cam.cap) + 'deg)';
+  b.classList.toggle('droit', Math.abs(cam.cap) < .5 && cam.pente < .5);
+}
+
+// ---------- ce que le jeu appelle ----------
+R3.ecranVersCarte = function(x, y){
+  if(!base) calculerBase();
+  calculerBase();
+  const p = surRelief(x, y) || surPlan(x, y, 0);
+  return p ? { x: p[0], y: p[2] } : { x: -1e6, y: -1e6 };
+};
+// la position à l'écran d'un point de la carte (pour ce que le jeu place par-dessus)
+R3.carteVersEcran = function(x, y){
+  calculerVP();
+  const h = altitude(x, y) * HK, w = VP[3] * x + VP[7] * h + VP[11] * y + VP[15];
+  if(w <= 0) return null;
+  const nx = (VP[0] * x + VP[4] * h + VP[8] * y + VP[12]) / w, ny = (VP[1] * x + VP[5] * h + VP[9] * y + VP[13]) / w;
+  return { x: (nx * .5 + .5) * larg, y: (1 - (ny * .5 + .5)) * haut };
+};
+R3.demander = function(){
+  if(!R3.pret) return;
+  if(!ecrit && (mapZoom !== memo[0] || mapPanX !== memo[1] || mapPanY !== memo[2])) lire();
+  aDessiner = true;
+  if(!CV.geste) aPeindre = true;
+};
+R3.nord = function(){ allerA(Math.abs(cam.cap) < .5 ? { pente: cam.pente > 5 ? 0 : PENTE_DEPART } : { cap: 0 }, 600); };
+R3.etat = function(){ return { msBase: R3.msBase, msDetail: R3.msDetail, dens: R3.dens, toile: toileD ? [toileD.width, toileD.height] : null, cam: Object.assign({}, cam), larg, haut, tuiles: tuiles.size, morceaux: morceaux.length, triangles: R3.triangles, images: R3.images, rectD, KM, gl2: GL2 }; };
+R3.toiles = function(){ return [toileB, toileD]; };
+R3.regler = function(o){ Object.assign(cam, o); limiter(); ecrire(); aPeindre = true; majBoussole(); };
+R3.activer = async function(oui){
+  wrap = document.getElementById('mapWrap');
+  if(!oui){
+    if(!R3.actif) return;
+    R3.actif = false; anim = null;
+    if(seuilAvant != null){ SEUIL_CONTOURS = seuilAvant; seuilAvant = null; }
+    if(toileGL) toileGL.hidden = true;
+    wrap.classList.remove('relief-on');
+    redimensionnerCanvas(); demanderDessin();
+    return;
+  }
+  if(R3.actif || R3.charge) return;
+  R3.charge = true;
+  try{
+    if(!R3.pret){
+      if(!mapBounds) throw new Error('La carte n’est pas encore prête.');
+      const v = (typeof VERSION_JEU === 'string' && VERSION_JEU) || '1';
+      const [k, b] = await Promise.all([fetch('relief/index.json?v=' + v).then(r => r.json()), fetch('relief/base.json?v=' + v).then(r => r.json())]);
+      K = k; K.version = k.version || v; NF = K.nf; NB = K.nb; BW = b.w; BH = b.h;
+      HB = decoder(b.b64, BW);
+      toileGL = document.createElement('canvas'); toileGL.id = 'mapRelief'; toileGL.setAttribute('aria-hidden', 'true');
+      const apres = document.getElementById('mapCanvas');
+      apres.parentNode.insertBefore(toileGL, apres.nextSibling);
+      initGL(); preparerRelief(); brancher();
+      toileGL.addEventListener('webglcontextlost', (e) => { e.preventDefault(); R3.activer(false); R3.pret = false; gl = null; toileGL.remove(); toileGL = null; toileB = null; tuiles.clear(); detailPret = false; idx = {}; });
+      R3.pret = true;
+    }
+    toileGL.hidden = false; wrap.classList.add('relief-on');
+    R3.actif = true;
+    // l'image du relief couvre plus de terrain que l'écran : on passe aux contours des communes un peu plus tard
+    if(seuilAvant == null){ seuilAvant = SEUIL_CONTOURS; SEUIL_CONTOURS = seuilAvant * 1.3; }
+    taille(); lire(); cam.pente = 0; cam.cap = 0; cam.y = altitude(cam.x, cam.z) * HK;
+    signBase = ''; aPeindre = true; aDessiner = true;
+    allerA({ pente: PENTE_DEPART }, 900);
+    majBoussole();
+    if(!boucle) boucle = requestAnimationFrame(image);
+  } finally { R3.charge = false; }
+};
+})();

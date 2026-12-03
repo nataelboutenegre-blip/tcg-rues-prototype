@@ -28,6 +28,8 @@ if sys.argv[1] == 'tuiles':
         x0, x1 = int(min(p[0] for p in pts) // T), int(max(p[0] for p in pts) // T)
         y0, y1 = int(min(p[1] for p in pts) // T), int(max(p[1] for p in pts) // T)
         S.update((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1))
+    # une dalle de plus tout autour : la carte en relief (relief3d.py) efface le relief en 25 km hors du territoire, il lui faut ces abords
+    S |= {(x + i, y + j) for (x, y) in S for i in (-1, 0, 1) for j in (-1, 0, 1)}
     json.dump({'zoom': Z, 'url': 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png', 'tuiles': sorted(S)},
               open(os.path.join(ICI, 'tuiles-z9.json'), 'w'), separators=(',', ':'))
     print(len(S), 'dalles')

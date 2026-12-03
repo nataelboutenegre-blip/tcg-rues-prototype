@@ -23,16 +23,19 @@ USAGE (depuis le dossier du jeu)
     python3 _donnees/photos-saison4.py --essai          # la réserve + 10 photos, pour voir
     python3 _donnees/photos-saison4.py                  # la réserve + toutes les photos (≈ 17 700, compte 3 à 5 h)
     python3 _donnees/photos-saison4.py --pays portugal  # un seul pays (italie, allemagne, pays-bas, portugal)
+    python3 _donnees/photos-saison4.py --pays micro-etats  # Saint-Marin, Vatican, Liechtenstein, Malte (89 communes, 2 minutes)
 
   Reprenable : ce qui est fait est noté dans _donnees/photos-saison4-faits.txt,
   relancer la même commande repart de là.
 """
 
-import argparse, csv, json, os, sys, time
+import argparse, csv, html, json, os, re, sys, time
 import urllib.parse, urllib.request, urllib.error
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PAYS = ["pays-bas", "portugal", "italie", "allemagne"]
+PAYS = ["pays-bas", "portugal", "italie", "allemagne", "micro-etats"]
+# micro-etats : Saint-Marin, Vatican, Liechtenstein, Malte (89 communes, table communes-micro-etats-s4.csv)
+TABLES = {"micro-etats": "communes-micro-etats-s4.csv"}
 FAITS = os.path.join(ICI, "photos-saison4-faits.txt")
 RATES = os.path.join(ICI, "photos-saison4-rates.csv")
 RESERVE = "saison4_communes_attente"
@@ -61,6 +64,21 @@ def http(url, donnees=None, entetes=None, methode=None, essais=4, brut=False):
             time.sleep(3 * n)
 
 
+def credit_commons(fichier):
+    """Auteur et licence d'un fichier de Wikimedia Commons (('', '') si Commons ne les donne pas)."""
+    try:
+        url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "titles": "File:" + fichier, "prop": "imageinfo", "iiprop": "extmetadata", "format": "json"})
+        rep = json.loads(http(url, brut=True).decode("utf-8"))
+        page = next(iter(rep["query"]["pages"].values()))
+        meta = page["imageinfo"][0]["extmetadata"]
+        auteur = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value") or "")
+        auteur = re.sub(r"\s+", " ", html.unescape(auteur)).strip()[:120]
+        return auteur, ((meta.get("LicenseShortName") or {}).get("value") or "").strip()
+    except Exception:
+        return "", ""
+
+
 def lire(p):
     with open(p, encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -81,7 +99,7 @@ def main():
     # 0. la réserve (relançable : mise à jour si déjà là, photos gardées) ; auteur et licence de chaque fichier Commons
     lignes, credits = [], {}
     for p in pays:
-        table = os.path.join(ICI, p, "jeu", "communes-%s.csv" % p)
+        table = os.path.join(ICI, p, "jeu", TABLES.get(p, "communes-%s.csv" % p))
         inv = os.path.join(ICI, p, "brut", "photos-inventaire.csv")
         if not os.path.exists(table):
             sys.exit("Introuvable : %s (fais git pull)" % table)
@@ -120,6 +138,12 @@ def main():
         for i, l in enumerate(a_faire, 1):
             code, nom, fichier = l["code"], l["nom"], l["photo_fichier"]
             auteur, licence = credits.get(fichier, ("", ""))
+            if fichier not in credits:   # pas d'inventaire (micro-États) : auteur et licence demandés à Commons
+                auteur, licence = credit_commons(fichier)
+                if not auteur and licence not in ("Public domain", "CC0"):
+                    rates.append((code, nom, fichier, "auteur inconnu : photo laissée de côté"))
+                    print("%6d/%d  %-28s sans auteur connu : laissée de côté" % (i, len(a_faire), nom[:28]))
+                    continue
             src = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
                    + urllib.parse.quote(fichier.replace(" ", "_")) + "?width=%d" % LARGEUR)
             try:

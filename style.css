@@ -9982,6 +9982,19 @@ body.espagne-on .tp-pays button{ padding:8px 8px; gap:4px; }
 .es-badge{ background:#AA151B; color:#fff; } .ad-badge{ background:#10069F; color:#fff; } .mc-badge{ background:#CE1126; color:#fff; }
 /* patch576 : saison 4 — Italie, Allemagne, Pays-Bas, Portugal */
 .s4-badge{ color:#fff; } .s4-badge-it{ background:#0A7A3E; } .s4-badge-de{ background:#2A2A2A; } .s4-badge-nl{ background:#21468B; } .s4-badge-pt{ background:#046A38; }
+.s4-badge-sm{ background:#2F7FB5; } .s4-badge-va{ background:#8A6D00; } .s4-badge-li{ background:#002B7F; } .s4-badge-mt{ background:#A80F22; }   /* patch578 */
+.card.s4-sm .carte-lisere span:nth-child(1), .mini.s4-sm .mini-lisere span:nth-child(1){ background:#fff; }
+.card.s4-sm .carte-lisere span:nth-child(2), .mini.s4-sm .mini-lisere span:nth-child(2){ background:linear-gradient(90deg, #fff 50%, #5EB6E4 50%); }
+.card.s4-sm .carte-lisere span:nth-child(3), .mini.s4-sm .mini-lisere span:nth-child(3){ background:#5EB6E4; }
+.card.s4-va .carte-lisere span:nth-child(1), .mini.s4-va .mini-lisere span:nth-child(1){ background:#FFE000; }
+.card.s4-va .carte-lisere span:nth-child(2), .mini.s4-va .mini-lisere span:nth-child(2){ background:linear-gradient(90deg, #FFE000 50%, #fff 50%); }
+.card.s4-va .carte-lisere span:nth-child(3), .mini.s4-va .mini-lisere span:nth-child(3){ background:#fff; }
+.card.s4-li .carte-lisere span:nth-child(1), .mini.s4-li .mini-lisere span:nth-child(1){ background:#002B7F; }
+.card.s4-li .carte-lisere span:nth-child(2), .mini.s4-li .mini-lisere span:nth-child(2){ background:linear-gradient(90deg, #002B7F 50%, #CE1126 50%); }
+.card.s4-li .carte-lisere span:nth-child(3), .mini.s4-li .mini-lisere span:nth-child(3){ background:#CE1126; }
+.card.s4-mt .carte-lisere span:nth-child(1), .mini.s4-mt .mini-lisere span:nth-child(1){ background:#fff; }
+.card.s4-mt .carte-lisere span:nth-child(2), .mini.s4-mt .mini-lisere span:nth-child(2){ background:linear-gradient(90deg, #fff 50%, #CF142B 50%); }
+.card.s4-mt .carte-lisere span:nth-child(3), .mini.s4-mt .mini-lisere span:nth-child(3){ background:#CF142B; }
 .s4-badge svg{ width:15px; height:10px; border-radius:2px; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .card.s4-it .carte-lisere span:nth-child(1), .mini.s4-it .mini-lisere span:nth-child(1){ background:#009246; }
 .card.s4-it .carte-lisere span:nth-child(2), .mini.s4-it .mini-lisere span:nth-child(2){ background:#fff; }

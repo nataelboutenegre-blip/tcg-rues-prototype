@@ -3,6 +3,7 @@
 # Codes : communes « SM », « LI », « MT » + numéro ISO 3166-2 (SM07 = Saint-Marin, LI11 = Vaduz, MT60 = La Valette), « VA00 » ;
 # « départements » SMR, VAT, LIE, MLT (3 lettres, comme AND et MCO). Régions : Saint-Marin, Vatican, Liechtenstein, Malte.
 # Rareté : seuils de population de la France, comme Andorre et Monaco (trop peu de communes pour des proportions).
+# Le Vatican est légendaire par exception (décision de Nataël, 03/12/2026).
 # Sorties : _donnees/micro-etats/jeu/contours/<dep>.json, communes-micro-etats-s4.csv, micro-s4-carte.json (contours de loin, terre).
 # Usage : python3 micro-etats-s4-jeu.py <dossier brut> <dossier de travail>
 import csv, json, os, subprocess, sys
@@ -13,7 +14,9 @@ ICI = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ICI, '..', 
 os.makedirs(W, exist_ok=True); os.makedirs(os.path.join(OUT, 'contours'), exist_ok=True)
 PAYS = {'SM': ('SMR', 'Saint-Marin'), 'LI': ('LIE', 'Liechtenstein'), 'MT': ('MLT', 'Malte'), 'VA': ('VAT', 'Vatican')}
 SIMPLE = {'SMR': '35%', 'LIE': '25%', 'MLT': '12%', 'VAT': '60%'}
-NOMS = {'VA00': 'Vatican', 'SM07': 'Saint-Marin'}   # imposés
+NOMS = {'VA00': 'Vatican', 'SM07': 'Saint-Marin',   # imposés
+        'MT45': 'Victoria (Gozo)', 'MT65': 'Żebbuġ (Gozo)'}   # deux Rabat et deux Żebbuġ à Malte : ceux de Gozo sont précisés
+TIERS = {'VA00': 'legendaire'}   # imposés
 def tier(p):
     return 'legendaire' if p >= 30000 else 'epique' if p >= 8000 else 'rare' if p >= 2300 else 'peucommun' if p >= 450 else 'commun'
 wd_f = os.path.join(BRUT, 'wikidata-micro-etats-s4.json')
@@ -50,8 +53,8 @@ for e in json.load(open(os.path.join(BRUT, 'osm--micro-etats-s4.json'), encoding
     img = ''
     try: img = f['claims']['P18'][0]['mainsnak']['datavalue']['value']
     except Exception: pass
-    lignes.append({'code': code, 'nom': nom, 'departement': dep, 'region': region, 'population': '' if pop is None else pop,
-                   'tier': '' if pop is None else tier(pop), 'wikidata': q, 'article_fr': f.get('sitelinks', {}).get('frwiki', {}).get('title', ''),
+    lignes.append({'code': code, 'nom': nom, 'nom_officiel': t['name'], 'departement': dep, 'region': region, 'population': '' if pop is None else pop,
+                   'tier': TIERS.get(code) or ('' if pop is None else tier(pop)), 'wikidata': q, 'article_fr': f.get('sitelinks', {}).get('frwiki', {}).get('title', ''),
                    'photo': img, 'contour': 'OpenStreetMap (ODbL)'})
 json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(W, 'brut.json'), 'w'))
 par, centre, pts, loin, terre = {}, {}, 0, {}, []
@@ -77,7 +80,10 @@ for dep in ('SMR', 'LIE', 'MLT', 'VAT'):
     print('%s : %d communes, %.1f Ko, contour du pays %d points' % (dep, len(par[dep]), os.path.getsize(os.path.join(OUT, 'contours', dep + '.json')) / 1e3, sum(len(r) for r in a)))
 json.dump({'loin': loin, 'terre': terre}, open(os.path.join(OUT, 'micro-s4-carte.json'), 'w'), separators=(',', ':'))
 for l in lignes: l['latitude'], l['longitude'] = centre[l['code']]
+# le rang dans le micro-État, par population
+for dep in ('SMR', 'LIE', 'MLT', 'VAT'):
+    for i, l in enumerate(sorted([x for x in lignes if x['departement'] == dep], key=lambda x: (-(x['population'] or 0), x['code'])), 1): l['rang'] = i
 with open(os.path.join(OUT, 'communes-micro-etats-s4.csv'), 'w', newline='', encoding='utf-8') as fh:
-    wr = csv.DictWriter(fh, fieldnames=['code', 'nom', 'departement', 'region', 'population', 'latitude', 'longitude', 'tier', 'wikidata', 'article_fr', 'photo', 'contour'])
+    wr = csv.DictWriter(fh, fieldnames=['code', 'nom', 'departement', 'region', 'population', 'latitude', 'longitude', 'tier', 'rang', 'nom_officiel', 'wikidata', 'article_fr', 'photo', 'contour'])
     wr.writeheader(); wr.writerows(sorted(lignes, key=lambda l: l['code']))
 print('%d communes, %d points en tout ; sans population : %d' % (len(lignes), pts, sum(1 for l in lignes if l['population'] == '')))

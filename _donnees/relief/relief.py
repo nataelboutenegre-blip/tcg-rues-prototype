@@ -68,7 +68,9 @@ elif sys.argv[1] == 'calcul':
             if np.isnan(g): sans.append(code); continue
             v = np.array([g])
         v = np.maximum(v, 0)   # la mer à 0
-        out[code] = [int(round(float(v.min()))), int(round(float(v.mean()))), int(round(float(v.max())))]
+        haut = float(v.max())
+        if v.size >= 20: haut = min(haut, float(np.percentile(v, 99.5)) + 500)   # les points aberrants des dalles (Saint-Joseph, La Réunion : 5 389 m)
+        out[code] = [int(round(float(v.min()))), int(round(float(v.mean()))), int(round(haut))]
         if len(cache) > 400: cache.clear()
     json.dump(out, open(os.path.join(ICI, 'altitudes.json'), 'w'), separators=(',', ':'))
     print(len(out), 'communes ;', len(sans), 'sans altitude', sans[:20])

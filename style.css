@@ -4555,6 +4555,11 @@ svg.rd-zoom .cdj-fr{ fill:#172D4C; }
 .map-regle-btn{ position:absolute; z-index:4; right:10px; bottom:10px; background:rgba(11,24,48,.92); color:#F6D77A;
   border:1px solid rgba(240,180,41,.65); border-radius:9px; padding:6px 10px; font:700 .74rem var(--texte); cursor:pointer; }
 .map-regle-btn.on{ background:#F0B429; color:#13233B; border-color:#F0B429; }
+/* patch577 : saison 4, le bouton « Europe » / « Chez moi » en haut à droite de la carte */
+.map-europe-btn{ position:absolute; z-index:4; right:10px; top:10px; background:rgba(11,24,48,.92); color:#E8F0FA;
+  border:1px solid rgba(169,188,212,.4); border-radius:9px; padding:6px 10px; font:700 .74rem var(--texte); cursor:pointer; }
+.map-europe-btn[hidden], .map-wrap.outremer .map-europe-btn, .map-wrap.plein-ecran .map-europe-btn,
+.map-wrap.regle-on .map-europe-btn, .map-wrap.panneau-ouvert .map-europe-btn{ display:none; }
 .map-regle-btn[hidden], .map-wrap.outremer .map-regle-btn{ display:none; }
 .map-wrap.panneau-ouvert:not(.regle-on) .map-regle-btn{ display:none; }
 .map-wrap.plein-ecran .map-regle-btn{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)); }

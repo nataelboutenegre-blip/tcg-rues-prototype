@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const L=1080,H=1920, OR='#F0B429', NUIT='#0B1A33', VERT='#5FD39D';
+const c=document.getElementById('c'), ctx=c.getContext('2d');
+let D=null, V=null, BB=null;
+const S2=60,S3=150,S4=240,PRISE=342,S5=360,FIN=450;
+function ease(x){ x=Math.max(0,Math.min(1,x)); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+function sortie(x){ x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); }
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function chemin(g){ ctx.beginPath(); for(const r of g){ ctx.moveTo(r[0],r[1]); for(let i=2;i<r.length;i+=2) ctx.lineTo(r[i],r[i+1]); ctx.closePath(); } }
+function nb(n){ return Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' '); }
+function texte(t,x,y,taille,police,col,alpha,maxi,echelle){ ctx.save(); ctx.globalAlpha=alpha==null?1:Math.max(0,Math.min(1,alpha)); let px=taille; const f=()=>`${police==='Anton'?400:700} ${px}px ${police}`; ctx.font=f(); while(maxi&&px>30&&ctx.measureText(t).width>maxi){ px-=4; ctx.font=f(); }
+  ctx.textAlign='center'; ctx.fillStyle=col; ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=24; if(echelle&&echelle!==1){ ctx.translate(x,y); ctx.scale(echelle,echelle); ctx.fillText(t,0,0); } else ctx.fillText(t,x,y); ctx.restore(); return px; }
+function pastille(t,x,y,px,fondc,col,alpha){ ctx.save(); ctx.globalAlpha=alpha; ctx.font=`700 ${px}px Poppins`; const w=ctx.measureText(t).width+px*1.7; ctx.fillStyle=fondc; rr(x-w/2,y-px*1.05,w,px*1.9,px); ctx.fill(); ctx.fillStyle=col; ctx.textAlign='center'; ctx.fillText(t,x,y+px*0.28); ctx.restore(); }
+function fond(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0E2038'); g.addColorStop(1,'#060F1C'); ctx.fillStyle=g; ctx.fillRect(0,0,L,H); }
+// la caméra : centre (monde), zoom, hauteur du centre à l'écran
+function camera(f){ const F=D.france, far={x:F[0],y:F[1],z:2.05,e:1090}, ville={x:V.x,y:V.y,z:30,e:900}, terr={x:V.x,y:V.y,z:8.5,e:1020}, siege={x:V.x,y:V.y,z:24,e:900};
+  const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, z:Math.exp(Math.log(a.z)+(Math.log(b.z)-Math.log(a.z))*t), e:a.e+(b.e-a.e)*t});
+  if(f<S2-6) return mix(far,far,0);
+  if(f<S2+48){ const t=ease((f-(S2-6))/54); const m=mix(far,ville,t); const tp=Math.min(1,t*1.9); m.x=far.x+(ville.x-far.x)*sortie(tp); m.y=far.y+(ville.y-far.y)*sortie(tp); return m; }
+  if(f<S3-4) return mix(ville,ville,0);
+  if(f<S3+30) return mix(ville,terr,ease((f-(S3-4))/34));
+  if(f<S4-4){ const k=(f-S3-30)/(S4-S3-34); return {...terr, z:terr.z*(1-0.04*k)}; }
+  if(f<S4+30) return mix(terr,siege,ease((f-(S4-4))/34));
+  return {...siege, z:siege.z*(1+0.05*(f-S4-30)/(S5-S4-30))}; }
+function carte(f,cam,o){ o=o||{}; const z=cam.z, tx=L/2-cam.x*z, ty=cam.e-cam.y*z; const vx0=-tx/z, vy0=-ty/z, vx1=(L-tx)/z, vy1=(H-ty)/z;
+  ctx.save(); ctx.setTransform(z,0,0,z,tx,ty); const bord=z>=5;
+  for(let i=0;i<D.geo.length;i++){ const b=BB[i]; if(b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1) continue; const p=D.prop[i]; let col=p<0?'#16294A':D.coul[p], a=1;
+    if(o.eteindre!=null && p!==V.o) a=1-0.72*o.eteindre; if(i===V.i){ col=o.cible||col; a=1; }
+    chemin(D.geo[i]); ctx.globalAlpha=a*(o.alpha||1); ctx.fillStyle=col; ctx.fill(); ctx.lineWidth=(bord?1.1:0.7)/z; ctx.strokeStyle=bord?'rgba(6,15,28,.75)':col; ctx.stroke(); }
+  ctx.globalAlpha=1; if(o.contour){ chemin(D.geo[V.i]); ctx.lineWidth=5/z; ctx.strokeStyle='#fff'; ctx.stroke(); }
+  ctx.restore(); return {x:V.x*z+tx, y:V.y*z+ty}; }
+function viseur(x,y,r,a){ ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=10; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); for(let k=0;k<4;k++){ const dx=Math.cos(k*Math.PI/2), dy=Math.sin(k*Math.PI/2); ctx.beginPath(); ctx.moveTo(x+dx*r*0.68,y+dy*r*0.68); ctx.lineTo(x+dx*r*1.5,y+dy*r*1.5); ctx.stroke(); } ctx.restore(); }
+function voile(h,bas){ const g=ctx.createLinearGradient(0,bas?H-h:0,0,bas?H:h); g.addColorStop(bas?1:0,'rgba(6,15,28,.94)'); g.addColorStop(bas?0:1,'rgba(6,15,28,0)'); ctx.fillStyle=g; ctx.fillRect(0,bas?H-h:0,L,h); }
+function dessiner(f){ fond(); const cam=camera(f);
+  if(f<S5){ const reveal=f>=S3-4&&f<S4+24 ? sortie((f-(S3-4))/20)*(1-sortie((f-(S4-4))/24)) : 0; const pris=f>=PRISE;
+    const p=carte(f,cam,{eteindre:reveal||null, cible: pris?OR : (f>=S2+30?'#fff':null), contour:f>=S2+30});
+    if(f<S2+56){ const a=1-sortie((f-S2-40)/14); viseur(p.x,p.y,(f<S2?34+4*Math.sin(f/4):34+60*sortie((f-S2)/50)),a); }
+    // 1. l'accroche
+    if(f<S2+20){ const a=1-sortie((f-S2)/16); ctx.save(); ctx.globalAlpha=a; voile(640); ctx.restore(); texte('QUI POSSÈDE',L/2,235,120,'Anton','#fff',a*sortie((f-4)/8));
+      const k=sortie((f-16)/7); texte(V.nom+' ?',L/2,450,230,'Anton',OR,a*k,L-70,1.35-0.35*k); }
+    // 2. la fiche
+    if(f>=S2+36&&f<S3+14){ const a=sortie((f-S2-36)/12)*(1-sortie((f-S3)/12)), y=1320+90*(1-sortie((f-S2-36)/14)); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle='rgba(11,26,51,.95)'; rr(90,y,900,380,40); ctx.fill(); ctx.strokeStyle=OR; ctx.lineWidth=4; ctx.stroke(); ctx.restore();
+      texte(V.nom,L/2,y+150,130,'Anton','#fff',a,820); texte(nb(V.pop)+' habitants · '+V.dep,L/2,y+225,42,'Poppins','#C9D6E6',a); pastille('★ '+V.rarete,L/2,y+308,40,OR,NUIT,a); }
+    // 3. la révélation
+    if(f>=S3+8&&f<S4+10){ const a=sortie((f-S3-8)/10)*(1-sortie((f-S4+4)/12)); ctx.save(); ctx.globalAlpha=a; voile(700); voile(520,true); ctx.restore();
+      texte(V.clan?'ELLE EST TENUE PAR LE CLAN':'ELLE EST TENUE PAR',L/2,220,74,'Anton',OR,a,L-80); const k=sortie((f-S3-18)/8);
+      texte(V.clan||'UN JOUEUR SANS CLAN',L/2,410,190,'Anton','#fff',a*k,L-80,1.25-0.25*k);
+      texte('depuis '+V.jours+(V.jours>1?' jours':' jour'),L/2,1640,58,'Poppins','#fff',a*sortie((f-S3-34)/10)); texte('Son propriétaire en tient '+nb(V.autour)+' autres autour',L/2,1720,44,'Poppins','#C9D6E6',a*sortie((f-S3-44)/10)); }
+    // 4. la reprise
+    if(f>=S4+6){ const a=sortie((f-S4-6)/10); ctx.save(); ctx.globalAlpha=a; voile(560); voile(620,true); ctx.restore();
+      if(!pris){ const k=sortie((f-S4-10)/8); texte('REPRENDS-LA.',L/2,330,210,'Anton','#fff',a*k,L-70,1.3-0.3*k);
+        ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle=OR; ctx.lineWidth=16; ctx.lineCap='round'; ctx.shadowColor='rgba(0,0,0,.75)'; ctx.shadowBlur=14; ctx.setLineDash([34,30]); ctx.lineDashOffset=-f*5; for(const [ax,ay] of [[-80,700],[1160,820],[380,1620]]){ ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(p.x+(ax-p.x)*0.12,p.y+(ay-p.y)*0.12); ctx.stroke(); } ctx.restore(); }
+      const prog=Math.min(1,Math.pow(Math.max(0,(f-S4-18)/(PRISE-S4-18)),0.85)); const y=1470;
+      ctx.save(); ctx.globalAlpha=a; ctx.fillStyle='rgba(11,26,51,.95)'; rr(90,y,900,270,40); ctx.fill(); ctx.restore();
+      texte('SIÈGE DE '+V.nom,L/2,y+78,44,'Poppins','#fff',a,820); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle='rgba(255,255,255,.14)'; rr(150,y+112,780,46,23); ctx.fill(); ctx.fillStyle=OR; rr(150,y+112,Math.max(46,780*prog),46,23); ctx.fill(); ctx.restore();
+      texte(Math.round(prog*100)+' %',L/2,y+228,50,'Poppins',OR,a);
+      if(pris){ const k=sortie((f-PRISE)/7); const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,700); const fl=1-sortie((f-PRISE)/12); g.addColorStop(0,`rgba(255,255,255,${0.9*fl})`); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,L,H);
+        texte('CONQUISE !',L/2,340,230,'Anton',OR,k,L-70,1.4-0.4*k); } } }
+  // 5. la signature
+  if(f>=S5){ const k=f-S5; carte(f,{x:D.france[0],y:D.france[1],z:2.05,e:1000},{alpha:0.2}); const a=sortie(k/6), e=0.8+0.2*sortie(k/8);
+    ctx.save(); ctx.globalAlpha=a; ctx.translate(L/2,620); ctx.scale(e,e); ctx.fillStyle=OR; rr(-105,-105,210,210,46); ctx.fill(); ctx.fillStyle=NUIT; ctx.font='400 184px Anton'; ctx.textAlign='center'; ctx.fillText('T',0,70); ctx.restore();
+    texte('TERRAFRONT',L/2,890,132,'Anton','#fff',sortie((k-4)/8)); texte('40 000 vraies communes.',L/2,1050,56,'Poppins','#fff',sortie((k-18)/10)); texte('La tienne t’attend.',L/2,1126,56,'Poppins','#fff',sortie((k-24)/10));
+    pastille('terrafront.fr · gratuit',L/2,1280,48,OR,NUIT,sortie((k-36)/10)); } }
+window.image=(f)=>{ dessiner(f); return c.toDataURL('image/jpeg',0.92); };
+(async()=>{ D=await (await fetch('donnees1.json')).json(); V=D.villes[Number(new URLSearchParams(location.search).get('i')||0)];
+  BB=D.geo.map(g=>{ let a=1e9,b=1e9,c2=-1e9,d=-1e9; for(const r of g) for(let i=0;i<r.length;i+=2){ if(r[i]<a)a=r[i]; if(r[i]>c2)c2=r[i]; if(r[i+1]<b)b=r[i+1]; if(r[i+1]>d)d=r[i+1]; } return [a,b,c2,d]; });
+  await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Poppins'); window.PRET=D.geo.length; })();
+</script></body></html>

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '285e45592a44';
+const VERSION_JEU = 'e866d3d5704f';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -61,6 +61,14 @@ const ESPAGNE = ESPAGNE_OUVERTE || (() => {
     return sessionStorage.getItem('tf-espagne-test') === '1';
   } catch(e){ return /[?&]espagne=test\b/.test(location.search); }
 })();
+// patch576 : saison 4 — Italie, Allemagne, Pays-Bas, Portugal : SAISON4_OUVERTE le jour de l'ouverture, ?saison4=test pour essayer.
+const SAISON4_OUVERTE = false;
+const SAISON4 = SAISON4_OUVERTE || (() => {
+  try {
+    if(/[?&]saison4=test\b/.test(location.search)) sessionStorage.setItem('tf-saison4-test', '1');
+    return sessionStorage.getItem('tf-saison4-test') === '1';
+  } catch(e){ return /[?&]saison4=test\b/.test(location.search); }
+})();
 const SUISSE = SUISSE_OUVERTE || BELGIQUE || LUXEMBOURG || ESPAGNE || (() => {
   try {
     if(/[?&]suisse=test\b/.test(location.search)) sessionStorage.setItem('tf-suisse-test', '1');
@@ -87,14 +95,28 @@ const PROVINCES_ES = {"E01":"Alava","E02":"Albacete","E03":"Alicante","E04":"Alm
 const PROV_ES_RE = /^E(0[1-9]|[1-4][0-9]|5[0-2])$/;
 const estProvinceEs = (dep) => PROV_ES_RE.test(String(dep || ''));
 const estMicroEtat = (dep) => dep === 'AND' || dep === 'MCO';
-// patch462 : un « département » hors de France (canton suisse, province belge ; patch467 : canton luxembourgeois ; patch541 : Espagne, Andorre, Monaco)
-const estEtrangerDep = (dep) => estCanton(dep) || estProvinceBe(dep) || estCantonLu(dep) || estProvinceEs(dep) || estMicroEtat(dep);
+// patch576 : les « départements » de la saison 4 (provinces italiennes, régions allemandes, provinces néerlandaises, districts portugais)
+const S4_DEPS = {"ITO":"Turin","IVC":"Vercelli","INO":"Novare","ICN":"Cuneo","IAT":"Asti","IAL":"Alexandrie","IAO":"Aoste","IIM":"Imperia","ISV":"Savone","IGE":"Gênes","ISP":"La Spezia","IVA":"Varese","ICO":"Côme","ISO":"Sondrio","IMI":"Milan","IBG":"Bergame","IBS":"Brescia","IPV":"Pavie","ICR":"Crémone","IMN":"Mantoue","IBZ":"Bolzano","ITN":"Trente","IVR":"Vérone","IVI":"Vicence","IBL":"Belluno","ITV":"Trévise","IVE":"Venise","IPD":"Padoue","IRO":"Rovigo","IUD":"Udine","IGO":"Gorizia","ITS":"Trieste","IPC":"Plaisance","IPR":"Parme","IRE":"Reggio d'Émilie","IMO":"Modène","IBO":"Bologne","IFE":"Ferrare","IRA":"Ravenne","IFC":"Forlì-Cesena","IPU":"Pesaro et Urbino","IAN":"Ancône","IMC":"Macerata","IAP":"Ascoli Piceno","IMS":"Massa-Carrara","ILU":"Lucques","IPT":"Pistoia","IFI":"Florence","ILI":"Livourne","IPI":"Pise","IAR":"Arezzo","ISI":"Sienne","IGR":"Grosseto","IPG":"Pérouse","ITR":"Terni","IVT":"Viterbe","IRI":"Rieti","IRM":"Rome","ILT":"Latina","IFR":"Frosinone","ICE":"Caserte","IBN":"Bénévent","INA":"Naples","IAV":"Avellino","ISA":"Salerne","IAQ":"L'Aquila","ITE":"Teramo","IPE":"Pescara","ICH":"Chieti","ICB":"Campobasso","IFG":"Foggia","IBA":"Bari","ITA":"Tarente","IBR":"Brindisi","ILE":"Lecce","IPZ":"Potenza","IMT":"Matera","ICS":"Cosenza","ICZ":"Catanzaro","IRC":"Reggio de Calabre","ITP":"Trapani","IPA":"Palerme","IME":"Messine","IAG":"Agrigente","ICL":"Caltanissetta","IEN":"Enna","ICT":"Catane","IRG":"Raguse","ISR":"Syracuse","IPN":"Pordenone","IIS":"Isernia","IBI":"Biella","ILC":"Lecco","ILO":"Lodi","IRN":"Rimini","IPO":"Prato","IKR":"Crotone","IVV":"Vibo Valentia","IVB":"Verbano-Cusio-Ossola","IMB":"Monza et Brianza","IFM":"Fermo","IBT":"Barletta-Andria-Trani","ISS":"Sassari","IOT":"Gallura","INU":"Nuoro","IOR":"Oristano","IOG":"Ogliastra","IVS":"Medio Campidano","ICA":"Cagliari","ICI":"Sulcis Iglesiente","D11":"Stuttgart","D12":"Karlsruhe","D13":"Fribourg-en-Brisgau","D14":"Tübingen","D21":"Haute-Bavière","D22":"Basse-Bavière","D23":"Haut-Palatinat","D24":"Haute-Franconie","D25":"Moyenne-Franconie","D26":"Basse-Franconie","D27":"Souabe","D40":"Brandebourg et Berlin","D71":"Darmstadt","D72":"Giessen","D73":"Cassel","D80":"Mecklembourg-Poméranie-Occidentale","D91":"Brunswick","D92":"Hanovre","D93":"Lunebourg et Brême","D94":"Weser-Ems","DA1":"Düsseldorf","DA2":"Cologne","DA3":"Münster","DA4":"Detmold","DA5":"Arnsberg","DB1":"Coblence","DB2":"Trèves","DB3":"Hesse-rhénane-Palatinat","DC0":"Sarre","DD2":"Dresde","DD4":"Chemnitz","DD5":"Leipzig","DE0":"Saxe-Anhalt","DF0":"Schleswig-Holstein et Hambourg","DG0":"Thuringe","NGR":"Groningue","NFR":"Frise","NDR":"Drenthe","NOV":"Overijssel","NFL":"Flevoland","NGE":"Gueldre","NUT":"Utrecht","NNH":"Hollande-Septentrionale","NZH":"Hollande-Méridionale","NZE":"Zélande","NNB":"Brabant-Septentrional","NLI":"Limbourg néerlandais","P01":"Aveiro","P02":"Beja","P03":"Braga","P04":"Bragance","P05":"Castelo Branco","P06":"Coimbra","P07":"Évora","P08":"Faro","P09":"Guarda","P10":"Leiria","P11":"Lisbonne","P12":"Portalegre","P13":"Porto","P14":"Santarém","P15":"Setúbal","P16":"Viana do Castelo","P17":"Vila Real","P18":"Viseu","P20":"Açores","P30":"Madère"};
+const S4_LETTRE = { I: 'IT', D: 'DE', N: 'NL', P: 'PT' };
+const S4_INFOS = {
+  IT: { nom: 'Italie', de: 'd’Italie', dans: 'en Italie', mot: 'province', adj: 'italiennes', rang: 'Rang ital.', emoji: '🇮🇹', tous: 'Toutes les provinces' },
+  DE: { nom: 'Allemagne', de: 'd’Allemagne', dans: 'en Allemagne', mot: 'région', adj: 'allemandes', rang: 'Rang all.', emoji: '🇩🇪', tous: 'Toutes les régions' },
+  NL: { nom: 'Pays-Bas', de: 'des Pays-Bas', dans: 'aux Pays-Bas', mot: 'province', adj: 'néerlandaises', rang: 'Rang néerl.', emoji: '🇳🇱', tous: 'Toutes les provinces' },
+  PT: { nom: 'Portugal', de: 'du Portugal', dans: 'au Portugal', mot: 'district', adj: 'portugaises', rang: 'Rang port.', emoji: '🇵🇹', tous: 'Tous les districts' } };
+const S4_ORDRE = ['IT', 'DE', 'NL', 'PT'];
+const S4_REGION_COURT = { 'Mecklembourg-Poméranie-Occidentale': 'Mecklembourg', 'Rhénanie-du-Nord-Westphalie': 'Rhénanie-du-Nord', 'Lisbonne et vallée du Tage': 'Lisbonne', 'Frioul-Vénétie julienne': 'Frioul', 'Trentin-Haut-Adige': 'Trentin' };   // sur la carte
+// le pays d'un « département » de la saison 4, ou null
+const s4PaysDep = (dep) => { dep = String(dep || ''); return Object.prototype.hasOwnProperty.call(S4_DEPS, dep) ? S4_LETTRE[dep[0]] : null; };
+const estDepS4 = (dep) => !!s4PaysDep(dep);
+// patch462 : un « département » hors de France (canton suisse, province belge ; patch467 : canton luxembourgeois ; patch541 : Espagne, Andorre, Monaco ; patch576 : saison 4)
+const estEtrangerDep = (dep) => estCanton(dep) || estProvinceBe(dep) || estCantonLu(dep) || estProvinceEs(dep) || estMicroEtat(dep) || estDepS4(dep);
 // la zone dessinée sur la carte de France (outre-mer à part, dans son encart)
-const estZoneCarte = (dep) => METRO_DEPT_RE.test(dep) || (SUISSE && estCanton(dep)) || (BELGIQUE && estProvinceBe(dep)) || (LUXEMBOURG && estCantonLu(dep)) || (ESPAGNE && (estProvinceEs(dep) || estMicroEtat(dep)));
+const estZoneCarte = (dep) => METRO_DEPT_RE.test(dep) || (SUISSE && estCanton(dep)) || (BELGIQUE && estProvinceBe(dep)) || (LUXEMBOURG && estCantonLu(dep)) || (ESPAGNE && (estProvinceEs(dep) || estMicroEtat(dep))) || (SAISON4 && estDepS4(dep));
 if(SUISSE) Object.assign(DEPT_NAMES, CANTONS);
 if(BELGIQUE) Object.assign(DEPT_NAMES, PROVINCES_BE);   // patch462
 if(LUXEMBOURG) Object.assign(DEPT_NAMES, CANTONS_LU);   // patch467
 if(ESPAGNE) Object.assign(DEPT_NAMES, PROVINCES_ES);   // patch541
+if(SAISON4) Object.assign(DEPT_NAMES, S4_DEPS);   // patch576
 // patch219 : l'outre-mer — un set à part (rareté propre, numéros « / 129 »), qui ne se
 // mélange ni aux compteurs ni à la carte de la métropole. 97x = DOM ; 98x = Pacifique (plus tard).
 // Le code INSEE suffit à reconnaître une carte : 97xxx / 98xxx, jamais en métropole.
@@ -1353,31 +1375,37 @@ function loadOutline(){
 let FOND_S3 = null;
 async function chargerFondSuisse(){
   try {
+    // patch576 : tous les fichiers du fond partent en même temps (avant : un pays après l'autre, quatre allers-retours)
     const lire = (f) => fetch('data/' + f + (['voisins.json', 'espagne-terre.json', 'espagne-frontiere.json'].includes(f) ? '?v=2' : '?v=1'), { cache: 'force-cache' })   /* patch547 */.then(r => { if(!r.ok) throw new Error(f); return r.json(); });
-    const [terre, frontiere, lacs, voisins] = await Promise.all(
-      ['suisse-terre.json', 'suisse-frontiere.json', 'lacs-suisse.json', 'voisins.json'].map(lire));
+    const lot = (voulu, fichiers) => voulu ? Promise.all(fichiers.map(lire)).catch(() => null) : Promise.resolve(null);
+    const [base, be, lu, es, s4] = await Promise.all([
+      Promise.all(['suisse-terre.json', 'suisse-frontiere.json', 'lacs-suisse.json', 'voisins.json'].map(lire)),
+      lot(BELGIQUE, ['belgique-terre.json', 'belgique-frontiere.json']),   // patch462
+      lot(LUXEMBOURG, ['luxembourg-terre.json', 'luxembourg-frontiere.json']),   // patch467
+      lot(ESPAGNE, ['espagne-terre.json', 'espagne-frontiere.json', 'micro-etats-terre.json']),   // patch541
+      lot(SAISON4, ['s4-terre.json', 's4-frontiere.json', 'voisins-s4.json'])]);
+    const [terre, frontiere, lacs, voisins] = base;
     FOND_S3 = { terre, frontiere, lacs, voisins, chemins: null };
-    if(BELGIQUE){   // patch462
-      try {
-        const [bt, bf] = await Promise.all(['belgique-terre.json', 'belgique-frontiere.json'].map(lire));
-        FOND_S3.terre = terre.concat(bt); FOND_S3.frontiere = frontiere.concat(bf);
-        FOND_S3.voisins = voisins.filter(v => v.nom !== 'BELGIQUE');
-      } catch(e){}
+    if(be){
+      FOND_S3.terre = FOND_S3.terre.concat(be[0]); FOND_S3.frontiere = FOND_S3.frontiere.concat(be[1]);
+      FOND_S3.voisins = FOND_S3.voisins.filter(v => v.nom !== 'BELGIQUE');
     }
-    if(LUXEMBOURG){   // patch467
-      try {
-        const [lt, lf] = await Promise.all(['luxembourg-terre.json', 'luxembourg-frontiere.json'].map(lire));
-        FOND_S3.terre = FOND_S3.terre.concat(lt); FOND_S3.frontiere = FOND_S3.frontiere.concat(lf);
-        FOND_S3.voisins = FOND_S3.voisins.filter(v => v.nom !== 'LUX.');
-      } catch(e){}
+    if(lu){
+      FOND_S3.terre = FOND_S3.terre.concat(lu[0]); FOND_S3.frontiere = FOND_S3.frontiere.concat(lu[1]);
+      FOND_S3.voisins = FOND_S3.voisins.filter(v => v.nom !== 'LUX.');
     }
-    if(ESPAGNE){   // patch541
-      try {
-        const [et, ef, mt] = await Promise.all(['espagne-terre.json', 'espagne-frontiere.json', 'micro-etats-terre.json'].map(lire));
-        FOND_S3.terreEs = et.concat(mt);
-        FOND_S3.terre = FOND_S3.terre.concat(et, mt); FOND_S3.frontiere = FOND_S3.frontiere.concat(ef, mt);
-        FOND_S3.voisins = FOND_S3.voisins.filter(v => !['ESPAGNE', 'ANDORRE', 'MONACO'].includes(v.nom));
-      } catch(e){}
+    if(es){
+      const [et, ef, mt] = es;
+      FOND_S3.terreEs = et.concat(mt);
+      FOND_S3.terre = FOND_S3.terre.concat(et, mt); FOND_S3.frontiere = FOND_S3.frontiere.concat(ef, mt);
+      FOND_S3.voisins = FOND_S3.voisins.filter(v => !['ESPAGNE', 'ANDORRE', 'MONACO'].includes(v.nom));
+    }
+    if(s4){   // patch576 : les quatre pays, et des voisins redessinés sur un cadre plus large
+      const [st, sf, sv] = s4;
+      FOND_S3.terreS4 = st;
+      FOND_S3.terreEs = (FOND_S3.terreEs || []).concat(st);
+      FOND_S3.terre = FOND_S3.terre.concat(st); FOND_S3.frontiere = FOND_S3.frontiere.concat(sf);
+      FOND_S3.voisins = sv;
     }
   } catch(e){ FOND_S3 = null; }
 }
@@ -1448,6 +1476,25 @@ function computeMapBounds(){
   const lonSpanCorrected = (lonMax - lonMin) * Math.cos(meanLat * Math.PI / 180);
   const latSpan = latMax - latMin;
   const ratio = lonSpanCorrected / latSpan;
+  // patch576 : avec les quatre pays, la carte couvre bien plus de terrain. Sans correction, on passerait aux contours
+  // des communes en voyant plus que la France entière (plus de 300 fichiers de contours demandés d'un coup).
+  // On mesure de combien l'échelle à l'écran a rétréci par rapport à la carte d'avant, et les seuils de zoom suivent :
+  // les communes apparaissent à la même distance qu'aujourd'hui.
+  window.__echelleS4 = 1;
+  if(FOND_S3 && FOND_S3.terreS4){
+    let a = 180, b = -180, c = 90, d = -90;
+    const sans = new Set(FOND_S3.terreS4);
+    for(const ring of FRANCE_OUTLINE.concat(FOND_S3.terre.filter(r => !sans.has(r)))) for(const [lon, lat] of ring){ if(lon < a) a = lon; if(lon > b) b = lon; if(lat < c) c = lat; if(lat > d) d = lat; }
+    if(b > a && d > c){
+      // pixels par degré quand la carte tient entière dans son cadre (même calcul que sizeMapWrap)
+      const pxDeg = (large, haut) => Math.min(Math.min(window.innerWidth || 390, 1200) / large, (window.innerHeight || 800) * 0.78 / haut);
+      const avant = pxDeg((b - a) * (1 + 2 * pad) * Math.cos((c + d) / 2 * Math.PI / 180), (d - c) * (1 + 2 * pad));
+      window.__echelleS4 = Math.max(1, avant / pxDeg(lonSpanCorrected, latSpan));
+    }
+  }
+  const eS4 = window.__echelleS4;
+  SEUIL_CONTOURS = SEUIL_CONTOURS_BASE * eS4;
+  ZOOM_MINI.commun = 2.6 * eS4; ZOOM_MINI.peucommun = 1.8 * eS4;
   window.__mapAspectRatio = ratio;
   MAP_W = 1000;
   MAP_H = Math.round(1000 / ratio);
@@ -2356,7 +2403,9 @@ document.getElementById('classement').addEventListener('click', (e) => {
 // ---------- Contours reels des communes ----------
 // Fichiers statiques (dossier contours/), charges par departement seulement en zoomant.
 // Ils viennent de GitHub, pas de Supabase : ils ne consomment rien du quota.
-const SEUIL_CONTOURS = 2.2;       // en dessous, on garde l'affichage simplifie
+const SEUIL_CONTOURS_BASE = 2.2;  // en dessous, on garde l'affichage simplifie
+let SEUIL_CONTOURS = SEUIL_CONTOURS_BASE;   // patch576 : grandit avec la carte (computeMapBounds)
+const zoomRel = () => mapZoom / (window.__echelleS4 || 1);   // le zoom ramené à l'échelle de la carte d'avant
 const CONTOURS = new Map();        // departement -> { communes } ou 'charge' / 'erreur'
 let contoursEnCours = 0;
 
@@ -2446,18 +2495,15 @@ async function chargerDepartements(){
     const rep = await fetch('contours-departements.json', { cache: 'force-cache' });
     if(!rep.ok) throw new Error('introuvable');
     const deps = await rep.json();
-    if(SUISSE){   // patch331
-      try { Object.assign(deps, await (await fetch('data/contours-cantons.json?v=2', { cache: 'force-cache' })).json()); } catch(e){}
-    }
-    if(BELGIQUE){   // patch462 : les provinces
-      try { Object.assign(deps, await (await fetch('data/contours-provinces-be.json?v=2', { cache: 'force-cache' })).json()); } catch(e){}
-    }
-    if(LUXEMBOURG){   // patch467 : les cantons luxembourgeois
-      try { Object.assign(deps, await (await fetch('data/contours-cantons-lu.json?v=1', { cache: 'force-cache' })).json()); } catch(e){}
-    }
-    if(ESPAGNE){   // patch541 : les provinces espagnoles, l'Andorre et Monaco
-      try { Object.assign(deps, await (await fetch('data/contours-provinces-es.json?v=2', { cache: 'force-cache' })).json()); } catch(e){}
-    }
+    // patch576 : les fichiers des pays partent en même temps (avant : l'un après l'autre)
+    const plus = await Promise.all([
+      SUISSE ? 'data/contours-cantons.json?v=2' : null,           // patch331
+      BELGIQUE ? 'data/contours-provinces-be.json?v=2' : null,    // patch462
+      LUXEMBOURG ? 'data/contours-cantons-lu.json?v=1' : null,    // patch467
+      ESPAGNE ? 'data/contours-provinces-es.json?v=2' : null,     // patch541
+      SAISON4 ? 'data/contours-s4.json?v=1' : null,               // patch576
+    ].map(f => f ? fetch(f, { cache: 'force-cache' }).then(r => r.json()).catch(() => null) : null));
+    for(const d of plus) if(d) Object.assign(deps, d);
     CONTOURS_DEPTS = deps;
   } catch(e){
     CONTOURS_DEPTS = 'erreur';
@@ -3659,6 +3705,8 @@ if(SUISSE) for(const c in CANTONS) DEP_REGION[c] = 'Suisse';   // patch330
 if(BELGIQUE) for(const c in PROVINCES_BE) DEP_REGION[c] = 'Belgique';   // patch462
 if(LUXEMBOURG) for(const c in CANTONS_LU) DEP_REGION[c] = 'Luxembourg';   // patch467
 if(ESPAGNE) Object.assign(DEP_REGION, {"AND":"Andorre","E01":"Pays basque","E02":"Castille-La Manche","E03":"Communauté valencienne","E04":"Andalousie","E05":"Castille-et-León","E06":"Estrémadure","E07":"Îles Baléares","E08":"Catalogne","E09":"Castille-et-León","E10":"Estrémadure","E11":"Andalousie","E12":"Communauté valencienne","E13":"Castille-La Manche","E14":"Andalousie","E15":"Galice","E16":"Castille-La Manche","E17":"Catalogne","E18":"Andalousie","E19":"Castille-La Manche","E20":"Pays basque","E21":"Andalousie","E22":"Aragon","E23":"Andalousie","E24":"Castille-et-León","E25":"Catalogne","E26":"La Rioja","E27":"Galice","E28":"Communauté de Madrid","E29":"Andalousie","E30":"Région de Murcie","E31":"Navarre","E32":"Galice","E33":"Asturies","E34":"Castille-et-León","E35":"Canaries","E36":"Galice","E37":"Castille-et-León","E38":"Canaries","E39":"Cantabrie","E40":"Castille-et-León","E41":"Andalousie","E42":"Castille-et-León","E43":"Catalogne","E44":"Aragon","E45":"Castille-La Manche","E46":"Communauté valencienne","E47":"Castille-et-León","E48":"Pays basque","E49":"Castille-et-León","E50":"Aragon","E51":"Ceuta","E52":"Melilla","MCO":"Monaco"});   // patch541 : communautés autonomes
+const S4_REGIONS = {"ITO":"Piémont","IVC":"Piémont","INO":"Piémont","ICN":"Piémont","IAT":"Piémont","IAL":"Piémont","IAO":"Vallée d'Aoste","IIM":"Ligurie","ISV":"Ligurie","IGE":"Ligurie","ISP":"Ligurie","IVA":"Lombardie","ICO":"Lombardie","ISO":"Lombardie","IMI":"Lombardie","IBG":"Lombardie","IBS":"Lombardie","IPV":"Lombardie","ICR":"Lombardie","IMN":"Lombardie","IBZ":"Trentin-Haut-Adige","ITN":"Trentin-Haut-Adige","IVR":"Vénétie","IVI":"Vénétie","IBL":"Vénétie","ITV":"Vénétie","IVE":"Vénétie","IPD":"Vénétie","IRO":"Vénétie","IUD":"Frioul-Vénétie julienne","IGO":"Frioul-Vénétie julienne","ITS":"Frioul-Vénétie julienne","IPC":"Émilie-Romagne","IPR":"Émilie-Romagne","IRE":"Émilie-Romagne","IMO":"Émilie-Romagne","IBO":"Émilie-Romagne","IFE":"Émilie-Romagne","IRA":"Émilie-Romagne","IFC":"Émilie-Romagne","IPU":"Marches","IAN":"Marches","IMC":"Marches","IAP":"Marches","IMS":"Toscane","ILU":"Toscane","IPT":"Toscane","IFI":"Toscane","ILI":"Toscane","IPI":"Toscane","IAR":"Toscane","ISI":"Toscane","IGR":"Toscane","IPG":"Ombrie","ITR":"Ombrie","IVT":"Latium","IRI":"Latium","IRM":"Latium","ILT":"Latium","IFR":"Latium","ICE":"Campanie","IBN":"Campanie","INA":"Campanie","IAV":"Campanie","ISA":"Campanie","IAQ":"Abruzzes","ITE":"Abruzzes","IPE":"Abruzzes","ICH":"Abruzzes","ICB":"Molise","IFG":"Pouilles","IBA":"Pouilles","ITA":"Pouilles","IBR":"Pouilles","ILE":"Pouilles","IPZ":"Basilicate","IMT":"Basilicate","ICS":"Calabre","ICZ":"Calabre","IRC":"Calabre","ITP":"Sicile","IPA":"Sicile","IME":"Sicile","IAG":"Sicile","ICL":"Sicile","IEN":"Sicile","ICT":"Sicile","IRG":"Sicile","ISR":"Sicile","IPN":"Frioul-Vénétie julienne","IIS":"Molise","IBI":"Piémont","ILC":"Lombardie","ILO":"Lombardie","IRN":"Émilie-Romagne","IPO":"Toscane","IKR":"Calabre","IVV":"Calabre","IVB":"Piémont","IMB":"Lombardie","IFM":"Marches","IBT":"Pouilles","ISS":"Sardaigne","IOT":"Sardaigne","INU":"Sardaigne","IOR":"Sardaigne","IOG":"Sardaigne","IVS":"Sardaigne","ICA":"Sardaigne","ICI":"Sardaigne","DF0":"Schleswig-Holstein","D91":"Basse-Saxe","D92":"Basse-Saxe","D93":"Basse-Saxe","D94":"Basse-Saxe","DA1":"Rhénanie-du-Nord-Westphalie","DA2":"Rhénanie-du-Nord-Westphalie","DA3":"Rhénanie-du-Nord-Westphalie","DA4":"Rhénanie-du-Nord-Westphalie","DA5":"Rhénanie-du-Nord-Westphalie","D71":"Hesse","D72":"Hesse","D73":"Hesse","DB1":"Rhénanie-Palatinat","DB2":"Rhénanie-Palatinat","DB3":"Rhénanie-Palatinat","D11":"Bade-Wurtemberg","D12":"Bade-Wurtemberg","D13":"Bade-Wurtemberg","D14":"Bade-Wurtemberg","D21":"Bavière","D22":"Bavière","D23":"Bavière","D24":"Bavière","D25":"Bavière","D26":"Bavière","D27":"Bavière","DC0":"Sarre","D40":"Brandebourg","D80":"Mecklembourg-Poméranie-Occidentale","DD4":"Saxe","DD2":"Saxe","DD5":"Saxe","DE0":"Saxe-Anhalt","DG0":"Thuringe","NGR":"Pays-Bas du Nord","NFL":"Pays-Bas de l'Est","NFR":"Pays-Bas du Nord","NDR":"Pays-Bas du Nord","NOV":"Pays-Bas de l'Est","NGE":"Pays-Bas de l'Est","NUT":"Pays-Bas de l'Ouest","NNH":"Pays-Bas de l'Ouest","NZH":"Pays-Bas de l'Ouest","NZE":"Pays-Bas de l'Ouest","NNB":"Pays-Bas du Sud","NLI":"Pays-Bas du Sud","P01":"Centre du Portugal","P02":"Alentejo","P03":"Nord du Portugal","P04":"Nord du Portugal","P05":"Centre du Portugal","P06":"Centre du Portugal","P07":"Alentejo","P08":"Algarve","P09":"Centre du Portugal","P10":"Centre du Portugal","P11":"Lisbonne et vallée du Tage","P12":"Alentejo","P13":"Nord du Portugal","P14":"Lisbonne et vallée du Tage","P15":"Lisbonne et vallée du Tage","P16":"Nord du Portugal","P17":"Nord du Portugal","P18":"Centre du Portugal","P30":"Madère","P20":"Açores"};   // patch576
+if(SAISON4) Object.assign(DEP_REGION, S4_REGIONS);
 
 const CLE_CALQUES = 'terrafront-calques';
 const CALQUES = (() => {
@@ -3722,7 +3770,7 @@ function construireFrontieres(){
   const etiquettes = [];
   for(const [nom, r] of parRegion){
     const p = project(r.lat / r.n, r.lon / r.n);
-    etiquettes.push({ nom: nom.toUpperCase(), x: p.x * MAP_W, y: p.y * MAP_H, poids: r.n });
+    etiquettes.push({ nom: (S4_REGION_COURT[nom] || nom).toUpperCase(), x: p.x * MAP_W, y: p.y * MAP_H, poids: r.n });   // patch576
   }
   // en cas de chevauchement, la plus grande region garde son nom
   etiquettes.sort((a, b) => b.poids - a.poids);
@@ -3758,7 +3806,7 @@ function dessinerNomsRegions(ctx){
   if(!CALQUES.noms) return;
   const f = CV.frontieres;
   if(!f) return;
-  const opacite = mapZoom <= 1.6 ? 1 : mapZoom >= 2.6 ? 0 : (2.6 - mapZoom) / 1;
+  const opacite = zoomRel() <= 1.6 ? 1 : zoomRel() >= 2.6 ? 0 : (2.6 - zoomRel()) / 1;   // patch576
   if(opacite <= 0.02) return;
   const ech = echelleCarte() * mapZoom * CV.dpr;
   // la carte fait 330 px de large sur telephone et 900 sur ordinateur : une
@@ -3915,6 +3963,9 @@ if(BELGIQUE) 'VAN:67,VBR:63,WBR:27,VWV:62,VOV:55,WHT:69,WLG:84,VLI:38,WLX:43,WNA
   .split(',').forEach(x => { const [d, n] = x.split(':'); COMMUNES_PAR_DEPT[d] = Number(n); });
 // patch467 : les cantons luxembourgeois (ACT)
 if(LUXEMBOURG) 'LCA:9,LCL:5,LDI:10,LEC:7,LES:14,LGR:8,LLU:11,LME:10,LRE:9,LRM:7,LVI:3,LWI:7'
+  .split(',').forEach(x => { const [d, n] = x.split(':'); COMMUNES_PAR_DEPT[d] = Number(n); });
+// patch576 : les « départements » de la saison 4
+if(SAISON4) 'D11:343,D12:210,D13:294,D14:254,D21:500,D22:258,D23:226,D24:214,D25:210,D26:308,D27:340,D40:414,D71:184,D72:101,D73:136,D80:724,D91:163,D92:200,D93:331,D94:247,DA1:66,DA2:99,DA3:78,DA4:70,DA5:83,DB1:1111,DB2:554,DB3:635,DC0:52,DD2:175,DD4:182,DD5:61,DE0:218,DF0:1105,DG0:605,IAG:43,IAL:187,IAN:47,IAO:74,IAP:33,IAQ:108,IAR:36,IAT:117,IAV:118,IBA:41,IBG:243,IBI:74,IBL:60,IBN:78,IBO:55,IBR:20,IBS:205,IBT:10,IBZ:116,ICA:70,ICB:84,ICE:104,ICH:104,ICI:24,ICL:22,ICN:247,ICO:147,ICR:113,ICS:150,ICT:58,ICZ:80,IEN:20,IFC:30,IFE:21,IFG:61,IFI:41,IFM:40,IFR:91,IGE:67,IGO:25,IGR:28,IIM:66,IIS:52,IKR:27,ILC:84,ILE:96,ILI:19,ILO:60,ILT:33,ILU:33,IMB:55,IMC:55,IME:108,IMI:133,IMN:64,IMO:47,IMS:17,IMT:31,INA:92,INO:87,INU:53,IOG:23,IOR:87,IOT:26,IPA:82,IPC:46,IPD:101,IPE:46,IPG:59,IPI:37,IPN:50,IPO:7,IPR:44,IPT:20,IPU:50,IPV:185,IPZ:100,IRA:18,IRC:97,IRE:42,IRG:12,IRI:73,IRM:121,IRN:27,IRO:50,ISA:158,ISI:35,ISO:77,ISP:32,ISR:21,ISS:66,ISV:69,ITA:29,ITE:47,ITN:166,ITO:312,ITP:25,ITR:33,ITS:6,ITV:94,IUD:134,IVA:136,IVB:74,IVC:82,IVE:44,IVI:113,IVR:98,IVS:28,IVT:60,IVV:50,NDR:12,NFL:6,NFR:18,NGE:51,NGR:10,NLI:31,NNB:56,NNH:44,NOV:25,NUT:26,NZE:13,NZH:50,P01:19,P02:14,P03:14,P04:12,P05:11,P06:17,P07:14,P08:16,P09:14,P10:16,P11:16,P12:15,P13:18,P14:21,P15:13,P16:10,P17:14,P18:24,P20:19,P30:11'
   .split(',').forEach(x => { const [d, n] = x.split(':'); COMMUNES_PAR_DEPT[d] = Number(n); });
 // patch541 : les provinces espagnoles (INE 2026), l'Andorre, Monaco
 if(ESPAGNE) 'AND:7,E01:51,E02:87,E03:141,E04:103,E05:248,E06:165,E07:67,E08:311,E09:371,E10:223,E11:45,E12:135,E13:102,E14:77,E15:93,E16:238,E17:221,E18:174,E19:288,E20:88,E21:80,E22:202,E23:97,E24:211,E25:231,E26:174,E27:67,E28:179,E29:103,E30:45,E31:272,E32:92,E33:78,E34:191,E35:34,E36:61,E37:362,E38:54,E39:102,E40:209,E41:106,E42:183,E43:184,E44:236,E45:204,E46:266,E47:225,E48:113,E49:248,E50:293,E51:1,E52:1,MCO:1'
@@ -4328,7 +4379,7 @@ function ouvrirPanneau(code, xCss, yCss){
     }
   }
   if(c.pop != null) lignes.push(['Population', nbFr(c.pop)]);
-  if(mienne && c.rank) lignes.push([estOutremerCode(code) ? 'Rang outre-mer' : estSuisseCode(code) ? 'Rang en Suisse' : estBelgeCode(code) ? 'Rang en Belgique' : estLuxCode(code) ? 'Rang au Luxembourg' : estIberCode(code) ? iberRang(code) : 'Rang national', nbFr(c.rank) + '<sup>e</sup>']);   // patch220
+  if(mienne && c.rank) lignes.push([estOutremerCode(code) ? 'Rang outre-mer' : estSuisseCode(code) ? 'Rang en Suisse' : estBelgeCode(code) ? 'Rang en Belgique' : estLuxCode(code) ? 'Rang au Luxembourg' : estIberCode(code) ? iberRang(code) : estS4Code(code) ? 'Rang ' + S4_INFOS[s4PaysCode(code)].dans : 'Rang national', nbFr(c.rank) + '<sup>e</sup>']);   // patch220
   lignes.push(['Propriétaire', mienne
     ? '<b>Toi</b>'
     : `<button class="pc-proprio" data-profil="${echapperHtml(c.joueurId)}">${echapperHtml(c.pseudo)}</button>`]);
@@ -6167,9 +6218,15 @@ function composerLot(){
 // qu'une pastille vide. Un seul emetteur, pour n'avoir qu'un endroit a
 // changer le jour ou son apparence bouge.
 // patch308 : le département d'une commune, depuis son code INSEE (3 chiffres en outre-mer)
+const S4_CODE_DEP_N = { IT: 3, DE: 3, NL: 4, PT: 2 };   // patch576 : chiffres du code officiel qui suffisent
+const S4_CODE_DEP = {"IT":{"001":"ITO","002":"IVC","003":"INO","004":"ICN","005":"IAT","006":"IAL","007":"IAO","008":"IIM","009":"ISV","010":"IGE","011":"ISP","012":"IVA","013":"ICO","014":"ISO","015":"IMI","016":"IBG","017":"IBS","018":"IPV","019":"ICR","020":"IMN","021":"IBZ","022":"ITN","023":"IVR","024":"IVI","025":"IBL","026":"ITV","027":"IVE","028":"IPD","029":"IRO","030":"IUD","031":"IGO","032":"ITS","033":"IPC","034":"IPR","035":"IRE","036":"IMO","037":"IBO","038":"IFE","039":"IRA","040":"IFC","041":"IPU","042":"IAN","043":"IMC","044":"IAP","045":"IMS","046":"ILU","047":"IPT","048":"IFI","049":"ILI","050":"IPI","051":"IAR","052":"ISI","053":"IGR","054":"IPG","055":"ITR","056":"IVT","057":"IRI","058":"IRM","059":"ILT","060":"IFR","061":"ICE","062":"IBN","063":"INA","064":"IAV","065":"ISA","066":"IAQ","067":"ITE","068":"IPE","069":"ICH","070":"ICB","071":"IFG","072":"IBA","073":"ITA","074":"IBR","075":"ILE","076":"IPZ","077":"IMT","078":"ICS","079":"ICZ","080":"IRC","081":"ITP","082":"IPA","083":"IME","084":"IAG","085":"ICL","086":"IEN","087":"ICT","088":"IRG","089":"ISR","093":"IPN","094":"IIS","096":"IBI","097":"ILC","098":"ILO","099":"IRN","100":"IPO","101":"IKR","102":"IVV","103":"IVB","108":"IMB","109":"IFM","110":"IBT","112":"ISS","113":"IOT","114":"INU","115":"IOR","116":"IOG","117":"IVS","118":"ICA","119":"ICI"},"DE":{"010":"DF0","020":"DF0","031":"D91","032":"D92","033":"D93","034":"D94","040":"D93","051":"DA1","053":"DA2","055":"DA3","057":"DA4","059":"DA5","064":"D71","065":"D72","066":"D73","071":"DB1","072":"DB2","073":"DB3","081":"D11","082":"D12","083":"D13","084":"D14","091":"D21","092":"D22","093":"D23","094":"D24","095":"D25","096":"D26","097":"D27","100":"DC0","110":"D40","120":"D40","130":"D80","145":"DD4","146":"DD2","147":"DD5","150":"DE0","160":"DG0"},"NL":{"0014":"NGR","0034":"NFL","0037":"NGR","0047":"NGR","0050":"NFL","0059":"NFR","0060":"NFR","0072":"NFR","0074":"NFR","0080":"NFR","0085":"NFR","0086":"NFR","0088":"NFR","0090":"NFR","0093":"NFR","0096":"NFR","0098":"NFR","0106":"NDR","0109":"NDR","0114":"NDR","0118":"NDR","0119":"NDR","0141":"NOV","0147":"NOV","0148":"NOV","0150":"NOV","0153":"NOV","0158":"NOV","0160":"NOV","0163":"NOV","0164":"NOV","0166":"NOV","0168":"NOV","0171":"NFL","0173":"NOV","0175":"NOV","0177":"NOV","0180":"NOV","0183":"NOV","0184":"NFL","0189":"NOV","0193":"NOV","0197":"NGE","0200":"NGE","0202":"NGE","0203":"NGE","0209":"NGE","0213":"NGE","0214":"NGE","0216":"NGE","0221":"NGE","0222":"NGE","0225":"NGE","0226":"NGE","0228":"NGE","0230":"NGE","0232":"NGE","0233":"NGE","0243":"NGE","0244":"NGE","0246":"NGE","0252":"NGE","0262":"NGE","0263":"NGE","0267":"NGE","0268":"NGE","0269":"NGE","0273":"NGE","0274":"NGE","0275":"NGE","0277":"NGE","0279":"NGE","0281":"NGE","0285":"NGE","0289":"NGE","0293":"NGE","0294":"NGE","0296":"NGE","0297":"NGE","0299":"NGE","0301":"NGE","0302":"NGE","0303":"NFL","0307":"NUT","0308":"NUT","0310":"NUT","0312":"NUT","0313":"NUT","0317":"NUT","0321":"NUT","0327":"NUT","0331":"NUT","0335":"NUT","0339":"NUT","0340":"NUT","0342":"NUT","0344":"NUT","0345":"NUT","0351":"NUT","0352":"NUT","0353":"NUT","0355":"NUT","0356":"NUT","0358":"NNH","0361":"NNH","0362":"NNH","0363":"NNH","0373":"NNH","0375":"NNH","0376":"NNH","0377":"NNH","0383":"NNH","0384":"NNH","0385":"NNH","0388":"NNH","0392":"NNH","0394":"NNH","0396":"NNH","0397":"NNH","0399":"NNH","0400":"NNH","0402":"NNH","0405":"NNH","0406":"NNH","0415":"NNH","0417":"NNH","0420":"NNH","0431":"NNH","0432":"NNH","0437":"NNH","0439":"NNH","0441":"NNH","0448":"NNH","0450":"NNH","0451":"NNH","0453":"NNH","0473":"NNH","0479":"NNH","0482":"NZH","0484":"NZH","0489":"NZH","0498":"NNH","0502":"NZH","0503":"NZH","0505":"NZH","0512":"NZH","0513":"NZH","0518":"NZH","0523":"NZH","0531":"NZH","0532":"NNH","0534":"NZH","0537":"NZH","0542":"NZH","0546":"NZH","0547":"NZH","0553":"NZH","0556":"NZH","0569":"NZH","0575":"NZH","0579":"NZH","0589":"NUT","0590":"NZH","0597":"NZH","0599":"NZH","0603":"NZH","0606":"NZH","0610":"NZH","0613":"NZH","0622":"NZH","0626":"NZH","0627":"NZH","0629":"NZH","0632":"NUT","0637":"NZH","0638":"NZH","0642":"NZH","0654":"NZE","0664":"NZE","0668":"NGE","0677":"NZE","0678":"NZE","0687":"NZE","0703":"NZE","0715":"NZE","0716":"NZE","0717":"NZE","0718":"NZE","0736":"NUT","0737":"NFR","0743":"NNB","0744":"NNB","0748":"NNB","0753":"NNB","0755":"NNB","0757":"NNB","0758":"NNB","0762":"NNB","0765":"NGR","0766":"NNB","0770":"NNB","0772":"NNB","0777":"NNB","0779":"NNB","0784":"NNB","0785":"NNB","0794":"NNB","0796":"NNB","0797":"NNB","0798":"NNB","0809":"NNB","0820":"NNB","0823":"NNB","0824":"NNB","0826":"NNB","0828":"NNB","0840":"NNB","0845":"NNB","0847":"NNB","0848":"NNB","0851":"NNB","0852":"NNH","0855":"NNB","0858":"NNB","0861":"NNB","0865":"NNB","0866":"NNB","0867":"NNB","0873":"NNB","0879":"NNB","0880":"NNH","0882":"NLI","0888":"NLI","0889":"NLI","0893":"NLI","0899":"NLI","0907":"NLI","0917":"NLI","0928":"NLI","0935":"NLI","0938":"NLI","0944":"NLI","0946":"NLI","0957":"NLI","0965":"NLI","0971":"NLI","0981":"NLI","0983":"NLI","0984":"NLI","0986":"NLI","0988":"NLI","0994":"NLI","0995":"NFL","1507":"NLI","1509":"NGE","1525":"NZH","1581":"NUT","1586":"NGE","1598":"NNH","1621":"NZH","1640":"NLI","1641":"NLI","1652":"NNB","1655":"NNB","1658":"NNB","1659":"NNB","1667":"NNB","1669":"NLI","1674":"NNB","1676":"NZE","1680":"NDR","1681":"NDR","1690":"NDR","1695":"NZE","1696":"NNH","1699":"NDR","1700":"NOV","1701":"NDR","1705":"NGE","1706":"NNB","1708":"NOV","1709":"NNB","1711":"NLI","1714":"NZE","1719":"NNB","1721":"NNB","1723":"NNB","1724":"NNB","1728":"NNB","1729":"NLI","1730":"NDR","1731":"NDR","1734":"NGE","1735":"NOV","1740":"NGE","1742":"NOV","1771":"NNB","1773":"NOV","1774":"NOV","1783":"NZH","1842":"NZH","1859":"NGE","1876":"NGE","1883":"NLI","1884":"NZH","1891":"NFR","1892":"NZH","1894":"NLI","1895":"NGR","1896":"NOV","1900":"NFR","1901":"NZH","1903":"NLI","1904":"NUT","1911":"NNH","1916":"NZH","1924":"NZH","1926":"NZH","1930":"NZH","1931":"NZH","1940":"NFR","1942":"NNH","1945":"NGE","1948":"NNB","1949":"NFR","1950":"NGR","1952":"NGR","1954":"NLI","1955":"NGE","1959":"NNB","1960":"NGE","1961":"NUT","1963":"NZH","1966":"NGR","1969":"NGR","1970":"NFR","1978":"NZH","1979":"NGR","1980":"NNH","1982":"NNB","1991":"NNB","1992":"NZH"},"PT":{"01":"P01","02":"P02","03":"P03","04":"P04","05":"P05","06":"P06","07":"P07","08":"P08","09":"P09","10":"P10","11":"P11","12":"P12","13":"P13","14":"P14","15":"P15","16":"P16","17":"P17","18":"P18","31":"P30","32":"P30","41":"P20","42":"P20","43":"P20","44":"P20","45":"P20","46":"P20","47":"P20","48":"P20","49":"P20"}};
 const depDuCode = (cc) => {
   cc = String(cc || '');
   if(/^ES\d{5}$/.test(cc)) return 'E' + cc.slice(2, 4);   // patch541
+  if(/^(IT|DE|NL|PT)\d/.test(cc)){   // patch576 : le début du code officiel donne le « département »
+    const p = cc.slice(0, 2), d = S4_CODE_DEP[p][cc.slice(2, 2 + S4_CODE_DEP_N[p])];
+    if(d) return d;
+  }
   if(/^AD\d/.test(cc)) return 'AND';
   if(cc === 'MC00') return 'MCO';
   if(/^(CH|BE|LU)\d/.test(cc)){   // patch467 : « LU0304 » -> le canton (sinon « LU » = Lucerne)
@@ -7406,11 +7463,11 @@ function renderCollection(){
       ? `<span class="mini-siege" title="${s.nb > 1 ? s.nb + ' joueurs attaquent cette commune' : 'Un joueur attaque cette commune'} — meilleure série ${s.max} sur 3">${s.max}/3${s.nb > 1 ? ' ×' + s.nb : ''}</span>`
       : '';
     return `
-    <div class="mini ${entry.tier.id}${auroreFront(entry.code) ? ' aurore' : ''}${estSuisseCode(entry.code) ? ' suisse' : estBelgeCode(entry.code) ? ' belgique' : estLuxCode(entry.code) ? ' luxembourg' : iberClasse(entry.code)}${entry.perdue ? ' perdue' : ''}${favorisSet.has(entry.code) ? ' favori' : ''}${hntParts(entry.code, 'front').cls}" data-code="${entry.code}" role="button" tabindex="0" title="${echapperTexte(entry.nom)} (${entry.dept}) — ${entry.tier.label}${entry.perdue ? ' — tu ne la possèdes plus' : ''}">
+    <div class="mini ${entry.tier.id}${auroreFront(entry.code) ? ' aurore' : ''}${estSuisseCode(entry.code) ? ' suisse' : estBelgeCode(entry.code) ? ' belgique' : estLuxCode(entry.code) ? ' luxembourg' : iberClasse(entry.code) + s4Classe(entry.code)}${entry.perdue ? ' perdue' : ''}${favorisSet.has(entry.code) ? ' favori' : ''}${hntParts(entry.code, 'front').cls}" data-code="${entry.code}" role="button" tabindex="0" title="${echapperTexte(entry.nom)} (${entry.dept}) — ${entry.tier.label}${entry.perdue ? ' — tu ne la possèdes plus' : ''}">
       <div class="mini-int">
         ${auroreFront(entry.code) ? fondAurore(entry.code, entry.tier.id, false) : ''}
         ${entry.perdue ? '<span class="mini-perdue">PERDUE</span>' : ''}${favorisSet.has(entry.code) ? '<span class="mini-fav" title="Gardée à la fin de la saison">★</span>' : ''}
-        <div class="mini-art">${estSuisseCode(entry.code) ? chBadge(true) : estBelgeCode(entry.code) ? beBadge(true) : estLuxCode(entry.code) ? luBadge(true) : estIberCode(entry.code) ? iberBadge(entry.code, true) : ''}${artCommune(entry, entry.tier.id)}${hntParts(entry.code, 'front').art}<span class="mini-dept">${entry.dept}</span>${entry.bouclierJusqua > Date.now() ? `<span class="mini-bouclier" title="Protégée par un bouclier">${ICONE_BOUCLIER}</span>` : ''}${badgeSiege}${monumentsNoms.has(entry.code) ? `<span class="mini-monument" title="Monument : ${echapperTexte(monumentsNoms.get(entry.code))}">${ICONE_MONUMENT}</span>` : ''}${entry.etiquette ? `<span class="mini-etiq" title="Ton étiquette">${echapperTexte(entry.etiquette)}</span>` : ''}</div>
+        <div class="mini-art">${estSuisseCode(entry.code) ? chBadge(true) : estBelgeCode(entry.code) ? beBadge(true) : estLuxCode(entry.code) ? luBadge(true) : estIberCode(entry.code) ? iberBadge(entry.code, true) : estS4Code(entry.code) ? s4Badge(entry.code, true) : ''}${artCommune(entry, entry.tier.id)}${hntParts(entry.code, 'front').art}<span class="mini-dept">${entry.dept}</span>${entry.bouclierJusqua > Date.now() ? `<span class="mini-bouclier" title="Protégée par un bouclier">${ICONE_BOUCLIER}</span>` : ''}${badgeSiege}${monumentsNoms.has(entry.code) ? `<span class="mini-monument" title="Monument : ${echapperTexte(monumentsNoms.get(entry.code))}">${ICONE_MONUMENT}</span>` : ''}${entry.etiquette ? `<span class="mini-etiq" title="Ton étiquette">${echapperTexte(entry.etiquette)}</span>` : ''}</div>
         <div class="mini-infos">
           <p class="mini-nom ${nomLong(entry.nom) ? 'long' : ''}">${entry.nom}</p>
           ${entry.rank ? `<span class="mini-num">n° ${Number(entry.rank).toLocaleString('fr-FR')}<span class="mini-total"> / ${Number(entry.tierSize).toLocaleString('fr-FR')}</span></span>` : ''}
@@ -8751,7 +8808,7 @@ function makeCardEl(draw, onFlip){
   const bxg = briParts(draw, true);   // patch269
   const hng = hntParts(draw.code, draw.terraExemplaires != null ? 'terra-tirage' : (enTerra() ? 'terra' : 'front'));   // patch276
   const atg = atlParts(draw.terraExemplaires != null ? { ...draw, atelier: atlPour(draw.code, 2), skin: skinDeMaCarte('terra', draw.code) } : draw, true, !!hng.cls);   // patch270, patch286
-  wrap.className = 'card ' + draw.tier.id + (mon ? ' a-monument' : '') + (draw.aurore ? ' aurore' : '') + (estOutremerCode(draw.code) ? ' outremer' : '') + (estSuisseCode(draw.code) ? ' suisse' : estBelgeCode(draw.code) ? ' belgique' : estLuxCode(draw.code) ? ' luxembourg' : iberClasse(draw.code)) + bxg.cls + atg.cls + hng.cls;   // patch219, patch269, patch270
+  wrap.className = 'card ' + draw.tier.id + (mon ? ' a-monument' : '') + (draw.aurore ? ' aurore' : '') + (estOutremerCode(draw.code) ? ' outremer' : '') + (estSuisseCode(draw.code) ? ' suisse' : estBelgeCode(draw.code) ? ' belgique' : estLuxCode(draw.code) ? ' luxembourg' : iberClasse(draw.code) + s4Classe(draw.code)) + bxg.cls + atg.cls + hng.cls;   // patch219, patch269, patch270
   wrap.innerHTML = `
     <div class="card-inner">
       <div class="face face-back">
@@ -8767,13 +8824,13 @@ function makeCardEl(draw, onFlip){
               <span class="carte-rarete">${draw.tier.label}</span>
               <span class="carte-num">${draw.rank.toLocaleString('fr-FR')} / ${draw.tierSize.toLocaleString('fr-FR')}</span>
             </div>
-            <div class="carte-art">${estOutremerCode(draw.code) ? OM_BADGE : estSuisseCode(draw.code) ? chBadge(false) : estBelgeCode(draw.code) ? beBadge(false) : estLuxCode(draw.code) ? luBadge(false) : estIberCode(draw.code) ? iberBadge(draw.code, false) : ''}${carteArtSvg(draw.code, draw.tier.id)}${draw.aurore ? '' : `<img class="cv2-photo" src="${echapperTexte(urlPhoto(draw.code + '.jpg'))}" alt="" loading="lazy" decoding="async" data-onfail="1">`}${bxg.art}${atg.art}${hng.art}<span class="carte-dept">${draw.dept}</span>${mon ? `<span class="carte-monument" title="Monument de la commune">${ICONE_MONUMENT}<b>${echapperTexte(mon.nom)}</b></span>` : ''}</div>
+            <div class="carte-art">${estOutremerCode(draw.code) ? OM_BADGE : estSuisseCode(draw.code) ? chBadge(false) : estBelgeCode(draw.code) ? beBadge(false) : estLuxCode(draw.code) ? luBadge(false) : estIberCode(draw.code) ? iberBadge(draw.code, false) : estS4Code(draw.code) ? s4Badge(draw.code, false) : ''}${carteArtSvg(draw.code, draw.tier.id)}${draw.aurore ? '' : `<img class="cv2-photo" src="${echapperTexte(urlPhoto(draw.code + '.jpg'))}" alt="" loading="lazy" decoding="async" data-onfail="1">`}${bxg.art}${atg.art}${hng.art}<span class="carte-dept">${draw.dept}</span>${mon ? `<span class="carte-monument" title="Monument de la commune">${ICONE_MONUMENT}<b>${echapperTexte(mon.nom)}</b></span>` : ''}</div>
             <div class="carte-infos">
               <p class="carte-nom ${draw.nom.length > 26 ? 'tres-long' : draw.nom.length > 16 ? 'long' : ''}" title="${echapperTexte(draw.nom)}">${draw.nom}</p>
               <p class="carte-departement">${DEPT_NAMES[draw.dept] ? `<span class="dep-nom">${DEPT_NAMES[draw.dept]}</span> <span class="dep-num">(${draw.dept})</span>` : `<span class="dep-num">${draw.dept}</span>`}</p>
               <div class="carte-stats">
                 <div><span>Habitants</span><b>${draw.pop.toLocaleString('fr-FR')}</b></div>
-                <div><span>${estOutremerCode(draw.code) ? 'Rang outre-mer' : estSuisseCode(draw.code) ? 'Rang suisse' : estBelgeCode(draw.code) ? 'Rang belge' : estLuxCode(draw.code) ? 'Rang lux.' : estEsCode(draw.code) ? 'Rang esp.' : 'Rang'}</span><b>${draw.rank.toLocaleString('fr-FR')}</b></div>
+                <div><span>${estOutremerCode(draw.code) ? 'Rang outre-mer' : estSuisseCode(draw.code) ? 'Rang suisse' : estBelgeCode(draw.code) ? 'Rang belge' : estLuxCode(draw.code) ? 'Rang lux.' : estEsCode(draw.code) ? 'Rang esp.' : estS4Code(draw.code) ? S4_INFOS[s4PaysCode(draw.code)].rang : 'Rang'}</span><b>${draw.rank.toLocaleString('fr-FR')}</b></div>
               </div>
               ${draw.aurore ? creditAurore(draw.code) : ''}
             </div>
@@ -11499,7 +11556,7 @@ function renderCombatGrid(){
       const ds = codesDepartements(t);   // patch368 : « corse » = 2A et 2B ; patch369 : une région
       if(ds.length > 1){ deps.push(...ds); continue; }
       const d = ds[0] || t;
-      if(/^(\d{2,3}|2a|2b)$/i.test(d) || (SUISSE && estCanton(d.toUpperCase())) || (BELGIQUE && estProvinceBe(d.toUpperCase())) || (LUXEMBOURG && estCantonLu(d.toUpperCase())) || (ESPAGNE && (estProvinceEs(d.toUpperCase()) || estMicroEtat(d.toUpperCase())))){ deps.push(d.toUpperCase()); continue; }   // patch332
+      if(/^(\d{2,3}|2a|2b)$/i.test(d) || (SUISSE && estCanton(d.toUpperCase())) || (BELGIQUE && estProvinceBe(d.toUpperCase())) || (LUXEMBOURG && estCantonLu(d.toUpperCase())) || (ESPAGNE && (estProvinceEs(d.toUpperCase()) || estMicroEtat(d.toUpperCase()))) || (SAISON4 && estDepS4(d.toUpperCase()))){ deps.push(d.toUpperCase()); continue; }   // patch332
       if([...owners].some(x => x.includes(t))) pseudos.push(t); else noms.push(t);
     }
     cibles = cibles.filter(c => {
@@ -12582,11 +12639,13 @@ const cantonDe = (d) => CANTON_DE[d] || (/^[AEIOUÉ]/i.test(CANTONS[d] || '') ? 
 const PROVINCE_DANS = { VAN: 'la province d’Anvers', VBR: 'le Brabant flamand', WBR: 'le Brabant wallon', VWV: 'la Flandre-Occidentale',
   VOV: 'la Flandre-Orientale', WHT: 'le Hainaut', WLG: 'la province de Liège', VLI: 'le Limbourg', WLX: 'la province de Luxembourg',
   WNA: 'la province de Namur', BRU: 'la Région de Bruxelles-Capitale' };   // patch462
-const motDep = (d) => estCanton(d) || estCantonLu(d) ? 'canton' : estProvinceBe(d) || estProvinceEs(d) ? 'province' : estMicroEtat(d) ? 'pays' : 'département';
+const motDep = (d) => estDepS4(d) ? S4_INFOS[s4PaysDep(d)].mot : estCanton(d) || estCantonLu(d) ? 'canton' : estProvinceBe(d) || estProvinceEs(d) ? 'province' : estMicroEtat(d) ? 'pays' : 'département';   // patch576
 const dansDept = (d) => estCanton(d) ? `dans le canton ${cantonDe(d)} (${d})`
   : estProvinceBe(d) ? `dans ${PROVINCE_DANS[d] || d} (${d})`
   : estCantonLu(d) ? `dans le canton ${/^[AEIOUÉ]/.test(CANTONS_LU[d] || '') ? 'd’' : 'de '}${CANTONS_LU[d] || d} (Luxembourg)`   // patch467
   : d === 'AND' ? 'en Andorre' : d === 'MCO' ? 'à Monaco'   // patch541
+  : d === 'P20' ? 'aux Açores (Portugal)' : d === 'P30' ? 'à Madère (Portugal)'   // patch576
+  : estDepS4(d) ? `dans ${S4_INFOS[s4PaysDep(d)].mot === 'district' ? 'le district' : 'la ' + S4_INFOS[s4PaysDep(d)].mot} ${/^[AEIOUÉÈÎÖÜ]/i.test(S4_DEPS[d]) ? 'd’' : 'de '}${S4_DEPS[d]} (${S4_INFOS[s4PaysDep(d)].nom})`
   : estProvinceEs(d) ? `dans la province ${/^[AEIOUÉÁÍÓÚ]/.test(PROVINCES_ES[d] || '') ? 'd’' : 'de '}${PROVINCES_ES[d] || d} (Espagne)`
   : `dans le ${d}${DEPT_NAMES && DEPT_NAMES[d] ? ' (' + DEPT_NAMES[d] + ')' : ''}`;
 
@@ -13507,7 +13566,7 @@ function dessinerSiegesCanvas(ctx, liste){
   if(!jauges.size) return;
   const vue = vueCarteUnites(24);
   const u = 1 / (echelleCarte() * mapZoom);   // unités de carte par pixel d'écran
-  const px = mapZoom < 2 ? 4.5 : mapZoom < 12 ? 6.5 : 10;   // plus discret de loin
+  const px = zoomRel() < 2 ? 4.5 : zoomRel() < 12 ? 6.5 : 10;   // plus discret de loin
   const rayon = px * u, ep = Math.max(1.6, px * 0.32) * u;
   const debut = -Math.PI / 2;
   for(const c of liste){
@@ -13527,7 +13586,7 @@ function dessinerSiegesCanvas(ctx, liste){
       ctx.strokeStyle = coul; ctx.lineWidth = ep; ctx.stroke();
     }
     ctx.restore();
-    if(mapZoom >= 12){   // de près : le pourcentage
+    if(zoomRel() >= 12){   // de près : le pourcentage
       const f = 10.5 * u, txt = Math.round(100 * j.p) + ' %';
       ctx.save();
       ctx.font = `700 ${f}px "Instrument Sans", system-ui, sans-serif`;
@@ -13557,7 +13616,7 @@ function dessinerGarnisonsCanvas(ctx, liste){
                : n >= 1 ? ['#F0B429', '#3A280A', '#FFEBB0', 'rgba(240,180,41,.6)']
                :          ['#6EA8FF', '#0E1E3A', '#D6E4FF', 'rgba(110,168,255,.6)'];
     const u = 1 / (echelleCarte() * mapZoom);   // unités de carte par pixel d'écran
-    const h = mapZoom < 3 ? 17 : 23;            // hauteur du bouclier à l'écran, en px
+    const h = zoomRel() < 3 ? 17 : 23;            // hauteur du bouclier à l'écran, en px
     const k = h * u / 24;
     const cx = x - (h * 0.5 + 6) * u, cy = y;   // à gauche du point (les bâtiments sont à droite)
     ctx.save();
@@ -13755,11 +13814,11 @@ function miniTerra(e){
   const bx = briParts(e, false);   // patch269
   const hn = hntParts(e.code, e.hntNon ? '' : 'terra');   // patch276
   const at = atlParts(e, false, !!hn.cls);   // patch270, patch286
-  return `<div class="mini ${e.tier.id}${au ? ' aurore' : ''}${estOutremerCode(e.code) ? ' outremer' : ''}${estSuisseCode(e.code) ? ' suisse' : estBelgeCode(e.code) ? ' belgique' : estLuxCode(e.code) ? ' luxembourg' : iberClasse(e.code)}${bx.cls}${at.cls}${hn.cls}"${e.skin ? ` data-skin="${echapperTexte(e.skin)}"` : ''} title="${nom} (${e.dept}) — ${e.tier.label}${au ? ' — Aurore' + (e.aurore > 1 ? ' ×' + e.aurore : '') : ''}${e.exemplaires > 1 ? ' — ' + e.exemplaires + ' exemplaires' : ''}${au ? titreCreditAurore(e.code) : ''}">
+  return `<div class="mini ${e.tier.id}${au ? ' aurore' : ''}${estOutremerCode(e.code) ? ' outremer' : ''}${estSuisseCode(e.code) ? ' suisse' : estBelgeCode(e.code) ? ' belgique' : estLuxCode(e.code) ? ' luxembourg' : iberClasse(e.code) + s4Classe(e.code)}${bx.cls}${at.cls}${hn.cls}"${e.skin ? ` data-skin="${echapperTexte(e.skin)}"` : ''} title="${nom} (${e.dept}) — ${e.tier.label}${au ? ' — Aurore' + (e.aurore > 1 ? ' ×' + e.aurore : '') : ''}${e.exemplaires > 1 ? ' — ' + e.exemplaires + ' exemplaires' : ''}${au ? titreCreditAurore(e.code) : ''}">
     ${bx.dehors}${at.dehors}<div class="mini-int">${at.fond}
       ${au ? fondAurore(e.code, e.tier.id, false) : ''}
       ${e.exemplaires > 1 ? `<span class="mini-ex">×${e.exemplaires}</span>` : ''}
-      <div class="mini-art">${estOutremerCode(e.code) ? OM_BADGE_MINI : estSuisseCode(e.code) ? chBadge(true) : estBelgeCode(e.code) ? beBadge(true) : estLuxCode(e.code) ? luBadge(true) : estIberCode(e.code) ? iberBadge(e.code, true) : ''}${e.photo ? artCommune(e, e.tier.id, 'mini') : miniArtSvg(e.code, e.tier.id)}${bx.art}${at.art}${hn.art}<span class="mini-dept">${echapperTexte(e.dept)}</span></div>
+      <div class="mini-art">${estOutremerCode(e.code) ? OM_BADGE_MINI : estSuisseCode(e.code) ? chBadge(true) : estBelgeCode(e.code) ? beBadge(true) : estLuxCode(e.code) ? luBadge(true) : estIberCode(e.code) ? iberBadge(e.code, true) : estS4Code(e.code) ? s4Badge(e.code, true) : ''}${e.photo ? artCommune(e, e.tier.id, 'mini') : miniArtSvg(e.code, e.tier.id)}${bx.art}${at.art}${hn.art}<span class="mini-dept">${echapperTexte(e.dept)}</span></div>
       <div class="mini-infos">
         <p class="mini-nom ${nomLong(e.nom) ? 'long' : ''}">${nom}</p>
         ${e.rank ? `<span class="mini-num">n° ${Number(e.rank).toLocaleString('fr-FR')}<span class="mini-total"> / ${Number(e.tierSize).toLocaleString('fr-FR')}</span></span>` : ''}
@@ -21557,7 +21616,7 @@ function ceDans(iso){
   return h < 1 ? 'expire dans moins d\'une heure' : `expire dans ${h} h`;
 }
 // patch534 : pays d'un « département » (canton suisse, province belge, canton luxembourgeois, sinon France)
-const CE_PAYS = { FR: '🇫🇷 France', CH: '🇨🇭 Suisse', BE: '🇧🇪 Belgique', LU: '🇱🇺 Luxembourg', ES: '🇪🇸 Espagne' };   // patch568
+const CE_PAYS = { FR: '🇫🇷 France', CH: '🇨🇭 Suisse', BE: '🇧🇪 Belgique', LU: '🇱🇺 Luxembourg', ES: '🇪🇸 Espagne', IT: '🇮🇹 Italie', DE: '🇩🇪 Allemagne', NL: '🇳🇱 Pays-Bas', PT: '🇵🇹 Portugal' };   // patch568, patch576
 function cePays(dep){ return paysDuDep(dep); }   // patch568 : l'Espagne (et l'Andorre) à part
 function ceFiltresHtml(liste, cote){
   if(!liste || !liste.length) return '';
@@ -21566,8 +21625,8 @@ function ceFiltresHtml(liste, cote){
   const ld = [...new Set(liste.filter(c => !pays || cePays(c.departement) === pays).map(c => String(c.departement)))]
     .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
   if(lp.length < 2 && ld.length < 2) return '';
-  return `<div class="ce-filtres"><select data-ce-pays="${cote}" aria-label="Pays"><option value="">Tous les pays</option>${['FR', 'CH', 'BE', 'LU', 'ES'].filter(p => lp.includes(p)).map(p => `<option value="${p}"${p === pays ? ' selected' : ''}>${CE_PAYS[p]}</option>`).join('')}</select>`
-    + `<select data-ce-dep="${cote}" aria-label="Département ou canton"><option value="">${pays && pays !== 'FR' ? (pays === 'BE' || pays === 'ES' ? 'Toutes les provinces' : 'Tous les cantons') : 'Tous les départements'}</option>${ld.map(d => `<option value="${echapperTexte(d)}"${d === dep ? ' selected' : ''}>${echapperTexte(d)} · ${echapperTexte(DEPT_NAMES[d] || '')}</option>`).join('')}</select></div>`;
+  return `<div class="ce-filtres"><select data-ce-pays="${cote}" aria-label="Pays"><option value="">Tous les pays</option>${['FR', 'CH', 'BE', 'LU', 'ES', 'IT', 'DE', 'NL', 'PT'].filter(p => lp.includes(p)).map(p => `<option value="${p}"${p === pays ? ' selected' : ''}>${CE_PAYS[p]}</option>`).join('')}</select>`
+    + `<select data-ce-dep="${cote}" aria-label="Département ou canton"><option value="">${pays && pays !== 'FR' ? (S4_INFOS[pays] ? S4_INFOS[pays].tous : pays === 'BE' || pays === 'ES' ? 'Toutes les provinces' : 'Tous les cantons') : 'Tous les départements'}</option>${ld.map(d => `<option value="${echapperTexte(d)}"${d === dep ? ' selected' : ''}>${echapperTexte(d)} · ${echapperTexte(DEPT_NAMES[d] || '')}</option>`).join('')}</select></div>`;
 }
 function ceListeHtml(liste, cle, choisi, filtre, cote){
   if(!liste) return '<p class="ce-attente">Chargement…</p>';
@@ -32905,6 +32964,15 @@ function depCheminsTracer(C, carre, pays){
   return out;
 }
 function depCheminsCharger(pays){
+  if(S4_INFOS[pays]){   // patch576 : un seul fichier pour les quatre pays, on garde ceux du pays demandé
+    if(DEP_PAYS[pays]) return Promise.resolve(DEP_PAYS[pays]);
+    if(!DEP_PAYS_P.S4) DEP_PAYS_P.S4 = fetch('data/contours-s4.json?v=1', { cache: 'force-cache' }).then(r => r.json()).catch(() => { DEP_PAYS_P.S4 = null; return null; });
+    return DEP_PAYS_P.S4.then(C => {
+      if(!C) return null;
+      const du = {}; for(const d in C) if(s4PaysDep(d) === pays) du[d] = C[d];
+      return (DEP_PAYS[pays] = depCheminsTracer(du, false, pays));
+    });
+  }
   if(pays === 'CH' || pays === 'BE' || pays === 'LU' || pays === 'ES'){
     if(DEP_PAYS[pays]) return Promise.resolve(DEP_PAYS[pays]);
     const f = pays === 'BE' ? 'data/contours-provinces-be.json?v=2' : pays === 'LU' ? 'data/contours-cantons-lu.json?v=1' : pays === 'ES' ? 'data/contours-provinces-es.json?v=2' : 'data/contours-cantons.json?v=2';   // patch467
@@ -32929,7 +32997,7 @@ async function depBulleMontrer(b){
   if(depBulleCible) depBulleCible.classList.remove('dep-on');
   depBulleCible = b; b.classList.add('dep-on');
   const nom = DEPT_NAMES[d] || '', region = (typeof DEP_REGION !== 'undefined' && DEP_REGION[d]) || '';
-  const pays = estCanton(d) ? 'CH' : estProvinceBe(d) ? 'BE' : estCantonLu(d) ? 'LU' : estProvinceEs(d) || estMicroEtat(d) ? 'ES' : 'FR', ch = pays !== 'FR', C = await depCheminsCharger(pays);   // patch414, patch462
+  const pays = s4PaysDep(d) || (estCanton(d) ? 'CH' : estProvinceBe(d) ? 'BE' : estCantonLu(d) ? 'LU' : estProvinceEs(d) || estMicroEtat(d) ? 'ES' : 'FR'), ch = pays !== 'FR', C = await depCheminsCharger(pays);   // patch414, patch462
   if(depBulleCible !== b) return;
   const carte = C && C[d] ? `<svg viewBox="0 0 200 ${ch ? DEP_PAYS_HAUT[pays] : 200}" aria-hidden="true">${Object.keys(C).map(x => x === d ? '' : `<path d="${C[x]}" fill="#2A4468" stroke="#0B1A33" stroke-width=".5"/>`).join('')}<path class="dep-bulle-or" d="${C[d]}" fill="#F0B429" stroke="#FFE7A0" stroke-width="1"/></svg>` : '';
   depBulle.innerHTML = `${carte}<p><b>${echapperTexte(nom || d)}</b> (${echapperTexte(d)})${region ? `<small>${echapperTexte(region)}</small>` : ''}</p>`;
@@ -32967,7 +33035,7 @@ window.addEventListener('scroll', () => { if(depBulleCible) depBulleCacher(); },
 // premiers paquets du Front y tombent. Le serveur décide de tout (ouvert, zones,
 // cartes restantes) ; sans s3-6 ou éteint, rien ne s'affiche.
 var ZD = null, zdSel = null, zdApres = null, zdEnvoi = false;
-const ZD_NOUVEAU = new Set(['Suisse', 'Belgique', 'Luxembourg'].concat(ESPAGNE ? [...new Set(Object.values({"AND":"Andorre","E01":"Pays basque","E02":"Castille-La Manche","E03":"Communauté valencienne","E04":"Andalousie","E05":"Castille-et-León","E06":"Estrémadure","E07":"Îles Baléares","E08":"Catalogne","E09":"Castille-et-León","E10":"Estrémadure","E11":"Andalousie","E12":"Communauté valencienne","E13":"Castille-La Manche","E14":"Andalousie","E15":"Galice","E16":"Castille-La Manche","E17":"Catalogne","E18":"Andalousie","E19":"Castille-La Manche","E20":"Pays basque","E21":"Andalousie","E22":"Aragon","E23":"Andalousie","E24":"Castille-et-León","E25":"Catalogne","E26":"La Rioja","E27":"Galice","E28":"Communauté de Madrid","E29":"Andalousie","E30":"Région de Murcie","E31":"Navarre","E32":"Galice","E33":"Asturies","E34":"Castille-et-León","E35":"Canaries","E36":"Galice","E37":"Castille-et-León","E38":"Canaries","E39":"Cantabrie","E40":"Castille-et-León","E41":"Andalousie","E42":"Castille-et-León","E43":"Catalogne","E44":"Aragon","E45":"Castille-La Manche","E46":"Communauté valencienne","E47":"Castille-et-León","E48":"Pays basque","E49":"Castille-et-León","E50":"Aragon","E51":"Ceuta","E52":"Melilla","MCO":"Monaco"}))] : []));   // patch462, patch467, patch541
+const ZD_NOUVEAU = new Set(SAISON4 ? Object.values(S4_REGIONS) : ['Suisse', 'Belgique', 'Luxembourg'].concat(ESPAGNE ? Object.values(DEP_REGION).filter((r, i, l) => l.indexOf(r) === i && Object.keys(DEP_REGION).some(d => DEP_REGION[d] === r && (estProvinceEs(d) || estMicroEtat(d)))) : []));   // patch462, patch467, patch541
 const ZD_DANS = { 'Grand Est': 'dans le', 'Centre-Val de Loire': 'dans le', 'Hauts-de-France': 'dans les', 'Pays de la Loire': 'dans les' };
 function zdDans(z){ return (ZD_DANS[z] || 'en') + ' ' + z; }
 async function zdCharger(){
@@ -34003,8 +34071,23 @@ function estEsCode(code){ return /^ES\d/.test(String(code || '')); }
 function estAdCode(code){ return /^AD\d/.test(String(code || '')); }
 function estMcCode(code){ return String(code || '') === 'MC00'; }
 function estIberCode(code){ return estEsCode(code) || estAdCode(code) || estMcCode(code); }
-function estEtrangerCode(code){ return estSuisseCode(code) || estBelgeCode(code) || estLuxCode(code) || estEsCode(code) || estAdCode(code); }
-function paysDuCode(code){ return estSuisseCode(code) ? 'CH' : estBelgeCode(code) ? 'BE' : estLuxCode(code) ? 'LU' : estEsCode(code) || estAdCode(code) ? 'ES' : 'FR'; }
+// patch576 : saison 4 — IT, DE, NL, PT + code officiel
+function s4PaysCode(code){ const m = /^(IT|DE|NL|PT)\d/.exec(String(code || '')); return m ? m[1] : null; }
+function estS4Code(code){ return !!s4PaysCode(code); }
+function s4Drapeau(pays, cls){
+  const c = cls ? ` class="${cls}"` : '';
+  if(pays === 'IT') return `<svg${c} viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246" stroke="none"/><rect x="1" width="1" height="2" fill="#fff" stroke="none"/><rect x="2" width="1" height="2" fill="#CE2B37" stroke="none"/></svg>`;
+  if(pays === 'DE') return `<svg${c} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#DD0000" stroke="none"/><rect width="3" height=".667" fill="#111" stroke="none"/><rect y="1.333" width="3" height=".667" fill="#FFCE00" stroke="none"/></svg>`;
+  if(pays === 'NL') return `<svg${c} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#fff" stroke="none"/><rect width="3" height=".667" fill="#AE1C28" stroke="none"/><rect y="1.333" width="3" height=".667" fill="#21468B" stroke="none"/></svg>`;
+  return `<svg${c} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#DA291C" stroke="none"/><rect width="1.2" height="2" fill="#046A38" stroke="none"/><circle cx="1.2" cy="1" r=".42" fill="#FFE900" stroke="none"/></svg>`;
+}
+function s4Classe(code){ const p = s4PaysCode(code); return p ? ' s4-' + p.toLowerCase() : ''; }
+function s4Badge(code, mini){
+  const p = s4PaysCode(code);
+  return `<span class="ch-badge s4-badge s4-badge-${p.toLowerCase()}${mini ? ' ch-mini' : ''}" title="Commune : ${S4_INFOS[p].nom}">${s4Drapeau(p)}${mini ? '' : '<b>' + S4_INFOS[p].nom + '</b>'}</span>`;
+}
+function estEtrangerCode(code){ return estSuisseCode(code) || estBelgeCode(code) || estLuxCode(code) || estEsCode(code) || estAdCode(code) || estS4Code(code); }
+function paysDuCode(code){ return s4PaysCode(code) || (estSuisseCode(code) ? 'CH' : estBelgeCode(code) ? 'BE' : estLuxCode(code) ? 'LU' : estEsCode(code) || estAdCode(code) ? 'ES' : 'FR'); }
 function esDrapeau(cls){ return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B" stroke="none"/><rect y=".5" width="3" height="1" fill="#F1BF00" stroke="none"/></svg>`; }
 function adDrapeau(){ return `<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#10069F" stroke="none"/><rect x="1" width="1" height="2" fill="#FEDD00" stroke="none"/><rect x="2" width="1" height="2" fill="#D50032" stroke="none"/></svg>`; }
 function mcDrapeau(){ return `<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="1" fill="#CE1126" stroke="none"/><rect y="1" width="3" height="1" fill="#fff" stroke="none"/></svg>`; }
@@ -34018,8 +34101,8 @@ function luDrapeau(cls){ return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 
 function luBadge(mini){ return `<span class="ch-badge lu-badge${mini ? ' ch-mini' : ''}" title="Commune luxembourgeoise">${luDrapeau()}${mini ? '' : '<b>Luxembourg</b>'}</span>`; }
 function beDrapeau(cls){ return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#1A1A1A" stroke="none"/><rect x="1" width="1" height="2" fill="#FDDA24" stroke="none"/><rect x="2" width="1" height="2" fill="#EF3340" stroke="none"/></svg>`; }
 function beBadge(mini){ return `<span class="ch-badge be-badge${mini ? ' ch-mini' : ''}" title="Commune belge">${beDrapeau()}${mini ? '' : '<b>Belgique</b>'}</span>`; }
-const TP_NOMS = { FR: 'France', CH: 'Suisse', BE: 'Belgique', LU: 'Luxembourg', ES: 'Espagne' };
-function tpPaysOuverts(){ return ['FR'].concat(SUISSE ? ['CH'] : [], BELGIQUE ? ['BE'] : [], LUXEMBOURG ? ['LU'] : [], ESPAGNE ? ['ES'] : []); }
+const TP_NOMS = { FR: 'France', CH: 'Suisse', BE: 'Belgique', LU: 'Luxembourg', ES: 'Espagne', IT: 'Italie', DE: 'Allemagne', NL: 'Pays-Bas', PT: 'Portugal' };
+function tpPaysOuverts(){ return ['FR'].concat(SUISSE ? ['CH'] : [], BELGIQUE ? ['BE'] : [], LUXEMBOURG ? ['LU'] : [], ESPAGNE ? ['ES'] : [], SAISON4 ? S4_ORDRE : []); }
 function tpPaysValide(p){ return tpPaysOuverts().includes(p) ? p : 'FR'; }
 function chCroix(){ return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z" fill="#fff"/></svg>'; }
 function chBadge(mini){ return `<span class="ch-badge${mini ? ' ch-mini' : ''}" title="Commune suisse">${chCroix()}${mini ? '' : '<b>Suisse</b>'}</span>`; }
@@ -34027,6 +34110,7 @@ function tpDrapeau(pays){
   if(pays === 'BE') return beDrapeau('tp-drap tp-drap-be');   // patch462
   if(pays === 'LU') return luDrapeau('tp-drap tp-drap-lu');   // patch467
   if(pays === 'ES') return esDrapeau('tp-drap tp-drap-es');   // patch541
+  if(S4_INFOS[pays]) return s4Drapeau(pays, 'tp-drap tp-drap-s4');   // patch576
   return pays === 'CH'
     ? '<svg class="tp-drap tp-drap-ch" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#DA291C"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>'
     : '<svg class="tp-drap" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#2B5BD7"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#E5484D"/></svg>';
@@ -34047,13 +34131,13 @@ function tprPoidsTexte(){
   const P = (TPR_CFG && TPR_CFG.poids) || {}, ps = tpPaysOuverts().filter(p => Number(P[p]) > 0), tot = ps.reduce((s, p) => s + Number(P[p]), 0) || 1;
   return ps.map(p => `${TP_NOMS[p]} ${Math.round(100 * Number(P[p]) / tot)} %`).join(', ');
 }
-function tpNouveauVu(p){ return tpLire(p === 'BE' ? 'tf-terra-be-vu' : p === 'LU' ? 'tf-terra-lu-vu' : p === 'ES' ? 'tf-terra-es-vu' : 'tf-terra-ch-vu') === '1'; }
+function tpNouveauVu(p){ return tpLire(S4_INFOS[p] ? 'tf-terra-' + p.toLowerCase() + '-vu' : p === 'BE' ? 'tf-terra-be-vu' : p === 'LU' ? 'tf-terra-lu-vu' : p === 'ES' ? 'tf-terra-es-vu' : 'tf-terra-ch-vu') === '1'; }
 // les arguments de terra_ouvrir_paquet : p_pays seulement pour la Suisse (un serveur sans s3-8 reste servi pour la France)
 function tpArgs(args){
   const p = enTerra() ? tpPays() : 'FR';
   tpPaquetPaye = p;
   if(p === 'FR') return args;
-  tpEcrire(p === 'BE' ? 'tf-terra-be-vu' : p === 'LU' ? 'tf-terra-lu-vu' : p === 'ES' ? 'tf-terra-es-vu' : 'tf-terra-ch-vu', '1');
+  tpEcrire(S4_INFOS[p] ? 'tf-terra-' + p.toLowerCase() + '-vu' : p === 'BE' ? 'tf-terra-be-vu' : p === 'LU' ? 'tf-terra-lu-vu' : p === 'ES' ? 'tf-terra-es-vu' : 'tf-terra-ch-vu', '1');
   return Object.assign({}, args, { p_pays: p });
 }
 function tpHabiller(pack, pays){
@@ -34063,12 +34147,12 @@ function tpHabiller(pack, pays){
     const bd = pack.querySelector('.paquet-bande'); if(bd) bd.textContent = 'Pays au hasard';
     return;
   }
-  if(!pack || !SUISSE || (pays !== 'CH' && pays !== 'BE' && pays !== 'LU' && pays !== 'ES')) return;
+  if(!pack || !SUISSE || (pays !== 'CH' && pays !== 'BE' && pays !== 'LU' && pays !== 'ES' && !S4_INFOS[pays])) return;
   pack.classList.add('paquet-' + pays.toLowerCase());   // patch462, patch467
   const et = pack.querySelector('.paquet-etiquette');
   if(et) et.innerHTML = tpDrapeau(pays) + '<span class="paquet-titre">Paquet ' + TP_NOMS[pays] + '</span>';
   const bd = pack.querySelector('.paquet-bande');
-  if(bd) bd.textContent = '5 communes ' + (pays === 'LU' ? 'du ' : pays === 'ES' ? 'd’' : 'de ') + TP_NOMS[pays];
+  if(bd) bd.textContent = '5 communes ' + (S4_INFOS[pays] ? S4_INFOS[pays].de : (pays === 'LU' ? 'du ' : pays === 'ES' ? 'd’' : 'de ') + TP_NOMS[pays]);
 }
 function tpSelecteurHtml(pays, coll){
   const at = coll ? 'data-tcp' : 'data-tpp';
@@ -34088,20 +34172,20 @@ function tpRendre(){
     if(court && court.dataset.tpAvant){ court.textContent = court.dataset.tpAvant; delete court.dataset.tpAvant; }
     return;
   }
-  const pays3 = ESPAGNE ? 'de France, de Suisse, de Belgique, du Luxembourg ou d’Espagne' : LUXEMBOURG ? 'de France, de Suisse, de Belgique ou du Luxembourg' : BELGIQUE ? 'de France, de Suisse ou de Belgique' : 'de France ou de Suisse';   // patch462, patch467
+  const pays3 = SAISON4 ? 'de France ou de l’un des huit pays voisins' : ESPAGNE ? 'de France, de Suisse, de Belgique, du Luxembourg ou d’Espagne' : LUXEMBOURG ? 'de France, de Suisse, de Belgique ou du Luxembourg' : BELGIQUE ? 'de France, de Suisse ou de Belgique' : 'de France ou de Suisse';   // patch462, patch467
   if(sub && !sub.dataset.tpAvant){ sub.dataset.tpAvant = sub.textContent; sub.textContent = 'Chaque carte tirée est une vraie commune, ' + pays3 + ', à sa vraie position géographique. Elle n’appartient qu’à toi tant que tu la gardes. Clique sur le paquet pour le déchirer.'; }
   if(court && !court.dataset.tpAvant){ court.dataset.tpAvant = court.textContent; court.textContent = 'Chaque carte est une vraie commune ' + pays3 + '.'; }
   const btns = panel.querySelector('.pack-buttons');
   if(!btns) return;
   if(!z){ z = document.createElement('div'); z.id = 'tpPays'; btns.parentNode.insertBefore(z, btns); }
   tprCharger();   // patch500
-  const p = tpPays(), etat = tpChoix() + (tprOuverte() ? 'r' : '') + (tpNouveauVu('CH') ? 'v' : '') + (tpNouveauVu('BE') ? 'b' : '') + (tpNouveauVu('LU') ? 'l' : '') + (tpNouveauVu('ES') ? 'e' : '');
+  const p = tpPays(), etat = tpChoix() + (tprOuverte() ? 'r' : '') + (tpNouveauVu('CH') ? 'v' : '') + (tpNouveauVu('BE') ? 'b' : '') + (tpNouveauVu('LU') ? 'l' : '') + (tpNouveauVu('ES') ? 'e' : '') + (SAISON4 ? S4_ORDRE.map(x => tpNouveauVu(x) ? x : '').join('') : '');
   if(z.dataset.etat === etat) return;
   z.dataset.etat = etat;
   z.innerHTML = tpSelecteurHtml(tpChoix() === 'ROUE' ? 'ROUE' : p, false)
     + (tprOuverte() ? `<button type="button" class="tpr-btn${tpChoix() === 'ROUE' ? ' on' : ''}" data-tpp="ROUE" aria-pressed="${tpChoix() === 'ROUE'}">🎡 <b>Au hasard</b><span>un paquet offert 1 fois sur ${Math.max(1, Math.round(100 / (Number(TPR_CFG.bonus_pct) || 10)))}</span></button>` : '')   // patch500
     + (tpChoix() === 'ROUE' ? `<p class="tp-note">La roue choisit le pays : ${tprPoidsTexte()}. Même jeton, même prix. Une fois sur ${Math.max(1, Math.round(100 / (Number(TPR_CFG.bonus_pct) || 10)))}, un paquet gratuit en plus.</p>` :   // patch500
-    `<p class="tp-note">${p === 'CH' ? '5 vraies communes suisses. ' : p === 'BE' ? '5 vraies communes belges. ' : p === 'LU' ? '5 vraies communes luxembourgeoises. ' : p === 'ES' ? '5 vraies communes d’Espagne ou d’Andorre. ' : ''}Mêmes jetons et même prix pour ${ESPAGNE ? 'les cinq paquets' : LUXEMBOURG ? 'les quatre paquets' : BELGIQUE ? 'les trois paquets' : 'les deux paquets'} ; les raretés tombent aussi souvent dans ${ESPAGNE ? 'les cinq' : LUXEMBOURG ? 'les quatre' : BELGIQUE ? 'les trois' : 'les deux'}.</p>`);
+    `<p class="tp-note">${p === 'CH' ? '5 vraies communes suisses. ' : p === 'BE' ? '5 vraies communes belges. ' : p === 'LU' ? '5 vraies communes luxembourgeoises. ' : p === 'ES' ? '5 vraies communes d’Espagne ou d’Andorre. ' : S4_INFOS[p] ? `5 vraies communes ${S4_INFOS[p].adj}. ` : ''}Mêmes jetons et même prix pour ${SAISON4 ? 'les neuf paquets' : ESPAGNE ? 'les cinq paquets' : LUXEMBOURG ? 'les quatre paquets' : BELGIQUE ? 'les trois paquets' : 'les deux paquets'} ; les raretés tombent aussi souvent dans ${SAISON4 ? 'les neuf' : ESPAGNE ? 'les cinq' : LUXEMBOURG ? 'les quatre' : BELGIQUE ? 'les trois' : 'les deux'}.</p>`);
 }
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-tpp]');
@@ -34127,6 +34211,7 @@ function tcTotauxPays(p){
   const t = p === 'BE' ? { legendaire: 5, epique: 16, rare: 56, peucommun: 209, commun: 279 }   // s3-32 : 565 communes (patch462)
     : p === 'LU' ? { legendaire: 1, epique: 3, rare: 10, peucommun: 37, commun: 49 }   // s3-35 : 100 communes (patch467)
     : p === 'ES' ? { legendaire: 71, epique: 242, rare: 799, peucommun: 3006, commun: 4021 }   // patch541 : 8 132 + 7 (Andorre)
+    : S4_INFOS[p] ? Object.assign({}, {"IT":{"peucommun":2918,"commun":3905,"rare":774,"epique":230,"legendaire":69},"DE":{"legendaire":94,"epique":313,"peucommun":3974,"commun":5316,"rare":1054},"NL":{"epique":10,"commun":169,"peucommun":127,"rare":33,"legendaire":3},"PT":{"peucommun":114,"rare":30,"commun":152,"epique":9,"legendaire":3}}[p])   // patch576
     : { legendaire: 27, epique: 218, rare: 652, peucommun: 953, commun: 260 };   // s3-5 : 2 110 communes
   for(const e of terraCollection.values()) if(paysDuCode(e.code) === p && e.tierSize) t[e.tier.id] = Number(e.tierSize);
   const r = {};
@@ -34138,12 +34223,12 @@ function tcTotauxSuisse(){ return tcTotauxPays('CH'); }
 function tcTotalSuisse(){ return tcTotalPays('CH'); }
 function tcDoublonsVue(vue){ let n = 0; for(const e of vue.values()) n += Math.max(0, libresTerra(e)); return n; }
 function tcCompteurHtml(totalFrance){
-  const n = { FR: 0, CH: 0, BE: 0, LU: 0, ES: 0 };   // patch462 : la Belgique aussi ; patch467 : le Luxembourg
+  const n = { FR: 0, CH: 0, BE: 0, LU: 0, ES: 0, IT: 0, DE: 0, NL: 0, PT: 0 };   // patch462 : la Belgique aussi ; patch467 : le Luxembourg
   for(const e of terraCollection.values()) n[paysDuCode(e.code)]++;
   const p = tcPays();
   if(p !== 'FR')
-    return `<span class="coll-compteur"><b>${fmtNombre(n[p])}</b> / ${fmtNombre(tcTotalPays(p))} communes ${p === 'BE' ? 'belges' : p === 'LU' ? 'luxembourgeoises' : p === 'ES' ? 'd’Espagne et d’Andorre' : 'suisses'} <span class="om-compteur">· <b>${fmtNombre(collectionMetro() + collectionOutremer().n)}</b> en France</span></span>`;
-  const etr = tpPaysOuverts().filter(x => x !== 'FR').map(x => ` <span class="om-compteur">· <b>${fmtNombre(n[x])}</b> / ${fmtNombre(tcTotalPays(x))} ${x === 'LU' ? 'au' : 'en'} ${TP_NOMS[x]}</span>`).join('');
+    return `<span class="coll-compteur"><b>${fmtNombre(n[p])}</b> / ${fmtNombre(tcTotalPays(p))} communes ${S4_INFOS[p] ? S4_INFOS[p].adj : p === 'BE' ? 'belges' : p === 'LU' ? 'luxembourgeoises' : p === 'ES' ? 'd’Espagne et d’Andorre' : 'suisses'} <span class="om-compteur">· <b>${fmtNombre(collectionMetro() + collectionOutremer().n)}</b> en France</span></span>`;
+  const etr = tpPaysOuverts().filter(x => x !== 'FR').map(x => ` <span class="om-compteur">· <b>${fmtNombre(n[x])}</b> / ${fmtNombre(tcTotalPays(x))} ${S4_INFOS[x] ? S4_INFOS[x].dans : (x === 'LU' ? 'au ' : 'en ') + TP_NOMS[x]}</span>`).join('');
   return compteurCollectionHtml(totalFrance).replace(/<\/span>$/, etr + '</span>');
 }
 
@@ -34476,6 +34561,7 @@ document.body.classList.toggle('suisse-on', !!SUISSE);
 document.body.classList.toggle('belgique-on', !!BELGIQUE);   // patch462 : la règle de la Belgique
 document.body.classList.toggle('luxembourg-on', !!LUXEMBOURG);   // patch467 : la règle du Luxembourg
 document.body.classList.toggle('espagne-on', !!ESPAGNE);   // patch541
+document.body.classList.toggle('saison4-on', !!SAISON4);   // patch576
 document.addEventListener('click', (e) => {
   const a = e.target.closest('#panel-regles .rg-lien');
   if(!a) return;
@@ -35648,7 +35734,7 @@ function s3DessinerOrdres(ctx, liste){
   const codes = new Set(L.map(o => String(o.code)));
   const vue = vueCarteUnites(30);
   const u = 1 / (echelleCarte() * mapZoom);
-  const px = mapZoom < 2 ? 7 : mapZoom < 12 ? 10 : 15;
+  const px = zoomRel() < 2 ? 7 : zoomRel() < 12 ? 10 : 15;
   const r = px * u, t = (Date.now() / 1400) % 1;
   for(const c of liste){
     if(!codes.has(String(c.code))) continue;
@@ -36776,14 +36862,14 @@ document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape' && documen
 // 5 communes au moins (Glaris, Bâle-Ville et Vianden n'en ont que 3) ; l'Espagne et l'Andorre le jour de leur ouverture
 function depsPaquet(){
   return Object.keys(DEPT_NAMES).filter(d => (COMMUNES_PAR_DEPT[d] || 0) >= 5
-    && ((!estProvinceEs(d) && d !== 'AND') || ESPAGNE_OUVERTE));
+    && ((!estProvinceEs(d) && d !== 'AND') || ESPAGNE_OUVERTE) && (!estDepS4(d) || SAISON4_OUVERTE));   // patch576
 }
 function depPaysNom(d){
   return estCanton(d) ? 'Suisse' : estProvinceBe(d) ? 'Belgique' : estCantonLu(d) ? 'Luxembourg'
-    : (estProvinceEs(d) || d === 'AND') ? 'Espagne et Andorre' : 'France';
+    : (estProvinceEs(d) || d === 'AND') ? 'Espagne et Andorre' : estDepS4(d) ? S4_INFOS[s4PaysDep(d)].nom : 'France';
 }
 function depsPaquetOptions(opt){
-  const ordre = ['France', 'Belgique', 'Luxembourg', 'Suisse', 'Espagne et Andorre'], groupes = {};
+  const ordre = ['France', 'Belgique', 'Luxembourg', 'Suisse', 'Espagne et Andorre', 'Italie', 'Allemagne', 'Pays-Bas', 'Portugal'], groupes = {};
   for(const d of depsPaquet()) (groupes[depPaysNom(d)] = groupes[depPaysNom(d)] || []).push(d);
   return ordre.filter(p => groupes[p]).map(p => {
     const ds = groupes[p].sort((x, y) => p === 'France' ? x.localeCompare(y, 'fr', { numeric: true }) : String(DEPT_NAMES[x]).localeCompare(String(DEPT_NAMES[y]), 'fr'));
@@ -36795,12 +36881,13 @@ function depsPaquetOptions(opt){
 // ---------- patch566 : filtrer les cibles d'attaque par pays (idée d'Arkhannou) ----------
 function paysDuDep(d){
   d = String(d || '').toUpperCase();
-  return estCanton(d) ? 'CH' : estProvinceBe(d) ? 'BE' : estCantonLu(d) ? 'LU' : (estProvinceEs(d) || d === 'AND') ? 'ES' : 'FR';
+  return s4PaysDep(d) || (estCanton(d) ? 'CH' : estProvinceBe(d) ? 'BE' : estCantonLu(d) ? 'LU' : (estProvinceEs(d) || d === 'AND') ? 'ES' : 'FR');   // patch576
 }
 const CBP = { choix: (() => { try{ return localStorage.getItem('tf-combat-pays') || 'tous'; }catch(e){ return 'tous'; } })() };
 function cbpPays(){
   return [['FR', '🇫🇷', 'France'], ['BE', '🇧🇪', 'Belgique'], ['LU', '🇱🇺', 'Luxembourg'], ['CH', '🇨🇭', 'Suisse'], ['ES', '🇪🇸', 'Espagne']]
-    .filter(([c]) => c === 'FR' || (c === 'BE' && BELGIQUE) || (c === 'LU' && LUXEMBOURG) || (c === 'CH' && SUISSE) || (c === 'ES' && ESPAGNE));
+    .concat(S4_ORDRE.map(c => [c, S4_INFOS[c].emoji, S4_INFOS[c].nom]))   // patch576
+    .filter(([c]) => c === 'FR' || (c === 'BE' && BELGIQUE) || (c === 'LU' && LUXEMBOURG) || (c === 'CH' && SUISSE) || (c === 'ES' && ESPAGNE) || (S4_INFOS[c] && SAISON4));
 }
 function cbpRendre(){
   const apres = document.getElementById('combatFilters');

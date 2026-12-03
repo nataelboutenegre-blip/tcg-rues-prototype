@@ -9975,6 +9975,30 @@ body.espagne-on .tp-pays button{ padding:8px 8px; gap:4px; }
   body.espagne-on .tp-pays .tp-long{ display:inline; } body.espagne-on .tp-pays .tp-court{ display:none; } }
 .paquet.paquet-es .paquet-etiquette .tp-drap{ width:30px; height:20px; }
 .es-badge{ background:#AA151B; color:#fff; } .ad-badge{ background:#10069F; color:#fff; } .mc-badge{ background:#CE1126; color:#fff; }
+/* patch576 : saison 4 — Italie, Allemagne, Pays-Bas, Portugal */
+.s4-badge{ color:#fff; } .s4-badge-it{ background:#0A7A3E; } .s4-badge-de{ background:#2A2A2A; } .s4-badge-nl{ background:#21468B; } .s4-badge-pt{ background:#046A38; }
+.s4-badge svg{ width:15px; height:10px; border-radius:2px; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+.card.s4-it .carte-lisere span:nth-child(1), .mini.s4-it .mini-lisere span:nth-child(1){ background:#009246; }
+.card.s4-it .carte-lisere span:nth-child(2), .mini.s4-it .mini-lisere span:nth-child(2){ background:#fff; }
+.card.s4-it .carte-lisere span:nth-child(3), .mini.s4-it .mini-lisere span:nth-child(3){ background:#CE2B37; }
+.card.s4-de .carte-lisere span:nth-child(1), .mini.s4-de .mini-lisere span:nth-child(1){ background:#111; }
+.card.s4-de .carte-lisere span:nth-child(2), .mini.s4-de .mini-lisere span:nth-child(2){ background:#DD0000; }
+.card.s4-de .carte-lisere span:nth-child(3), .mini.s4-de .mini-lisere span:nth-child(3){ background:#FFCE00; }
+.card.s4-nl .carte-lisere span:nth-child(1), .mini.s4-nl .mini-lisere span:nth-child(1){ background:#AE1C28; }
+.card.s4-nl .carte-lisere span:nth-child(2), .mini.s4-nl .mini-lisere span:nth-child(2){ background:#fff; }
+.card.s4-nl .carte-lisere span:nth-child(3), .mini.s4-nl .mini-lisere span:nth-child(3){ background:#21468B; }
+.card.s4-pt .carte-lisere span:nth-child(1), .mini.s4-pt .mini-lisere span:nth-child(1){ background:#046A38; }
+.card.s4-pt .carte-lisere span:nth-child(2), .mini.s4-pt .mini-lisere span:nth-child(2){ background:#FFE900; }
+.card.s4-pt .carte-lisere span:nth-child(3), .mini.s4-pt .mini-lisere span:nth-child(3){ background:#DA291C; }
+.paquet.paquet-it .paquet-etiquette .tp-drap, .paquet.paquet-de .paquet-etiquette .tp-drap, .paquet.paquet-nl .paquet-etiquette .tp-drap, .paquet.paquet-pt .paquet-etiquette .tp-drap{ width:30px; height:20px; }
+/* neuf pays : les drapeaux seuls sur deux rangées si besoin, et le nom du pays choisi */
+body.saison4-on .tp-pays{ flex-wrap:wrap; gap:4px; justify-content:center; border-radius:18px; width:auto; }
+body.saison4-on .tp-pays button{ padding:7px 9px; gap:5px; font-size:.82rem; }
+body.saison4-on .tp-pays small{ display:none; }
+body.saison4-on .tp-pays button:not(.on) .tp-nom{ display:none; }
+body.saison4-on .tp-pays .tp-long{ display:inline; } body.saison4-on .tp-pays .tp-court{ display:none; }
+body.saison4-on .tp-pays button.on{ box-shadow:inset 0 0 0 1px rgba(240,180,41,.6); }
+body.saison4-on .cbp{ flex-wrap:wrap; }
 .es-badge svg, .ad-badge svg, .mc-badge svg{ width:15px; height:10px; border-radius:2px; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
 .card.espagne .carte-lisere span:nth-child(odd), .mini.espagne .mini-lisere span:nth-child(odd){ background:#AA151B; }
 .card.espagne .carte-lisere span:nth-child(2), .mini.espagne .mini-lisere span:nth-child(2){ background:#F1BF00; }
@@ -10078,7 +10102,7 @@ body.espagne-on .tp-pays button{ padding:8px 8px; gap:4px; }
 
 /* patch418 : règles de la saison 3, chacune visible quand sa nouveauté s'allume */
 #panel-regles [data-s3]{ display:none !important; }
-body.siege-on #panel-regles [data-s3="siege"], body.suisse-on #panel-regles [data-s3="suisse"], body.belgique-on #panel-regles [data-s3="belgique"], body.luxembourg-on #panel-regles [data-s3="luxembourg"], body.espagne-on #panel-regles [data-s3="espagne"],
+body.siege-on #panel-regles [data-s3="siege"], body.suisse-on #panel-regles [data-s3="suisse"], body.belgique-on #panel-regles [data-s3="belgique"], body.luxembourg-on #panel-regles [data-s3="luxembourg"], body.espagne-on #panel-regles [data-s3="espagne"], body.saison4-on #panel-regles [data-s3="saison4"],
 body.zone-on #panel-regles [data-s3="zone"]{ display:revert !important; }
 body.siege-on #panel-regles [data-s2="des"]{ display:none !important; }
 #panel-regles .rg-lien{ color:#FFB27A; font-weight:700; }

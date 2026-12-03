@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '78aae978ef43';
+const VERSION_JEU = '98ce9ada0508';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -2611,15 +2611,15 @@ let BATIMENTS = null;              // mes_batiments() ; null = bâtiments fermé
 let BATIMENTS_CARTE = new Map();   // code -> { fonderie: { moi, pret }, forteresse: { moi, pret } }
 // patch397 : bâtiments et garnison sur les cartes ; GN_VUES = communes vues en garnison (Combat)
 const GN_VUES = new Set();
-const MBT_NOM = { forteresse: 'Forteresse', fonderie: 'Fonderie', banque: 'Banque', centre: 'Centre de recherche', radar: 'Radar', artillerie: 'Artillerie', centrale: 'Centrale de clan' };   // patch456
+const MBT_NOM = { forteresse: 'Forteresse', fonderie: 'Fonderie', banque: 'Banque', centre: 'Centre de recherche', radar: 'Radar', artillerie: 'Artillerie', centrale: 'Centrale de clan', port: 'Port' };   // patch456, patch584
 function btPucesHtml(code){
   code = String(code);
   const bt = BATIMENTS_CARTE.get(code) || {}, out = [];
   const g = typeof garnisonsMoi !== 'undefined' ? garnisonsMoi.get(code) : null;
   if(g) out.push(`<span class="mbt mbt-g" title="Ta garnison : ${Number(g.energie) || 0} / 10">${ICONE_BOUCLIER}<b>Garnison ${Number(g.energie) || 0}/10</b></span>`);
   else if(GN_VUES.has(code)) out.push(`<span class="mbt mbt-g" title="En garnison : une victoire sur deux annulée">${ICONE_BOUCLIER}<b>Garnison</b></span>`);
-  const ico = { forteresse: ICONE_FORTERESSE, fonderie: ICONE_FONDERIE, banque: ICONE_BANQUE, centre: ICONE_CENTRE, radar: ICONE_RADAR, artillerie: ICONE_ARTILLERIE, centrale: ICONE_CENTRALE };   // patch456
-  for(const t of ['forteresse', 'fonderie', 'banque', 'centre', 'radar', 'artillerie', 'centrale']){
+  const ico = { forteresse: ICONE_FORTERESSE, fonderie: ICONE_FONDERIE, banque: ICONE_BANQUE, centre: ICONE_CENTRE, radar: ICONE_RADAR, artillerie: ICONE_ARTILLERIE, centrale: ICONE_CENTRALE, port: ICONE_PORT };   // patch456, patch584
+  for(const t of ['forteresse', 'fonderie', 'banque', 'centre', 'radar', 'artillerie', 'centrale', 'port']){
     if(!bt[t]) continue;
     out.push(`<span class="mbt${bt[t].moi ? ' moi' : ''}${bt[t].pret ? '' : ' chantier'}" title="${MBT_NOM[t]}${bt[t].moi ? ' (à toi)' : ''}${bt[t].pret ? '' : ', en construction'}">${ico[t]}<b>${t === 'centre' ? 'Centre' : t === 'centrale' ? 'Centrale' : MBT_NOM[t]}</b></span>`);
   }
@@ -4480,11 +4480,13 @@ function ouvrirPanneau(code, xCss, yCss){
       if(bt.centre) t.push(bt.centre.radar ? 'Centre de recherche (vu par ton Radar)' : 'Centre de recherche dévoilé');
       if(bt.banque) t.push(bt.banque.pret ? 'Banque (vue par ton Radar)' : 'Banque en chantier (vue par ton Radar)');   // patch375
       if(bt.artillerie) t.push(bt.artillerie.pret ? 'Artillerie' : 'Artillerie en construction');   // patch456
+      if(bt.port) t.push(bt.port.pret ? 'Port' : 'Port en construction');   // patch584
       if(bt.centrale) t.push(bt.centrale.pret ? 'Centrale de clan' : 'Centrale de clan en construction');
       if(t.length) lignes.push(['Bâtiment', t.join(' + ')]);
     }
   }
   if(c.pop != null) lignes.push(['Population', nbFr(c.pop)]);
+  if(c.pop != null && typeof s4Troupes === 'function' && s4Troupes()) lignes.push(['Troupes', nbFr(s4TroupesDe(c.pop))]);   // patch584
   if(mienne && c.rank) lignes.push([estOutremerCode(code) ? 'Rang outre-mer' : estSuisseCode(code) ? 'Rang en Suisse' : estBelgeCode(code) ? 'Rang en Belgique' : estLuxCode(code) ? 'Rang au Luxembourg' : estIberCode(code) ? iberRang(code) : estS4Code(code) ? s4RangLong(code) : 'Rang national', nbFr(c.rank) + '<sup>e</sup>']);   // patch220
   lignes.push(['Propriétaire', mienne
     ? '<b>Toi</b>'
@@ -4584,7 +4586,7 @@ function ouvrirPanneau(code, xCss, yCss){
     ${eccBlocFiche(code, c, !!mienne)}
     ${allie && clanP ? `<p class="pc-allie-bandeau">${blasonHtml(clanP.tag, clanP.couleur, true)}<span>Commune de ton clan</span></p>` : ''}
     ${alerte}${typeof s3OrdreFiche === 'function' ? s3OrdreFiche(code, c, !!mienne, !!allie) : ''}
-    ${gnBloc}${btEtat}${typeof s3EtatFiche === 'function' ? s3EtatFiche(code, c, !!mienne) : ''}
+    ${gnBloc}${btEtat}${typeof s3EtatFiche === 'function' ? s3EtatFiche(code, c, !!mienne) : ''}${typeof s4EtatPort === 'function' ? s4EtatPort(code, c, !!mienne) : ''}
     ${propose ? `<p class="pc-propose">${ICONES_PC.echange}<span>${echapperHtml(propose)}</span></p>` : ''}
     <div class="pc-lignes">${lignes.map(([a, b]) => `<div class="pc-ligne"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
     ${bombeNoteFiche(code, c, !!mienne)}
@@ -4780,7 +4782,7 @@ function omfBombesBatiments(ctx, contours, P, larg, haut, grand){
   for(const code in contours){
     const bt = BATIMENTS_CARTE.get(String(code));
     if(!bt) continue;
-    const types = ['fonderie', 'forteresse', 'centre', 'banque', 'radar', 'artillerie', 'centrale'].filter(t => bt[t] && BT_TRACES[t]);   // patch456
+    const types = ['fonderie', 'forteresse', 'centre', 'banque', 'radar', 'artillerie', 'centrale', 'port'].filter(t => bt[t] && BT_TRACES[t]);   // patch456, patch584
     if(!types.length) continue;
     let anneau = contours[code][0];
     for(const a of contours[code]) if(a.length > anneau.length) anneau = a;
@@ -12283,6 +12285,9 @@ async function chargerBatiments(){
     if(typeof s3Charger === 'function') s3Charger();   // patch456
     if(typeof objCharger === 'function') objCharger();   // patch458
     document.body.classList.toggle('art-on', !!BATIMENTS.artilleries_ouvertes);   // patch457
+    document.body.classList.toggle('troupes-on', !!(BATIMENTS.troupes && BATIMENTS.troupes.actif));   // patch584
+    document.body.classList.toggle('port-on', !!BATIMENTS.ports_ouverts);
+    if(BATIMENTS.ports_ouverts && typeof s4Littoral === 'function') s4Littoral('');
     if(!document.querySelector('#mapCalques [data-calque="batiments"]') && typeof rendreCalques === 'function') rendreCalques();   // patch244
     legendeSignature = '';
     if(typeof demanderDessin === 'function' && canvasActif()){ CV.donneesSignature = null; demanderDessin(); }
@@ -12329,7 +12334,7 @@ function btRembourse(type, code){
   return 0;
 }
 const btSousAssaut = (code) => typeof serieMienne === 'function' && serieMienne(code) > 0;
-const btNom = (type) => type === 'fonderie' ? 'Fonderie' : type === 'centre' ? 'Centre de recherche' : type === 'banque' ? 'Banque' : type === 'radar' ? 'Radar' : type === 'artillerie' ? 'Artillerie' : type === 'centrale' ? 'Centrale de clan' : 'Forteresse';   // patch456   // patch354, patch371
+const btNom = (type) => type === 'fonderie' ? 'Fonderie' : type === 'centre' ? 'Centre de recherche' : type === 'banque' ? 'Banque' : type === 'radar' ? 'Radar' : type === 'artillerie' ? 'Artillerie' : type === 'centrale' ? 'Centrale de clan' : type === 'port' ? 'Port' : 'Forteresse';   // patch456   // patch354, patch371
 function btAnnulerHtml(code, type){
   if(btSousAssaut(code)) return '<button type="button" class="bt-annuler" disabled>Annulation impossible pendant l’assaut</button>';
   const r = btRembourse(type, code), a = btArme === code + '|annuler-' + type, le = type === 'centre' || type === 'radar' ? 'le' : 'la';   // patch371
@@ -12493,6 +12498,7 @@ function blocBatimentsActions(code, c){
     boutons.push(`<button class="pc-action bt-action${arme('demenager') ? ' arme' : ''}" data-pc="bt-demenager" ${bloque ? 'disabled' : ''}>${ICONE_CENTRE}<span>${arme('demenager') ? `Confirmer : déménager le Centre de ${echapperHtml(B.centre.nom)} ici` : 'Déménager le Centre ici'}<small>${bloque || `Prêt dans ${h} h · ${B.preparation ? 'ta bombe suit, en pause pendant le chantier · ' : ''}<b class="bt-plus">${n ? n + ' Radar' + (n > 1 ? 's' : '') + ' le verrai' + (n > 1 ? 'ent' : 't') + ' ici' : 'aucun Radar ne le voit ici'}</b>`}</small></span><span class="prix">${net} ${ICONE_LINGOT}</span></button>`);
   }
   if(typeof s3BoutonsBt === 'function') boutons.push(...s3BoutonsBt(code, c));   // patch456
+  if(typeof s4BoutonsPort === 'function') boutons.push(...s4BoutonsPort(code, c));   // patch584
   return boutons.length ? `<p class="pc-titre-bt">Bâtiments</p><div class="pc-actions pc-actions-bt">${boutons.join('')}</div>` : '';
 }
 // patch371 : déménager son Centre (s2-115) : l'ancien rend 20, le nouveau coûte 40
@@ -12579,6 +12585,7 @@ function renderBatimentsBloc(){
     ${centreHtml()}
     ${radarHtml()}
     ${typeof s3ArtillerieHtml === 'function' ? s3ArtillerieHtml() : ''}
+    ${typeof s4PortHtml === 'function' ? s4PortHtml() : ''}
     ${B.banques_ouvertes ? `<div class="btl-titre">Banque <em>${B.banque ? 1 : 0} / 1</em></div>${B.banque && bqEpargne() ? banqueGestionHtml() : B.banque   /* patch364 */
       ? `<div class="btl banque"><span class="btl-ic">${ICONE_BANQUE}</span><span class="btl-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(B.banque.code)}">${echapperTexte(B.banque.nom)} (${echapperTexte(B.banque.dept)})</button><small>${btPretDans(B.banque) <= 0 ? `${Math.min(Number(bqReglage('reserve', 60)), Number(B.banque.contenu) || 0)} / ${bqReglage('reserve', 60)} lingots à l’abri · secrète` : 'En construction · secrète'}</small></span>${btPretDans(B.banque) <= 0 ? '<span class="btl-etat ok">Active</span>' : `<span class="btl-etat cours">prête dans ${formatDuree(btPretDans(B.banque))}</span>`}</div>`
       : `<p class="gl-vide">${bqReglage('prix', 20)} lingots, une Fonderie demandée : ${bqEpargne() ? `une épargne jusqu’à ${bqReglage('reserve', 60)} lingots, +${bqReglage('interet', 10)} % par nuit, à l’abri du pillage des Fonderies` : `+${bqReglage('reserve', 60)} lingots de réserve, à l’abri du pillage des Fonderies`}. Ouvre une de tes communes sur la carte et choisis « Construire la Banque ici ». Elle est secrète.</p>`}` : ''}
@@ -13634,7 +13641,7 @@ function dessinerBatimentsCanvas(ctx, liste){
     if(!bt) continue;
     const x = c.x, y = c.y;
     if(x < vue[0] || x > vue[2] || y < vue[1] || y > vue[3]) continue;
-    const types = ['fonderie', 'forteresse', 'centre', 'banque', 'radar', 'artillerie', 'centrale'].filter(t => bt[t] && BT_TRACES[t]);   // patch456   // patch260, patch354, patch371
+    const types = ['fonderie', 'forteresse', 'centre', 'banque', 'radar', 'artillerie', 'centrale', 'port'].filter(t => bt[t] && BT_TRACES[t]);   // patch456, patch584   // patch260, patch354, patch371
     types.forEach((t, i) => {
       const r = 10 * e;   // patch294 : plus grands (7 avant)
       // patch244 : à droite du point et de son étoile (rayon 7 au plus), côte à côte s'il y en a deux
@@ -30359,8 +30366,8 @@ document.getElementById('objBandeau')?.addEventListener('click', objOuvrirFeuill
 // Une case dans Mon front, un écran Bâtiments (les miens / ceux des autres),
 // la fiche d'un bâtiment et le choix du style à la construction. Les Banques
 // n'apparaissent jamais chez les autres ; un Centre seulement une fois dévoilé.
-var BT_STYLES_DEFAUT = { fonderie: ['brique', 'acier'], forteresse: ['chateau', 'bastion', 'tour'], banque: ['classique', 'coffre'], centre: ['labo', 'bunker'], radar: ['parabole', 'dome', 'pylone'], artillerie: ['canon'], centrale: ['turbine'] };   // patch456   // patch371
-var BT_STYLE_NOMS = { canon: 'Canon', turbine: 'Turbine', brique: 'Brique', acier: 'Acier', chateau: 'Château fort', bastion: 'Bastion', tour: 'Tour de guet', classique: 'Classique', coffre: 'Coffre-fort', labo: 'Laboratoire', bunker: 'Bunker', parabole: 'Parabole', dome: 'Radôme', pylone: 'Pylône' };
+var BT_STYLES_DEFAUT = { fonderie: ['brique', 'acier'], forteresse: ['chateau', 'bastion', 'tour'], banque: ['classique', 'coffre'], centre: ['labo', 'bunker'], radar: ['parabole', 'dome', 'pylone'], artillerie: ['canon'], centrale: ['turbine'], port: ['quai'] };   // patch456   // patch371
+var BT_STYLE_NOMS = { quai: 'Quai', canon: 'Canon', turbine: 'Turbine', brique: 'Brique', acier: 'Acier', chateau: 'Château fort', bastion: 'Bastion', tour: 'Tour de guet', classique: 'Classique', coffre: 'Coffre-fort', labo: 'Laboratoire', bunker: 'Bunker', parabole: 'Parabole', dome: 'Radôme', pylone: 'Pylône' };
 var BTE = { vue: 'miens', type: '', region: '', tri: 'recents', q: '', lignes: [], total: null, totalSansFiltre: null, decalage: 0, charge: false, erreur: '', req: 0, minuteur: 0 };
 var BTS = { code: null, type: null, style: null };
 function btStyles(type){
@@ -30372,7 +30379,7 @@ function btStyleNom(s){ return BT_STYLE_NOMS[s] || (s ? s[0].toUpperCase() + s.s
 function btImg(type, style, taille, cls){
   return `<img class="bt-px${cls ? ' ' + cls : ''}" src="batiments/${type}-${btStyleDe(type, style)}.svg" width="${taille}" height="${taille}" alt="" decoding="async">`;
 }
-const btFem = (type) => type !== 'centre' && type !== 'radar';   // la Fonderie, la Forteresse, la Banque ; le Centre, le Radar (patch371)
+const btFem = (type) => type !== 'centre' && type !== 'radar' && type !== 'port';   // la Fonderie, la Forteresse, la Banque ; le Centre, le Radar (patch371)
 function btMiens(){
   if(!BATIMENTS) return [];
   const l = [];
@@ -30382,6 +30389,7 @@ function btMiens(){
   if(BATIMENTS.centre) l.push(Object.assign({}, BATIMENTS.centre, { type: 'centre' }));
   if(BATIMENTS.radar) l.push(Object.assign({}, BATIMENTS.radar, { type: 'radar' }));   // patch371
   if(BATIMENTS.artillerie && BATIMENTS.artilleries_ouvertes) l.push(Object.assign({}, BATIMENTS.artillerie, { type: 'artillerie' }));   // patch456
+  if(BATIMENTS.port && BATIMENTS.ports_ouverts) l.push(Object.assign({}, BATIMENTS.port, { type: 'port' }));   // patch584
   return l;
 }
 function btEffetTexte(type, moi){
@@ -30391,6 +30399,7 @@ function btEffetTexte(type, moi){
   if(type === 'radar') return `Voit les Centres de recherche et les Banques à moins de ${rdReglage('portee_km', 50)} km, même secrets`;   // patch371, patch375
   if(type === 'artillerie') return `Supprime le malus de distance des sièges à ${s3ArtR('portee_km', 50)} km. Secrète tant qu’elle ne tire pas`;   // patch456
   if(type === 'centrale') return `${(S3C.centrale && S3C.centrale.part) || 8} énergie par jour pour chaque membre de son clan`;
+  if(type === 'port') return `Ses troupes traversent la mer : contre une commune du littoral à moins de ${s4PortR('portee_km', 150)} km, elles comptent comme si elles étaient à côté`;   // patch584
   return 'Il prépare une bombe. Le prendre fait perdre la bombe à son propriétaire';
 }
 function btEtatMien(b){
@@ -30399,6 +30408,7 @@ function btEtatMien(b){
   if(b.type === 'forteresse') return { t: `−${btReglage('forteresse_defense', 15)} % aux attaquants`, c: 'ok' };
   if(b.type === 'banque') return bqReperee().length ? { t: `Repérée par un Radar · ${Math.floor(Number(b.contenu) || 0)} lingots`, c: 'rouge' } : { t: `Secrète · ${Math.floor(Number(b.contenu) || 0)} lingots`, c: 'or' };   // patch375
   if(b.type === 'artillerie') return b.devoilee ? { t: 'Visible : elle a tiré', c: 'rouge' } : { t: 'Secrète', c: 'or' };   // patch456
+  if(b.type === 'port') return { t: `Portée ${Number(b.portee_km) || s4PortR('portee_km', 150)} km`, c: 'ok' };   // patch584
   if(b.type === 'radar'){ const n = (b.voit || []).length + (b.voit_banques || []).length; return n ? { t: `${n} bâtiment${n > 1 ? 's' : ''} en vue`, c: 'rouge' } : { t: 'Rien en vue', c: 'ok' }; }   // patch371, patch375
   return b.devoile ? { t: 'Dévoilé : bombe en préparation', c: 'rouge' }
     : (BATIMENTS && (BATIMENTS.repere_par || []).length) ? { t: 'Repéré par un Radar', c: 'rouge' } : { t: 'Secret', c: 'or' };   // patch371
@@ -30485,7 +30495,7 @@ function btMiensHtml(){
 }
 function btAutresHtml(){
   const regions = [...new Set(Object.values(DEP_REGION))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const types = [['', 'Tous'], ['fonderie', 'Fonderies'], ['forteresse', 'Forteresses'], ['radar', 'Radars'], ['centre', 'Centres'], ['banque', 'Banques'], ['artillerie', 'Artilleries'], ['centrale', 'Centrales']];   // patch456   // patch371, patch375
+  const types = [['', 'Tous'], ['fonderie', 'Fonderies'], ['forteresse', 'Forteresses'], ['radar', 'Radars'], ['centre', 'Centres'], ['banque', 'Banques'], ['artillerie', 'Artilleries'], ['centrale', 'Centrales'], ['port', 'Ports']];   // patch456   // patch371, patch375
   return `<div class="bte-outils">
     <div class="bte-recherche"><label class="bte-sr" for="bteRecherche">Rechercher un joueur ou une commune</label>
       <svg class="bte-loupe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -30783,7 +30793,7 @@ function bthCreer(){
   return d;
 }
 function bthQuoi(x){
-  const nom = { fonderie: 'Fonderie', forteresse: 'Forteresse', banque: 'Banque', centre: 'Centre de recherche', radar: 'Radar', artillerie: 'Artillerie', centrale: 'Centrale de clan' }[x.t] || 'bâtiment';
+  const nom = { fonderie: 'Fonderie', forteresse: 'Forteresse', banque: 'Banque', centre: 'Centre de recherche', radar: 'Radar', artillerie: 'Artillerie', centrale: 'Centrale de clan', port: 'Port' }[x.t] || 'bâtiment';
   const fem = ['fonderie', 'forteresse', 'banque', 'artillerie', 'centrale'].includes(x.t);
   return { nom, fem };
 }
@@ -33764,7 +33774,7 @@ function sgRendre(){
       </div>`;   // patch497 : le minuteur
   }
   const lignes = `<div class="sg-lignes">
-      <div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>
+      ${typeof s4SiegeLigne === 'function' ? s4SiegeLigne(a, procheTxt, multTxt) : `<div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>`}
       ${typeof s3SiegeLigne === 'function' ? s3SiegeLigne(a) : ''}
       <div class="sg-l"><span>Garnison</span><span>${bcl > 0 ? `bouclier de <b>${sgNb(bcl)}</b> points` : 'aucune'}</span></div>
       <div class="sg-l"><span>Bâtiment</span><span>${a.forteresse ? 'Forteresse : <b>résistance × 1,5</b>' : 'aucun'}</span></div>
@@ -34157,7 +34167,7 @@ function sgCalcHtml(a){
   return `<details class="sg-calc"${SG.calc ? ' open' : ''}><summary data-sg="calc">Comment c'est calculé ?</summary>
     <ul>
       <li><b>Chaque énergie</b> fait 12 points sur la jauge, au hasard entre 10 et 14.</li>
-      <li><b>Tes dégâts</b> dépendent de tes communes à moins de 20 km (aucune : −20 %, une ou deux : −10 %, trois à cinq : normal, six ou plus : +10 %). Zone bombardée +15 % (et, à partir du 6 décembre, long siège 20 % plus rapide), ta Forteresse à côté +10 %, débutant +50 % sur les communes jusqu'à rare sans garnison. Ici : <b>${multTxt}</b>.</li>
+      <li><b>Tes dégâts</b> ${typeof s4Troupes === 'function' && s4Troupes() ? `dépendent de tes troupes à moins de 20 km (1 % de la population de tes communes) : aucune commune −20 %, puis de normal à +30 % (370 troupes : +10 %) ; contre une commune du littoral, celles autour de ton Port comptent aussi.` : 'dépendent de tes communes à moins de 20 km (aucune : −20 %, une ou deux : −10 %, trois à cinq : normal, six ou plus : +10 %).'} Zone bombardée +15 % (et, à partir du 6 décembre, long siège 20 % plus rapide), ta Forteresse à côté +10 %, débutant +50 % sur les communes jusqu'à rare sans garnison. Ici : <b>${multTxt}</b>.</li>
       ${typeof s3SiegeCalc === 'function' ? s3SiegeCalc() : ''}
       <li><b>Résistance</b> : commune et peu commune 55, rare 65, épique 125, légendaire 250. Forteresse sur place × 1,5. <b>Rempart</b> : +5 % par commune du propriétaire à moins de 10 km au-delà de 3 (+50 % au plus). Une rébellion que tu finances la baisse.</li>
       <li><b>La nuit</b> (0 h – 7 h) : les attaques font moitié moins de dégâts. L'énergie mise en attente avant minuit attend 7 h, sauf si tu relances le siège pendant la nuit.</li>
@@ -35063,6 +35073,7 @@ function pertesTexte(infos){
     if(x.t === 'forteresse') return '<b>ta Forteresse</b>';
     if(x.t === 'radar') return '<b>ton Radar</b>';
     if(x.t === 'artillerie') return '<b>ton Artillerie</b>';   // patch456
+    if(x.t === 'port') return '<b>ton Port</b>';   // patch584
     if(x.t === 'centrale') return '<b>la Centrale de ton clan</b>';
     if(x.t === 'centre') return '<b>ton Centre de recherche</b>' + (x.bombe ? ' et <b>ta bombe en préparation</b>' : '');
     return '';
@@ -35568,9 +35579,93 @@ var ICONE_CENTRALE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="no
 var ICONE_CIBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2"/></svg>';
 if(typeof BT_TRACES !== 'undefined' && BT_TRACES){
   BT_TRACES.artillerie = [new Path2D('M3.6 13.8 16.4 7l1.8 3.2L5.4 17M18.8 8l2.2-1.2M10.5 18.5h9.5M10.6 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0')];
+  BT_TRACES.port = [new Path2D('M12 3a2 2 0 1 1 0 4a2 2 0 1 1 0-4M12 7v14M8 11h8M5 14a7 7 0 0 0 14 0')];   // patch584
   BT_TRACES.centrale = [new Path2D('M4.5 21c1.4-3.6 1.4-8.4 0-12h7c-1.4 3.6-1.4 8.4 0 12zM14 21v-8h6.5v8M2.5 21h19'), new Path2D('M18.4 13.8l-2.6 3.7h1.7l-1 2.6 2.9-3.9h-1.7z')];
 }
 function s3Art(){ return !!(BATIMENTS && BATIMENTS.artilleries_ouvertes); }
+// patch584 : saison 4, les troupes et le Port (s4-5)
+var ICONE_PORT = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0 0 14 0"/></g></svg>';
+function s4Troupes(){ const T = BATIMENTS && BATIMENTS.troupes; return !!(T && T.actif); }
+function s4TrR(k, d){ const T = BATIMENTS && BATIMENTS.troupes; return T && T[k] != null ? Number(T[k]) : d; }
+function s4Port(){ return !!(BATIMENTS && BATIMENTS.ports_ouverts); }
+function s4PortR(k, d){ const R = BATIMENTS && BATIMENTS.port_reglages; return R && R[k] != null ? R[k] : d; }
+function s4TroupesDe(pop){ return Math.round((Number(pop) || 0) * s4TrR('pct', 0.01)); }
+function s4TroupesMult(t){ return Math.min(s4TrR('max', 1.3), Math.max(s4TrR('min', 1), 1.1 + s4TrR('pente', 0.15) * Math.log10(Math.max(Number(t) || 0, 0.01) / s4TrR('median', 370)))); }
+// mes troupes autour d'une de mes communes (elle comprise), comme le serveur
+function s4TroupesAutour(code){
+  const o = collectionMap.get(String(code));
+  if(!o || o.lat == null) return 0;
+  const r = s4TrR('rayon_km', 20);
+  let pop = 0;
+  for(const c of collectionMap.values()){
+    if(c.lat == null) continue;
+    if(String(o.dept).length === 3 ? c.dept === o.dept : distanceKm(Number(o.lat), Number(o.lon), Number(c.lat), Number(c.lon)) <= r) pop += Number(c.pop) || 0;
+  }
+  return Math.round(pop * s4TrR('pct', 0.01));
+}
+let S4_LITTORAL = null, s4LittoralCharge = null;
+function s4Littoral(code){
+  if(S4_LITTORAL) return S4_LITTORAL.has(String(code));
+  if(!s4LittoralCharge && s4Port()){
+    s4LittoralCharge = fetch('data/littoral.json?v=1').then(r => r.json()).then(l => {
+      S4_LITTORAL = new Set(l);
+      if(panneauCommune){ const a = panneauAncre; try{ ouvrirPanneau(panneauCommune, a ? a.x : 40, a ? a.y : 40); }catch(e){} }
+    }).catch(() => { s4LittoralCharge = null; });
+  }
+  return false;
+}
+// la fiche : construire ou déplacer le Port (une de mes communes au bord de la mer)
+function s4BoutonsPort(code, c){
+  if(!s4Port() || !s4Littoral(code)) return [];
+  const P = BATIMENTS.port, h = btReglage('construction_h', 6), nl = lingotsActuels();
+  if(!P){
+    const prix = s4PortR('prix', 20), a = btArme === code + '|port';
+    const bloque = !mesFonderies().length ? 'Il te faut d’abord une Fonderie' : nl < prix ? `Il te faut ${prix} lingots (tu en as ${nl})` : '';
+    return [`<button class="pc-action bt-action${a ? ' arme' : ''}" data-pc="bt-construire" data-bt="port" ${bloque ? 'disabled' : ''}>${ICONE_PORT}<span>${a ? `Confirmer : ${prix} lingots` : 'Construire le Port ici'}<small>${bloque || `Prêt dans ${h} h · un seul · <b class="bt-plus">tes troupes traversent la mer jusqu’à ${s4PortR('portee_km', 150)} km</b>`}</small></span><span class="prix">${prix} ${ICONE_LINGOT}</span></button>`];
+  }
+  if(P.code !== code && btPretDans(P) <= 0){
+    const pd = s4PortR('deplacer_prix', 10), a = btArme === code + '|portdep';
+    const bloque = nl < pd ? `Il te faut ${pd} lingots (tu en as ${nl})` : '';
+    return [`<button class="pc-action bt-action${a ? ' arme' : ''}" data-pc="s4-port-dep" ${bloque ? 'disabled' : ''}>${ICONE_PORT}<span>${a ? `Confirmer : le Port de ${echapperHtml(P.nom)} vient ici` : 'Déplacer le Port ici'}<small>${bloque || `Prêt dans ${h} h · sans effet pendant le chantier`}</small></span><span class="prix">${pd} ${ICONE_LINGOT}</span></button>`];
+  }
+  return [];
+}
+// la fiche de la commune du Port
+function s4EtatPort(code, c, mienne){
+  if(!mienne || !s4Port()) return '';
+  const P = BATIMENTS.port;
+  if(!P || P.code !== code) return '';
+  const pret = btPretDans(P) <= 0, po = Number(P.portee_km) || s4PortR('portee_km', 150);
+  return `<div class="bt bt-port"><div class="bt-haut">${ICONE_PORT}Port <b>${pret ? `portée ${po} km par la mer` : (P.deplacee ? 'en route · ' : '') + 'prêt dans ' + formatDuree(btPretDans(P))}</b></div>
+    <p class="bt-txt">Contre une commune du littoral à moins de ${po} km d’ici, tes troupes autour du Port (<b>${nbFr(s4TroupesAutour(code))}</b> à ${s4TrR('rayon_km', 20)} km) comptent comme si elles étaient à côté de la cible. Visible de tous. Si on te prend ${echapperHtml(c.nom)} ou qu’une bombe tombe ici, il est détruit.</p>
+    ${pret ? '' : P.deplacee ? btDepAnnHtml(P, 'port') : btAnnulerHtml(code, 'port')}</div>`;
+}
+// QG › Bâtiments : le bloc du Port
+function s4PortHtml(){
+  if(!s4Port()) return '';
+  const P = BATIMENTS.port, prix = s4PortR('prix', 20), po = Number(P && P.portee_km) || s4PortR('portee_km', 150);
+  let corps;
+  if(!P) corps = `<p class="gl-vide">${prix} lingots, une Fonderie demandée, sur une de tes communes au bord de la mer : ouvre-la sur la carte et choisis « Construire le Port ici ». Contre une commune du littoral à moins de ${po} km par la mer, tes troupes autour du Port comptent comme si elles étaient à côté de la cible. Visible de tous.</p>`;
+  else {
+    const pret = btPretDans(P) <= 0, a = btArme === P.code + '|annuler-port';
+    const fin = pret ? '<span class="btl-etat ok">En service</span>'
+      : P.deplacee ? `<span class="btl-etat cours">en route · ${formatDuree(btPretDans(P))}</span>${btDepAnnHtml(P, 'port')}`
+      : `<button type="button" class="gl-r bt-ann${a ? ' arme' : ''}" data-bt-annuler="${echapperTexte(P.code)}" data-bt-type="port">${a ? 'Confirmer ?' : 'Annuler'}</button>`;
+    const sous = pret ? `Portée ${po} km par la mer · ${nbFr(s4TroupesAutour(P.code))} troupes autour` : `Prêt dans ${formatDuree(btPretDans(P))}${P.deplacee ? '' : ` · ${prix} lingots rendus si tu annules`}`;
+    corps = `<div class="btl"><span class="btl-ic">${ICONE_PORT}</span><span class="btl-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(P.code)}">${echapperTexte(P.nom)} (${echapperTexte(P.dept)})</button><small>${sous}</small></span>${fin}</div>
+      ${pret ? `<p class="gl-vide">Pour le déplacer (${s4PortR('deplacer_prix', 10)} lingots) : ouvre une autre de tes communes au bord de la mer et choisis « Déplacer le Port ici ».</p>` : ''}`;
+  }
+  return `<div class="btl-titre">Port <em>${P ? 1 : 0} / 1</em></div>${corps}`;
+}
+// la feuille de siège : les troupes à la place du nombre de communes
+function s4SiegeLigne(a, procheTxt, multTxt){
+  if(!a.troupes_actives) return `<div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>`;
+  const t = Math.round(Number(a.troupes) || 0), p = a.port, tp = p ? Math.round(Number(p.troupes) || 0) : 0, proches = Number(a.proches) || 0;
+  const portGagne = p && tp > (proches > 0 ? t : -1);
+  let h = `<div class="sg-l"><span>Tes troupes à ${s4TrR('rayon_km', 20)} km</span><span>${proches > 0 ? `<b>${nbFr(t)}</b>` : 'aucune commune'}${portGagne ? '' : ' · ' + multTxt}</span></div>`;
+  if(p) h += `<div class="sg-l s4-port-sg"><span>${ICONE_PORT}Par ton Port</span><span>${echapperHtml(p.nom)} à ${p.km} km : <b>${nbFr(tp)}</b> troupes${portGagne ? ' · ' + multTxt : ''}</span></div>`;
+  return h;
+}
 function s3ArtR(k, d){ const R = BATIMENTS && BATIMENTS.artillerie_reglages; return R && R[k] != null ? R[k] : d; }
 // patch583 : le missile (un tir d'Artillerie ; côté serveur, une bombe de niveau 0 et de 5 km)
 function s3Missile(){ return !!(s3Art() && BATIMENTS.missile && BATIMENTS.missile.ouvert); }
@@ -35761,6 +35856,17 @@ function s3BoutonsBt(code, c){
 }
 function s3ClicPanneau(quoi, code, b){
   const rouvrir = () => { const a = panneauAncre; ouvrirPanneau(code, a ? a.x : 40, a ? a.y : 40); };
+  if(quoi === 's4-port-dep'){   // patch584 : déplacer le Port, en deux temps
+    if(btArme !== code + '|portdep'){ btArme = code + '|portdep'; rouvrir(); return true; }
+    btArme = null; b.disabled = true;
+    sb.rpc('port_deplacer', { p_vers: code }).then(async ({ error }) => {
+      if(error) notifier({ type: 'erreur', titre: 'Port', texte: messageLisible(error.message) });
+      else notifier({ type: 'succes', titre: 'Port en route', texte: `Prêt dans ${btReglage('construction_h', 6)} h.` });
+      await chargerBatiments();
+      if(panneauCommune === code) rouvrir();
+    });
+    return true;
+  }
   if(quoi === 's3-ordre'){ b.disabled = true; s3Action('clan_ordre_poser', { p_code: code }, () => notifier({ type: 'succes', titre: 'Cible du clan', texte: 'Ton clan la voit sur sa carte et dans Mon front. Lance un appel à l’assaut pour prévenir tout le monde.' }), true); return true; }
   if(quoi === 's3-appel'){ b.disabled = true; s3Action('clan_ordre_appel', { p_id: Number(b.dataset.id) }, s3AppelFait, true); return true; }
   if(quoi === 's3-retirer'){
@@ -35871,6 +35977,7 @@ function s3ArtillerieHtml(){
 function s3SiegeLigne(a){
   if(!s3Art()) return '';
   const proches = Number(a.proches) || 0;
+  if(a.port) return '';   // patch584 : le Port fait mieux que l'Artillerie
   if(a.artillerie){
     const x = a.artillerie;
     return `<div class="sg-l s3-sg"><span>${ICONE_ARTILLERIE}Artillerie</span><span>${echapperHtml(x.nom)} à ${s3Km(x.km)} km : <b class="sg-plus">malus supprimé</b>, ${x.cout} % d’énergie en plus</span></div>`;
@@ -36375,16 +36482,16 @@ function btNiv(type, code){
   const n = Math.max(1, Math.min(3, Number(e.niveau) || 1));
   return { ...e, n, R, val: R.val[n - 1], suiv: n < 3 ? R.val[n] : null, prix: n < 3 ? R.prix[n - 1] : null };
 }
-const BTN_NOMS = { fonderie: 'la Fonderie', banque: 'la Banque', radar: 'le Radar', artillerie: 'l’Artillerie', forteresse: 'la Forteresse' };
+const BTN_NOMS = { fonderie: 'la Fonderie', banque: 'la Banque', radar: 'le Radar', artillerie: 'l’Artillerie', forteresse: 'la Forteresse', port: 'le Port' };
 function btNivGain(type, e){
   if(type === 'fonderie') return `réserve <b>+${e.suiv - e.val}</b>`;
   if(type === 'banque') return `réserve <b>${e.suiv}</b>`;
   if(type === 'radar') return `voit à <b>${e.suiv} km</b>`;
-  if(type === 'artillerie') return `portée <b>${e.suiv} km</b>`;
+  if(type === 'artillerie' || type === 'port') return `portée <b>${e.suiv} km</b>`;
   return `appui à <b>${e.suiv} km</b>`;
 }
 function btNivUnite(type){
-  return { fonderie: 'réserve en plus', banque: 'réserve', radar: 'km de vue', artillerie: 'km de portée', forteresse: 'km d’appui' }[type] || '';
+  return { fonderie: 'réserve en plus', banque: 'réserve', radar: 'km de vue', artillerie: 'km de portée', forteresse: 'km d’appui', port: 'km de portée' }[type] || '';
 }
 function btNivHeure(iso){ const d = new Date(iso); return `${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`; }
 function btNivPied(type, code){
@@ -36405,7 +36512,7 @@ function btNivTypeDe(ligne){
   if(!btNivIcones){
     btNivIcones = {};
     const t = document.createElement('span');
-    for(const [k, v] of [['fonderie', ICONE_FONDERIE], ['forteresse', ICONE_FORTERESSE], ['radar', ICONE_RADAR], ['artillerie', typeof ICONE_ARTILLERIE !== 'undefined' ? ICONE_ARTILLERIE : ''], ['banque', ICONE_BANQUE]]){ t.innerHTML = v; btNivIcones[k] = t.innerHTML; }
+    for(const [k, v] of [['fonderie', ICONE_FONDERIE], ['forteresse', ICONE_FORTERESSE], ['radar', ICONE_RADAR], ['artillerie', typeof ICONE_ARTILLERIE !== 'undefined' ? ICONE_ARTILLERIE : ''], ['banque', ICONE_BANQUE], ['port', typeof ICONE_PORT !== 'undefined' ? ICONE_PORT : '']]){ t.innerHTML = v; btNivIcones[k] = t.innerHTML; }
   }
   const h = ic.innerHTML;
   return Object.keys(btNivIcones).find(k => btNivIcones[k] && btNivIcones[k] === h) || null;
@@ -36435,7 +36542,7 @@ function btNivFermer(){ document.getElementById('bnFeuille')?.remove(); }
 function btNivOuvrir(type, code){
   const e = btNiv(type, code);
   if(!e || e.n >= 3 || e.vise) return;
-  const b = (BATIMENTS && [BATIMENTS.banque, BATIMENTS.radar, BATIMENTS.artillerie, ...(BATIMENTS.fonderies || []), ...(typeof mesForteresses === 'function' ? mesForteresses() : [])]
+  const b = (BATIMENTS && [BATIMENTS.banque, BATIMENTS.radar, BATIMENTS.artillerie, BATIMENTS.port, ...(BATIMENTS.fonderies || []), ...(typeof mesForteresses === 'function' ? mesForteresses() : [])]
     .find(x => x && String(x.code) === String(code))) || {};
   const nom = b.nom ? `${b.nom}${b.dept ? ` (${b.dept})` : ''}` : code;
   const fmt = (v) => type === 'fonderie' ? '+' + v : String(v);

@@ -10120,7 +10120,12 @@ body.saison4-on .cbp{ flex-wrap:wrap; }
 
 /* patch418 : règles de la saison 3, chacune visible quand sa nouveauté s'allume */
 #panel-regles [data-s3]{ display:none !important; }
-.pc-actions .pc-action.s3-missile{ grid-column:1 / -1; }   /* patch583 : le missile, sur toute la largeur */
+.pc-actions .pc-action.s3-missile{ grid-column:1 / -1; }
+/* patch584 : les troupes et le Port */
+.s4-avec-troupes{ display:none; }
+body.troupes-on .s4-avec-troupes{ display:inline; }
+body.troupes-on .s4-sans-troupes{ display:none; }
+.sg-l.s4-port-sg svg, .bt-port .bt-haut svg{ width:15px; height:15px; vertical-align:-2px; margin-right:4px; color:#6EC3F0; }   /* patch583 : le missile, sur toute la largeur */
 .pc-action.s3-missile .s3-mi-ic{ font-style:normal; font-size:1.15rem; line-height:1; flex:none; }
 body.siege-on #panel-regles [data-s3="siege"], body.suisse-on #panel-regles [data-s3="suisse"], body.belgique-on #panel-regles [data-s3="belgique"], body.luxembourg-on #panel-regles [data-s3="luxembourg"], body.espagne-on #panel-regles [data-s3="espagne"], body.saison4-on #panel-regles [data-s3="saison4"],
 body.zone-on #panel-regles [data-s3="zone"]{ display:revert !important; }
@@ -11094,7 +11099,7 @@ html.topo .nom-s2{ display: none; }
 .sg-l.s3-sg svg{ width: 14px; height: 14px; color: #FFB27A; }
 /* patch457 : les règles de l'Artillerie, de la Centrale et des ordres, montrées quand le serveur les allume */
 #panel-regles [data-s3="artillerie"], #panel-regles [data-s3="centrale"], #panel-regles [data-s3="ordres"]{ display:none !important; }
-body.missile-on #panel-regles [data-s3="missile"], body.art-on #panel-regles [data-s3="artillerie"], body.centrale-on #panel-regles [data-s3="centrale"], body.ordres-on #panel-regles [data-s3="ordres"]{ display:revert !important; }
+body.troupes-on #panel-regles [data-s3="troupes"], body.port-on #panel-regles [data-s3="port"], body.missile-on #panel-regles [data-s3="missile"], body.art-on #panel-regles [data-s3="artillerie"], body.centrale-on #panel-regles [data-s3="centrale"], body.ordres-on #panel-regles [data-s3="ordres"]{ display:revert !important; }
 /* patch458 : clans S3 — défense alliée, objectif de la semaine */
 .sga h2{ color: #FFB3AE; }
 .sga-note{ font-size: .8rem; line-height: 1.5; color: #C6D2E2; margin: 0 0 10px; }

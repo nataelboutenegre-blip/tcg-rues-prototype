@@ -1,4 +1,5 @@
 # L'altitude de chaque commune du jeu (minimum, moyenne, maximum), pour les règles de relief (saison 4, en cours de saison).
+# Vérifié le 03/12 sur la Savoie (dalles fabriquées depuis les SRTM de la maquette) : 7 m d'écart médian avec la maquette.
 # Source : les dalles « Terrain Tiles » d'Amazon (format terrarium, zoom 9, environ 200 à 300 m par point), données
 # libres (SRTM, ETOPO1, GMTED… : attribution dans les mentions légales).
 #   python3 relief.py tuiles                → tuiles-z9.json (les dalles à télécharger, d'après les contours du jeu)

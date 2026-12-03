@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TerraFront — le relief : télécharge les dalles d'altitude nécessaires (≈ 900, environ 80 Mo) et les range dans un zip.
+# TerraFront — le relief : télécharge les dalles d'altitude nécessaires (906, de 100 à 150 Mo selon le relief) et les range dans un zip.
 # Source : « Terrain Tiles » sur Amazon (données libres, sans clé). Rien à installer : Python seul suffit.
 # Usage, depuis le dossier du jeu :
 #   cd ~/Code/tcg-rues-prototype && python3 _donnees/relief/telecharger-relief.py

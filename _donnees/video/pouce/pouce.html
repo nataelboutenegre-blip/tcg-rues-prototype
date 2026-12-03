@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+// « Pouce » : captures du vrai jeu (banc-pouce.py) dans un téléphone, un pouce dessiné, des sous-titres. 525 images à 30 i/s.
+const L=1080,H=1920, OR='#F0B429', NUIT='#0B1A33';
+const c=document.getElementById('c'), ctx=c.getContext('2d');
+const K=1.85, EW=390*K, EH=844*K, EX=(L-EW)/2, EY=92, FIN=525, S6=450;
+const NOMS=['a0','a1','t01','t02','t03','t04','t05','t06','t07','t08','t09','t10','f0','m1','m2','s1','s2','c1'], IMG={};
+const ease=x=>{ x=Math.max(0,Math.min(1,x)); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
+const sortie=x=>{ x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); };
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+// l'écran affiché : [image de début, capture, durée du fondu]
+const ECRANS=[[0,'a0',0],[12,'a1',3],...[...Array(10)].map((_,i)=>[16+i*5,'t'+String(i+1).padStart(2,'0'),0]),[86,'f0',7],[190,'m1',8],[220,'m2',6],[272,'s1',8],[322,'s2',7],[376,'m1',8],[394,'c1',8]];
+// le pouce : [image, x, y] en pixels de l'écran du jeu ; les appuis
+const POUCE=[[0,350,960],[14,275,800],[64,275,800],[80,215,398],[85,215,398],[98,340,880],[160,340,880],[176,215,646],[181,215,646],[194,340,900],[204,330,860],[216,203,334],[220,203,334],[232,320,720],[250,320,720],[262,215,714],[267,215,714],[280,345,900],[304,345,900],[318,215,741],[323,215,741],[336,350,930],[450,350,960]];
+const APPUIS=[80,176,216,262,318];
+const TITRES=[[8,84,'Je tape le nom de ma ville.'],[94,184,'Elle est à quelqu’un d’autre.'],[196,268,'Pas pour longtemps.'],[280,372,'Il se défend. Moi aussi.'],[400,446,'Saint-Flour est à moi.']];
+const ETIQ=[[276,372,'3 h plus tard'],[380,446,'30 min plus tard']];
+function ecranA(f){ let i=0; for(let k=0;k<ECRANS.length;k++) if(ECRANS[k][0]<=f) i=k; return i; }
+function pouceA(f){ let i=0; for(let k=0;k<POUCE.length;k++) if(POUCE[k][0]<=f) i=k; const a=POUCE[i], b=POUCE[Math.min(i+1,POUCE.length-1)]; const t=b[0]>a[0]?ease((f-a[0])/(b[0]-a[0])):0;
+  let x=a[1]+(b[1]-a[1])*t, y=a[2]+(b[2]-a[2])*t; if(f>=16&&f<64){ const p=((f-16)%5)/5; y+=-10*Math.sin(Math.PI*p); x+=14*Math.sin((Math.floor((f-16)/5))*2.4); } return [x,y]; }
+function pouce(f, dy){ const [px,py]=pouceA(f); const X=EX+px*K, Y=EY+py*K+dy; let presse=0; for(const a of APPUIS){ if(f>=a-2&&f<a+5) presse=Math.max(presse,1-Math.abs(f-a-1)/5); } if(f>=16&&f<64) presse=Math.max(presse,0.5*Math.sin(Math.PI*(((f-16)%5)/5)));
+  ctx.save(); ctx.translate(X,Y); ctx.rotate(-0.5); const e=0.7*(1-0.05*presse); ctx.scale(e,e);
+  ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=36; ctx.shadowOffsetY=14-8*presse;
+  const g=ctx.createLinearGradient(-90,0,90,0); g.addColorStop(0,'#F2C6A2'); g.addColorStop(0.55,'#E7B08A'); g.addColorStop(1,'#C98F68'); ctx.fillStyle=g;
+  ctx.beginPath(); ctx.moveTo(-82,10); ctx.bezierCurveTo(-84,-70,-52,-104,0,-104); ctx.bezierCurveTo(54,-104,84,-70,84,10); ctx.lineTo(112,1500); ctx.lineTo(-104,1500); ctx.closePath(); ctx.fill();
+  ctx.shadowColor='transparent'; ctx.fillStyle='rgba(255,236,222,.55)'; ctx.beginPath(); ctx.moveTo(-50,-22); ctx.bezierCurveTo(-52,-70,-30,-88,0,-88); ctx.bezierCurveTo(32,-88,52,-70,50,-22); ctx.bezierCurveTo(30,-8,-30,-8,-50,-22); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(150,96,64,.35)'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-58,150); ctx.quadraticCurveTo(0,166,62,150); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-60,176); ctx.quadraticCurveTo(0,190,64,176); ctx.stroke();
+  ctx.restore(); }
+function onde(f){ for(const a of APPUIS){ if(f<a||f>a+11) continue; const t=(f-a)/11, p=POUCE.find(k=>k[0]===a); const X=EX+p[1]*K, Y=EY+p[2]*K; ctx.save(); ctx.globalAlpha=0.75*(1-t); ctx.strokeStyle='#fff'; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(X,Y-28,24+90*sortie(t),0,7); ctx.stroke(); ctx.restore(); } }
+function telephone(f, dy){ const i=ecranA(f), E=ECRANS[i]; const B=18;
+  ctx.save(); ctx.translate(0,dy); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=70; ctx.shadowOffsetY=24; ctx.fillStyle='#05080F'; rr(EX-B,EY-B,EW+2*B,EH+2*B,74); ctx.fill(); ctx.shadowColor='transparent'; ctx.strokeStyle='#2A3A55'; ctx.lineWidth=3; rr(EX-B,EY-B,EW+2*B,EH+2*B,74); ctx.stroke();
+  rr(EX,EY,EW,EH,58); ctx.clip(); const prec=i>0?ECRANS[i-1][1]:E[1]; const a=E[2]?Math.min(1,(f-E[0]+1)/E[2]):1;
+  if(a<1) ctx.drawImage(IMG[prec],EX,EY,EW,EH); ctx.globalAlpha=a; ctx.drawImage(IMG[E[1]],EX,EY,EW,EH); ctx.globalAlpha=1;
+  if(f>=198&&f<218){ const t=((f-198)%10)/10, X=EX+195*K, Y=EY+327*K; ctx.globalAlpha=0.9*(1-t); ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(X,Y,50+60*t,0,7); ctx.stroke(); ctx.globalAlpha=1; }
+  // la prise : un anneau d'or qui s'ouvre sur la commune
+  if(f>=394&&f<430){ const t=(f-394)/36, X=EX+195*K, Y=EY+327*K; ctx.globalAlpha=0.9*(1-t); ctx.strokeStyle=OR; ctx.lineWidth=12*(1-t)+3; ctx.beginPath(); ctx.arc(X,Y,40+330*sortie(t),0,7); ctx.stroke(); ctx.globalAlpha=1; }
+  ctx.restore(); onde(f-0); }
+function sousTitre(t,a){ ctx.save(); ctx.globalAlpha=a; ctx.font='700 56px Poppins'; const w=ctx.measureText(t).width+72; ctx.fillStyle='rgba(3,6,12,.92)'; rr(L/2-w/2,1742,w,100,26); ctx.fill(); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(t,L/2,1811); ctx.restore(); }
+function etiquette(t,a){ ctx.save(); ctx.globalAlpha=a; ctx.font='700 44px Poppins'; const w=ctx.measureText(t).width+64; ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=20; ctx.fillStyle=OR; rr(L/2-w/2,26,w,78,39); ctx.fill(); ctx.shadowColor='transparent'; ctx.fillStyle=NUIT; ctx.textAlign='center'; ctx.fillText(t,L/2,81); ctx.restore(); }
+function texte(t,x,y,px,police,col,a,maxi){ ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,a)); const f=()=>`${police==='Anton'?400:700} ${px}px ${police}`; ctx.font=f(); while(maxi&&px>30&&ctx.measureText(t).width>maxi){ px-=4; ctx.font=f(); } ctx.textAlign='center'; ctx.fillStyle=col; ctx.fillText(t,x,y); ctx.restore(); }
+function dessiner(f){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#11254A'); g.addColorStop(1,'#060F1C'); ctx.fillStyle=g; ctx.fillRect(0,0,L,H);
+  const entree=(1-sortie(f/12))*1900, depart=f>=S6?ease((f-S6)/16)*2000:0, dy=entree+depart;
+  if(f<S6+16){ telephone(Math.min(f,S6-1),dy); pouce(Math.min(f,S6-1),dy+(f<10?(1-sortie(f/10))*600:0));
+    for(const [a,b,t] of ETIQ) if(f>=a&&f<b+6) etiquette(t, sortie((f-a)/6)*(1-sortie((f-b)/6)));
+    for(const [a,b,t] of TITRES) if(f>=a&&f<b+5) sousTitre(t, sortie((f-a)/5)*(1-sortie((f-b)/5))); }
+  if(f>=S6+6){ const k=f-S6-6, e=0.8+0.2*sortie(k/8);
+    ctx.save(); ctx.globalAlpha=sortie(k/6); ctx.translate(L/2,560); ctx.scale(e,e); ctx.fillStyle=OR; rr(-105,-105,210,210,46); ctx.fill(); ctx.fillStyle=NUIT; ctx.font='400 184px Anton'; ctx.textAlign='center'; ctx.fillText('T',0,70); ctx.restore();
+    texte('ET TA VILLE,',L/2,900,150,'Anton','#fff',sortie((k-6)/8),L-90); texte('ELLE EST À QUI ?',L/2,1070,150,'Anton',OR,sortie((k-12)/8),L-90);
+    texte('Chaque commune est une carte.',L/2,1220,50,'Poppins','#C9D6E6',sortie((k-22)/10)); texte('Une seule personne peut la tenir.',L/2,1290,50,'Poppins','#C9D6E6',sortie((k-26)/10));
+    const a=sortie((k-34)/10); ctx.save(); ctx.globalAlpha=a; ctx.font='700 50px Poppins'; const t='terrafront.fr · gratuit', w=ctx.measureText(t).width+86; ctx.fillStyle=OR; rr(L/2-w/2,1400,w,98,49); ctx.fill(); ctx.fillStyle=NUIT; ctx.textAlign='center'; ctx.fillText(t,L/2,1466); ctx.restore(); } }
+window.image=(f)=>{ dessiner(f); return c.toDataURL('image/jpeg',0.93); };
+(async()=>{ await Promise.all(NOMS.map(n=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>{ IMG[n]=i; ok(); }; i.onerror=ko; i.src='cap/'+n+'.png'; })));
+  await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Poppins'); window.PRET=NOMS.length; })();
+</script></body></html>

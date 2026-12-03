@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '94437880d669';
+const VERSION_JEU = '718211fef3f9';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -2840,6 +2840,8 @@ function signalerGesteCanvas(){
   CV.finGeste = setTimeout(() => { CV.geste = false; demanderDessin(); if(!BFX && typeof bfxAuto === 'function') bfxAuto(); }, 160);   // patch377
 }
 
+// patch587 : une indication peinte sur le calque du relief (centre et demi-tailles en unités de carte)
+function r3T(x, y, rx, ry, px){ if(window.R3 && R3.peint && R3.ctxCalque) R3.tampon(x, y, rx, ry == null ? rx : ry, px); }
 function peindreMer(ctx){
   const L = CV.largeur * CV.dpr, H = CV.hauteur * CV.dpr;
   if(window.R3 && R3.peint){ ctx.fillStyle = '#0D1F3A'; ctx.fillRect(0, 0, L, H); return; }   // patch586 : une mer unie, la même sur toutes les images du relief
@@ -3220,7 +3222,7 @@ function dessinerCanvas(){
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if(!(window.R3 && R3.sansNoms)){   // patch586 : pas de noms sur l'image du lointain
-  if(SAISON4) dessinerCapitales(ctx);   // patch577
+  if(SAISON4) dessinerCapitales((window.R3 && R3.peint && R3.ctxCalque) || ctx);   // patch577
   dessinerNomsRegions(ctx);
   }
   memoriserInstantane(k, tx, ty);   // patch145
@@ -3310,6 +3312,7 @@ function dessinerTerritoiresCanvas(ctx, trait, k){
     ctx.setLineDash([]);
   }
   if(window.R3 && R3.sansNoms) return;   // patch586 : l'image du lointain n'a que les couleurs et les frontières
+  if(window.R3 && R3.peint) ctx = R3.calque(ctx);   // patch587 : la suite va sur le calque des indications
   if(CALQUES.raretes) dessinerMarqueursCanvas(ctx, liste, joueurs, k, mode === 'depts');
   if(SAISON2 && BOMBES_ZONES.length) dessinerZonesBombes(ctx, trait);   // patch260 : sous les bâtiments
   if(SAISON2 && CALQUES.batiments && BATIMENTS_CARTE.size) dessinerBatimentsCanvas(ctx, liste);   // patch243-244
@@ -3418,11 +3421,12 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
           }
         }
       }
+      const rl = (window.R3 && R3.peint) ? 2 : 1, ra = rl > 1 ? 1.7 : 1;   // patch587 : en relief, des limites de communes plus franches
       ctx.fillStyle = 'rgba(22,48,79,0.75)';
-      ctx.strokeStyle = '#20406A'; ctx.lineWidth = trait(0.6);
+      ctx.strokeStyle = rl > 1 ? '#2C5488' : '#20406A'; ctx.lineWidth = trait(0.6 * rl);
       ctx.fill(libres); ctx.stroke(libres);
       // patch403 : de loin, un territoire d'un seul tenant sans ses limites intérieures
-      const interieur = Math.max(0, Math.min(1, (mapZoom - 4) / 4));
+      const interieur = rl > 1 ? 1 : Math.max(0, Math.min(1, (mapZoom - 4) / 4));
 
       if(passage){
         ctx.fillStyle = COULEUR_MOI;
@@ -3446,8 +3450,8 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
           ctx.globalAlpha = eteinte ? 1 : opaciteJoueur(id, 0.9);
           ctx.fillStyle = eteinte ? '#1C2B45' : (COULEURS_FILTRE[t] || '#7E8BA0'); ctx.fill(p);
           if(interieur > 0){   // patch403
-            ctx.globalAlpha = opaciteJoueur(id, 0.55 * interieur);
-            ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(0.7); ctx.stroke(p);
+            ctx.globalAlpha = opaciteJoueur(id, Math.min(1, 0.55 * ra) * interieur);
+            ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(0.7 * rl); ctx.stroke(p);
           }
         }
         ctx.globalAlpha = 1;
@@ -3478,8 +3482,8 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
           ctx.restore();
         }
         if(interieur > 0){   // patch403
-          ctx.globalAlpha = opaciteJoueur(id, 0.55 * interieur);
-          ctx.strokeStyle = j.fonce; ctx.lineWidth = trait(0.7); ctx.stroke(p);
+          ctx.globalAlpha = opaciteJoueur(id, Math.min(1, 0.55 * ra) * interieur);
+          ctx.strokeStyle = rl > 1 ? '#07111F' : j.fonce; ctx.lineWidth = trait(0.7 * rl); ctx.stroke(p);
         }
         ctx.globalAlpha = 1;
       }
@@ -3491,7 +3495,7 @@ function dessinerFondsCanvas(ctx, trait, k, liste, joueurs){
           if(!j || !j.clan) continue;
           ctx.globalAlpha = opaciteJoueur(id, 0.92);
           ctx.fillStyle = j.clanCouleur; ctx.fill(p);
-          if(interieur > 0){ ctx.globalAlpha = opaciteJoueur(id, 0.45 * interieur); ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(0.7); ctx.stroke(p); }
+          if(interieur > 0){ ctx.globalAlpha = opaciteJoueur(id, Math.min(1, 0.45 * ra) * interieur); ctx.strokeStyle = '#07111F'; ctx.lineWidth = trait(0.7 * rl); ctx.stroke(p); }
           const bord = bordsP.get(id);
           if(bord){
             ctx.save(); ctx.clip(p);
@@ -3657,6 +3661,7 @@ function dessinerMarqueursCanvas(ctx, liste, joueurs, k, legendairesSeules){
     for(const c of liste){
       if(c.tier !== seuleLoin || c.x < vue[0] || c.x > vue[2] || c.y < vue[1] || c.y > vue[3] || !joueurs.get(c.joueur)) continue;
       ctx.globalAlpha = opaciteJoueur(c.joueur, 1);
+      r3T(c.x, c.y, 5 * e);   // patch587
       ctx.beginPath(); ctx.arc(c.x, c.y, (seuleLoin === 'rare' ? 2.4 : 3.2) * e, 0, Math.PI * 2);
       ctx.fillStyle = COULEURS_FILTRE[seuleLoin]; ctx.fill();
       ctx.strokeStyle = '#07111F'; ctx.lineWidth = 0.8 * e; ctx.stroke();
@@ -3673,6 +3678,7 @@ function dessinerMarqueursCanvas(ctx, liste, joueurs, k, legendairesSeules){
     const j = joueurs.get(c.joueur);
     if(!j) continue;
     ctx.globalAlpha = opaciteJoueur(c.joueur, 1);
+    r3T(x, y, (au ? 12 : c.tier === 'legendaire' ? 9 : 4.5) * e);   // patch587
     if(au){ dessinerEtoileAurore(ctx, x, y, (j.moi ? 6.5 : 6) * e); ctx.globalAlpha = 1; continue; }
     if(c.tier === 'legendaire'){
       const r = (j.moi ? 7 : 6) * e;
@@ -4320,6 +4326,7 @@ function dessinerCapitales(ctx){
   for(const [, lat, lon] of S4_CAPITALES){
     const p = project(lat, lon), x = p.x * MAP_W * ech + mapPanX * d, y = p.y * MAP_H * ech + mapPanY * d;
     if(x < -r * 2 || y < -r * 2 || x > CV.largeur * d + r * 2 || y > CV.hauteur * d + r * 2) continue;
+    r3T(x, y, r * 1.6, r * 1.6, true);   // patch587
     ctx.beginPath();   // une couronne
     ctx.moveTo(x - r, y + r * 0.62); ctx.lineTo(x - r, y - r * 0.55); ctx.lineTo(x - r * 0.48, y - r * 0.02); ctx.lineTo(x, y - r * 0.85);
     ctx.lineTo(x + r * 0.48, y - r * 0.02); ctx.lineTo(x + r, y - r * 0.55); ctx.lineTo(x + r, y + r * 0.62); ctx.closePath();
@@ -12998,12 +13005,14 @@ function dessinerZonesBombes(ctx, trait){
     const cx = p.x * MAP_W, cy = p.y * MAP_H;
     const ry = z.rayon_km / 111.19 / (latMax - latMin) * MAP_H;
     const rx = z.rayon_km / (111.19 * Math.cos(z.lat * Math.PI / 180)) / (lonMax - lonMin) * MAP_W;
-    ctx.save();
-    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(229,72,77,0.15)'; ctx.fill();
-    ctx.setLineDash([trait(6), trait(4)]);
-    ctx.strokeStyle = 'rgba(255,90,82,0.95)'; ctx.lineWidth = trait(1.8); ctx.stroke();
-    ctx.setLineDash([]);
+    const cs = (window.R3 && R3.peint && R3.ctxSol) || ctx;   // patch587 : en relief, le cercle reste posé au sol
+    cs.save();
+    cs.beginPath(); cs.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    cs.fillStyle = 'rgba(229,72,77,0.15)'; cs.fill();
+    cs.setLineDash([trait(6), trait(4)]);
+    cs.strokeStyle = 'rgba(255,90,82,0.95)'; cs.lineWidth = trait(1.8); cs.stroke();
+    cs.setLineDash([]);
+    cs.restore();
     const f = trait(11), txt = `💥 +${btReglage('bombe_bonus', 15)} % · ${z.cible_nom || ''} · ${formatDuree(new Date(z.fin).getTime() - Date.now())}`;   // patch426
     ctx.font = `600 ${f}px "Instrument Sans", system-ui, sans-serif`;
     let w = ctx.measureText(txt).width + f * 1.2, h = f * 1.7, y = cy - ry - trait(6) - h;
@@ -13012,6 +13021,8 @@ function dessinerZonesBombes(ctx, trait){
     if(!complet){ h = trait(20); w = h; y = cy - ry - trait(3) - h; }   // la pastille
     const r = { x: cx - w / 2, y, w, h };
     poses.push(r); BOMBE_ETIQS.push(Object.assign({ z }, r));
+    r3T(cx, y + h / 2, w / 2 + trait(2), h / 2 + trait(2));   // patch587
+    ctx.save();
     ctx.fillStyle = 'rgba(229,72,77,0.92)';
     ctx.beginPath();
     if(ctx.roundRect) ctx.roundRect(r.x, y, w, h, h / 2); else ctx.rect(r.x, y, w, h);
@@ -13705,6 +13716,7 @@ function dessinerBatimentsCanvas(ctx, liste){
       const r = 10 * e;   // patch294 : plus grands (7 avant)
       // patch244 : à droite du point et de son étoile (rayon 7 au plus), côte à côte s'il y en a deux
       const cx = x + 9 * e + r + i * (2 * r + 2 * e), cy = y;
+      r3T(cx, cy, r * 2);   // patch587
       ctx.globalAlpha = bt[t].pret ? 1 : 0.65;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.save(); ctx.shadowColor = t === 'centre' ? 'rgba(255,90,82,.7)' : t === 'radar' ? 'rgba(110,195,240,.75)' : t === 'centrale' ? 'rgba(95,211,157,.75)' : 'rgba(255,150,60,.75)'; ctx.shadowBlur = 10;   // patch294 : un léger halo
@@ -13748,6 +13760,7 @@ function dessinerSiegesCanvas(ctx, liste){
     if(!j) continue;
     if(c.x < vue[0] || c.x > vue[2] || c.y < vue[1] || c.y > vue[3]) continue;
     const coul = j.moi ? '#F0B429' : '#E5484D';
+    r3T(c.x, c.y, rayon + ep + 6 * u);   // patch587
     ctx.save();
     ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(c.x, c.y, rayon, 0, Math.PI * 2);
@@ -13765,6 +13778,7 @@ function dessinerSiegesCanvas(ctx, liste){
       ctx.save();
       ctx.font = `700 ${f}px "Instrument Sans", system-ui, sans-serif`;
       const w = ctx.measureText(txt).width + 8 * u, h = 15 * u, x = c.x - w / 2, y = c.y + rayon + 4 * u;
+      r3T(c.x, y + h / 2, w / 2 + 2 * u, h / 2 + 2 * u);   // patch587
       ctx.fillStyle = j.moi ? 'rgba(240,180,41,.95)' : 'rgba(229,72,77,.95)';
       ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x, y, w, h, h / 2); else ctx.rect(x, y, w, h); ctx.fill();
       ctx.fillStyle = j.moi ? '#1A1404' : '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -13793,6 +13807,7 @@ function dessinerGarnisonsCanvas(ctx, liste){
     const h = zoomRel() < 3 ? 17 : 23;            // hauteur du bouclier à l'écran, en px
     const k = h * u / 24;
     const cx = x - (h * 0.5 + 6) * u, cy = y;   // à gauche du point (les bâtiments sont à droite)
+    r3T(cx, cy, h * u * 0.95);   // patch587
     ctx.save();
     ctx.translate(cx - 12 * k, cy - 12 * k); ctx.scale(k, k);
     ctx.shadowColor = coul[3]; ctx.shadowBlur = 8;
@@ -36064,6 +36079,7 @@ function s3DessinerOrdres(ctx, liste){
   for(const c of liste){
     if(!codes.has(String(c.code))) continue;
     if(c.x < vue[0] || c.x > vue[2] || c.y < vue[1] || c.y > vue[3]) continue;
+    r3T(c.x, c.y, r * 2.4);   // patch587
     ctx.save();
     ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, Math.PI * 2);

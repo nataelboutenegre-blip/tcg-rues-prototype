@@ -8,7 +8,7 @@
 'use strict';
 const R3 = window.R3 = { actif: false, peint: false, pret: false, erreur: null };
 const rad = (d) => d * Math.PI / 180, borne = (v, a, b) => Math.min(b, Math.max(a, v));
-const FOV = rad(34), TANF = Math.tan(FOV / 2), PENTE_MAX = 55, PENTE_DEPART = 46, EXAG = 2.3;
+const FOV = rad(34), TANF = Math.tan(FOV / 2), PENTE_MAX = 55, PENTE_DEPART = 46, EXAG = 2.3, EXAG_PRES = 1.6;
 const MER = [13 / 255, 31 / 255, 58 / 255];
 let gl, GL2, prog, U = {}, toileGL, wrap, K, HB, BW, BH, NF, NB, NC;
 let X0, Z0, TX, TZ, KM, HK;                 // origine et taille d'une dalle en unités de carte ; km par unité ; unités par mètre (exagéré)
@@ -17,6 +17,8 @@ const tuiles = new Map(); let enCours = 0, tGestion = 0, DALLES_MAX = 8;
 const cam = { x: 500, y: 0, z: 500, d: 2000, pente: 0, cap: 0 };
 let VP = new Float32Array(16), base = null, larg = 1, haut = 1, dpr = 1;
 let aDessiner = true, aPeindre = true, anim = null, memo = [0, 0, 0], ecrit = false, boucle = 0;
+let prog2, U2 = {}, texI, toileI, tampons = [], bufT = null, nbT = 0, ePeint = 1;
+const AW = 2048, AH = 1024; let at = null;   // la planche des indications : chacune y a sa case
 let seuilAvant = null, cacheBase = [null, '', null];
 let texB, texD, toileB, toileD, rectD = [0, 0, 1, 1], detailPret = false, tPeintBase = -1e9, signBase = '', TEXD = 2048;
 
@@ -42,7 +44,10 @@ function decoder(b64, w){   // entiers 16 bits (demi-mètres), chaque ligne en d
 }
 
 // ---------- caméra ----------
+// de loin le relief est grossi (sinon l'Europe paraît plate) ; de près il l'est moins, pour que les communes gardent leur forme
+function exageration(){ const k = borne(Math.log(cam.d * KM / 250) / Math.log(1500 / 250), 0, 1); return EXAG_PRES + (EXAG - EXAG_PRES) * k; }
 function calculerBase(){
+  HK = exageration() / (1000 * KM);
   const sb = Math.sin(rad(cam.cap)), cb = Math.cos(rad(cam.cap)), sp = Math.sin(rad(cam.pente)), cp = Math.cos(rad(cam.pente));
   const r = [cb, 0, sb], u = [sb * cp, sp, -cb * cp], f = [sb * sp, -cp, -cb * sp];
   const C = [cam.x - f[0] * cam.d, cam.y - f[1] * cam.d, cam.z - f[2] * cam.d];
@@ -155,13 +160,28 @@ void main(){
   vec3 n = normalize(vN);
   float d = max(dot(n, normalize(vec3(-.55, .62, -.56))), 0.);
   float pente = 1. - n.y;
-  float l = .46 + .87 * d;                                   // 1 sur le plat : les couleurs du jeu sont gardées
-  l *= mix(1., .86, smoothstep(.2, .75, pente));
+  float l = .57 + .69 * d;                                   // 1 sur le plat : les couleurs du jeu sont gardées
+  l *= mix(1., .90, smoothstep(.2, .75, pente));
   c *= l;
-  c += vec3(.16, .19, .24) * max(d - .62, 0.) * 2.2;         // les versants au soleil s'éclairent, même sur une terre sombre
+  c += vec3(.14, .17, .22) * max(d - .62, 0.) * 2.0;         // les versants au soleil s'éclairent, même sur une terre sombre
   c = mix(c, vec3(.90, .94, 1.) * min(l, 1.2), .22 * smoothstep(2300., 3300., vH));   // un voile de neige en haute montagne
   float f = smoothstep(uLoin * .52, uLoin, distance(vW, uCam));
   gl_FragColor = vec4(mix(c, uFond, f * .9), 1.); }`;
+// les indications (marqueurs, bâtiments, étiquettes…) : des vignettes droites, face à l'écran, découpées dans le calque
+const VST = `attribute vec2 aA; attribute float aH; attribute vec2 aC; attribute vec2 aT;
+uniform mat4 uVP; uniform float uEx; uniform vec2 uPx; uniform vec3 uCam; uniform float uD; uniform float uLoin;
+varying vec2 vUV; varying float vF;
+void main(){ vec3 w = vec3(aA.x, aH * uEx, aA.y);
+  vec4 p = uVP * vec4(w, 1.), q = uVP * vec4(mix(w, uCam, .04), 1.);   // q : un peu vers la caméra, pour ne pas se cacher dans sa propre pente
+  float s = clamp(uD / p.w, .6, 1.25);
+  p.xy += vec2(aC.x, -aC.y) * uPx * s * p.w;
+  p.z = q.z / q.w * p.w;
+  vUV = aT;
+  vF = 1. - .9 * smoothstep(uLoin * .52, uLoin, distance(w, uCam));
+  gl_Position = p; }`;
+const FST = `precision mediump float;
+uniform sampler2D uTI; varying vec2 vUV; varying float vF;
+void main(){ vec4 c = texture2D(uTI, vUV); if(c.a < .01) discard; gl_FragColor = c * vF; }`;
 function initGL(){
   const opt = { antialias: true, alpha: false, powerPreference: 'high-performance' };
   gl = toileGL.getContext('webgl2', opt); GL2 = !!gl;
@@ -171,6 +191,13 @@ function initGL(){
   ['aP', 'aH', 'aG'].forEach((n, i) => gl.bindAttribLocation(prog, i, n));
   gl.linkProgram(prog);
   if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  prog2 = gl.createProgram(); gl.attachShader(prog2, sh(gl.VERTEX_SHADER, VST)); gl.attachShader(prog2, sh(gl.FRAGMENT_SHADER, FST));
+  ['aA', 'aH', 'aC', 'aT'].forEach((n, i) => gl.bindAttribLocation(prog2, i, n));
+  gl.linkProgram(prog2);
+  if(!gl.getProgramParameter(prog2, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog2));
+  for(const n of ['uVP', 'uEx', 'uPx', 'uCam', 'uD', 'uLoin', 'uTI']) U2[n] = gl.getUniformLocation(prog2, n);
+  gl.useProgram(prog2); gl.uniform1i(U2.uTI, 2);
+  texI = gl.createTexture(); bufT = { v: gl.createBuffer(), i: gl.createBuffer() };
   gl.useProgram(prog);
   for(const n of ['uVP', 'uEx', 'uTB', 'uTD', 'uRB', 'uRD', 'uOnD', 'uCam', 'uFond', 'uLoin']) U[n] = gl.getUniformLocation(prog, n);
   for(let i = 0; i < 3; i++) gl.enableVertexAttribArray(i);
@@ -263,7 +290,7 @@ async function chargerTuile(m){
     if(tuiles.get(m.cle) !== t || !gl) return;
     t.H = decoder(R.b64, NF + 1);
     t.vbo = creerMorceau(t.H, NF + 1, 0, 0, NF, 1, t.x0, t.z0, TX / NF, TZ / NF, 350);
-    t.pret = true; aDessiner = true;
+    t.pret = true; aDessiner = true; construireTampons();
   }catch(e){ if(tuiles.get(m.cle) === t){ tuiles.delete(m.cle); m.rate = (m.rate || 0) + 1; } }
   finally{ enCours--; }
 }
@@ -295,6 +322,21 @@ function peindreToile(toile, zoom, dens, x0, y0){
   try{ dessinerCanvas(); }
   catch(err){ R3.erreur = err; }
   finally{ R3.peint = false; [CV.ctx, CV.dpr, CV.largeur, CV.hauteur, mapZoom, mapPanX, mapPanY, CV.geste] = sv; }
+}
+function construireTampons(){
+  if(!gl || !bufT) return;
+  const n = tampons.length, v = new Float32Array(n * 28), ix = new Uint32Array(n * 6);
+  for(let i = 0, o = 0; i < n; i++){
+    const [x, z, rx, rz, cx, cy, cw, ch] = tampons[i], h = altitude(x, z);
+    for(const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]){
+      v[o++] = x; v[o++] = z; v[o++] = h; v[o++] = sx * rx; v[o++] = sz * rz;
+      v[o++] = (cx + (sx > 0 ? cw : 0)) / AW; v[o++] = (cy + (sz > 0 ? ch : 0)) / AH;
+    }
+    const p = i * 4, q = i * 6; ix[q] = p; ix[q + 1] = p + 2; ix[q + 2] = p + 1; ix[q + 3] = p + 1; ix[q + 4] = p + 2; ix[q + 5] = p + 3;
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufT.v); gl.bufferData(gl.ARRAY_BUFFER, v, gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufT.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.DYNAMIC_DRAW);
+  nbT = n * 6; aDessiner = true;
 }
 function signature(){
   try{ return [jetonCarte(collectionMap), collectionMap.size, jetonCarte(othersMap), othersMap.size, showOthers ? 1 : 0, Object.keys(CALQUES).map(k => CALQUES[k] ? 1 : 0).join('')].join('|'); }
@@ -340,13 +382,23 @@ function peindre(t){
   const lw = (bx - ax) * 1.05, lh = (bz - az) * 1.05, forme = lw / lh;
   const tw = forme < .7 ? TEXD / 2 : TEXD, th = forme > 1.43 ? TEXD / 2 : TEXD;
   if(toileD.width !== tw || toileD.height !== th){ toileD.width = tw; toileD.height = th; }
+  if(!toileI){ toileI = document.createElement('canvas'); toileI.width = AW; toileI.height = AH; toileI.g = toileI.getContext('2d'); }
+  toileI.g.setTransform(1, 0, 0, 1, 0, 0); toileI.g.clearRect(0, 0, AW, AH);
   const densMax = Math.min(2, window.devicePixelRatio || 1), densMin = Math.min(1.25, densMax);
   const dens = borne(Math.min(tw / (lw * e), th / (lh * e)), densMin, densMax);
   const cw = tw / (dens * e), ch = th / (dens * e);
   const placer = (a, b, f, c) => (b - a) <= c ? (a + b) / 2 - c / 2 : (f < (a + b) / 2 ? a - c * .02 : b - c * .98);
   const x0 = placer(ax, bx, fx, cw), z0 = placer(az, bz, fz, ch);
+  tampons = []; R3.ctxSol = toileD.g; R3.ctxCalque = toileI.g;
+  at = { x: 0, y: 0, rang: 0, ouvert: false, k: e * dens, x0, z0 };
   peindreToile(toileD, mapZoom, dens, x0, z0);
+  if(at.ouvert) toileI.g.restore();
+  R3.ctxSol = R3.ctxCalque = null;
   envoyerTexture(texD, 1, toileD, true);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  envoyerTexture(texI, 2, toileI, false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  ePeint = e; construireTampons();
   rectD = [x0, z0, 1 / cw, 1 / ch]; detailPret = true;
   R3.msDetail = Math.round(performance.now() - t1); R3.dens = dens;
   aDessiner = true;
@@ -400,6 +452,18 @@ function image(t){
       if(!m.pres) m.pres = creerMorceau(HB, BW, m.tx * NB, m.ty * NB, NB, 1, m.x0, m.z0, TX / NB, TZ / NB, 400);
       dessinerMorceau(m.pres, NB);
     } else dessinerMorceau(m.loin, NC);
+  }
+  if(nbT && detailPret){
+    gl.useProgram(prog2);
+    gl.uniformMatrix4fv(U2.uVP, false, VP); gl.uniform1f(U2.uEx, HK);
+    gl.uniform2f(U2.uPx, ePeint * 2 / larg, ePeint * 2 / haut); gl.uniform3fv(U2.uCam, base.C); gl.uniform1f(U2.uD, cam.d); gl.uniform1f(U2.uLoin, base.brume);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texI); gl.activeTexture(gl.TEXTURE0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufT.v); gl.enableVertexAttribArray(3);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 28, 8); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 28, 12); gl.vertexAttribPointer(3, 2, gl.FLOAT, false, 28, 20);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufT.i); gl.drawElements(gl.TRIANGLES, nbT, gl.UNSIGNED_INT, 0);
+    gl.disableVertexAttribArray(3); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.useProgram(prog);
   }
   R3.images = (R3.images || 0) + 1;
 }
@@ -509,6 +573,36 @@ function majBoussole(){
 }
 
 // ---------- ce que le jeu appelle ----------
+// Une indication va être peinte autour de (x, y) : elle reçoit sa case sur la planche, et tout ce qui est peint ensuite
+// y tombe, jusqu'à l'indication suivante. px : coordonnées en points de l'image (les couronnes), sinon en unités de carte.
+const ETATS = ['globalAlpha', 'lineJoin', 'lineCap', 'font', 'textAlign', 'textBaseline', 'fillStyle', 'strokeStyle', 'lineWidth'];
+R3.tampon = function(x, y, rx, ry, px){
+  const c = R3.ctxCalque; if(!c || !at) return;
+  const k = px ? 1 : at.k;
+  const w = Math.ceil(2 * rx * k) + 2, h = Math.ceil(2 * ry * k) + 2;
+  if(at.x + w > AW){ at.x = 0; at.y += at.rang; at.rang = 0; }
+  const plein = at.y + h > AH || w > AW;
+  const etat = ETATS.map(n => c[n]);
+  if(at.ouvert) c.restore();
+  c.save(); at.ouvert = true;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath();
+  if(plein) c.rect(0, 0, 0, 0); else c.rect(at.x, at.y, w, h);
+  c.clip();
+  // l'endroit de l'image où l'indication aurait été peinte arrive dans sa case
+  c.setTransform(k, 0, 0, k, at.x + 1 - (x - rx) * k, at.y + 1 - (y - ry) * k);
+  ETATS.forEach((n, i) => { c[n] = etat[i]; });
+  if(plein) return;
+  const u = px ? 1 / at.k : 1;   // vers les unités de carte
+  tampons.push([px ? at.x0 + x / at.k : x, px ? at.z0 + y / at.k : y, rx * u, ry * u, at.x + 1, at.y + 1, w - 2, h - 2]);
+  at.x += w; at.rang = Math.max(at.rang, h);
+};
+// le jeu passe sur le calque des indications : rien n'y est peint hors d'une case
+R3.calque = function(ctx){
+  const c = R3.ctxCalque; if(!c || !at) return ctx;
+  if(!at.ouvert){ c.save(); at.ouvert = true; c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, 0, 0, 0); c.clip(); }
+  c.setTransform(ctx.getTransform());
+  return c;
+};
 R3.ecranVersCarte = function(x, y){
   if(!base) calculerBase();
   calculerBase();
@@ -530,7 +624,7 @@ R3.demander = function(){
   if(!CV.geste) aPeindre = true;
 };
 R3.nord = function(){ allerA(Math.abs(cam.cap) < .5 ? { pente: cam.pente > 5 ? 0 : PENTE_DEPART } : { cap: 0 }, 600); };
-R3.etat = function(){ return { msBase: R3.msBase, msDetail: R3.msDetail, dens: R3.dens, toile: toileD ? [toileD.width, toileD.height] : null, cam: Object.assign({}, cam), larg, haut, tuiles: tuiles.size, morceaux: morceaux.length, triangles: R3.triangles, images: R3.images, rectD, KM, gl2: GL2 }; };
+R3.etat = function(){ return { tampons: tampons.length, msBase: R3.msBase, msDetail: R3.msDetail, dens: R3.dens, toile: toileD ? [toileD.width, toileD.height] : null, cam: Object.assign({}, cam), larg, haut, tuiles: tuiles.size, morceaux: morceaux.length, triangles: R3.triangles, images: R3.images, rectD, KM, gl2: GL2 }; };
 R3.toiles = function(){ return [toileB, toileD]; };
 R3.regler = function(o){ Object.assign(cam, o); limiter(); ecrire(); aPeindre = true; majBoussole(); };
 R3.activer = async function(oui){
@@ -557,7 +651,7 @@ R3.activer = async function(oui){
       const apres = document.getElementById('mapCanvas');
       apres.parentNode.insertBefore(toileGL, apres.nextSibling);
       initGL(); preparerRelief(); brancher();
-      toileGL.addEventListener('webglcontextlost', (e) => { e.preventDefault(); R3.activer(false); R3.pret = false; gl = null; toileGL.remove(); toileGL = null; toileB = null; tuiles.clear(); detailPret = false; idx = {}; });
+      toileGL.addEventListener('webglcontextlost', (e) => { e.preventDefault(); R3.activer(false); R3.pret = false; gl = null; toileGL.remove(); toileGL = null; toileB = null; toileI = null; bufT = null; nbT = 0; tuiles.clear(); detailPret = false; idx = {}; });
       R3.pret = true;
     }
     toileGL.hidden = false; wrap.classList.add('relief-on');

@@ -16,8 +16,7 @@ CLÉ SUPABASE (tu la poses toi-même, tu ne l'envoies à personne) — les même
 
   Lancement : python3 _donnees/video/telecharger-video.py      (1 à 2 minutes)
 """
-import json, os, sys, time, urllib.parse, urllib.request
-from datetime import datetime
+import calendar, json, os, re, sys, time, urllib.parse, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 DEBUT_SAISON = "2026-11-22T00:00:00Z"
@@ -43,7 +42,9 @@ def lire(base, cle, table, select, filtre=""):
 
 
 def secondes(t):
-    return int(datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()) if t else None
+    """Date de la base (UTC, « 2026-11-23T18:01:39.85846+00:00 ») → secondes. Lu à la main : les vieux Python refusent ces fractions."""
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)", t or "")
+    return calendar.timegm(tuple(int(x) for x in m.groups())) if m else None
 
 
 def main():

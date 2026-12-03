@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'b4912699b638';
+const VERSION_JEU = '78aae978ef43';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -12864,10 +12864,10 @@ function alertesBombesHtml(){
   return `<div class="btl-titre">Alertes <em>48 h</em></div><div class="bmb-alertes">${L.map(a => {
     if(a.type === 'preparation') return `<div class="bmb-al"><span class="bmb-em">🧪</span><span>${a.moi ? '<b>Ta bombe</b> se prépare' : '<b>Quelqu’un</b> prépare une bombe'} ${echapperHtml(dansDept(a.dept))}<small>${ilYA(a.le)}</small></span></div>`;
     const perte = (a.mes_garnisons || 0) + (a.mes_forteresses || 0);
-    return `<div class="bmb-al boum"><span class="bmb-em">💥</span><span><b>${a.moi ? 'Tu' : echapperHtml(a.lanceur_pseudo || 'Un joueur')}</b> ${a.moi ? 'as' : 'a'} lâché une bombe sur
+    return `<div class="bmb-al boum"><span class="bmb-em">💥</span><span><b>${a.moi ? 'Tu' : echapperHtml(a.lanceur_pseudo || 'Un joueur')}</b> ${a.moi ? 'as' : 'a'} ${estMissile(a) ? 'tiré un missile' : 'lâché une bombe'} sur
       <button type="button" class="btl-nom bmb-voir" data-voir-carte="${echapperTexte(a.cible_code)}">${echapperHtml(a.cible_nom || '')}</button> ${badgeDept(a.dept)} :
-      ${a.garnisons} garnison${a.garnisons > 1 ? 's' : ''} et ${a.forteresses} forteresse${a.forteresses > 1 ? 's' : ''} soufflée${a.garnisons + a.forteresses > 1 ? 's' : ''}${perte ? ` <em>dont ${[a.mes_garnisons ? a.mes_garnisons + ' garnison' + (a.mes_garnisons > 1 ? 's' : '') : '', a.mes_forteresses ? a.mes_forteresses + ' forteresse' + (a.mes_forteresses > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')} à toi</em>` : ''}.${a.mes_banque ? ` <em>Ta Banque a perdu ${a.mes_banque} lingot${a.mes_banque > 1 ? 's' : ''}.</em>` : ''}
-      <small>${ilYA(a.le)}${a.etat === 'active' ? ` · +${btReglage('bombe_bonus', 15)} % en attaque dans la zone pendant ${btReglage('bombe_duree_h', 24)} h` : ''}</small></span></div>`;
+      ${estMissile(a) ? `${a.garnisons} garnison${a.garnisons > 1 ? 's' : ''} affaiblie${a.garnisons > 1 ? 's' : ''} de moitié` : `${a.garnisons} garnison${a.garnisons > 1 ? 's' : ''} et ${a.forteresses} forteresse${a.forteresses > 1 ? 's' : ''} soufflée${a.garnisons + a.forteresses > 1 ? 's' : ''}`}${perte ? ` <em>dont ${[a.mes_garnisons ? a.mes_garnisons + ' garnison' + (a.mes_garnisons > 1 ? 's' : '') : '', a.mes_forteresses ? a.mes_forteresses + ' forteresse' + (a.mes_forteresses > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')} à toi</em>` : ''}.${a.mes_banque ? ` <em>Ta Banque a perdu ${a.mes_banque} lingot${a.mes_banque > 1 ? 's' : ''}.</em>` : ''}
+      <small>${ilYA(a.le)}${a.etat === 'active' ? ` · +${btReglage('bombe_bonus', 15)} % en attaque dans la zone pendant ${estMissile(a) ? s3Mi('duree_h', 12) : btReglage('bombe_duree_h', 24)} h` : ''}</small></span></div>`;
   }).join('')}</div>`;
 }
 async function bombePreparer(){
@@ -12908,7 +12908,7 @@ function afficherAlerteBombe(a){
   const perte = (a.mes_garnisons || 0) + (a.mes_forteresses || 0);
   el.innerHTML = a.type === 'preparation'
     ? `<span class="gc-ico">🧪</span><span class="gc-tx"><b>Quelqu’un prépare une bombe ${echapperTexte(dansDept(a.dept))}</b><small>Elle sera prête dans 24 h · son centre est secret</small></span>`
-    : `<span class="gc-ico">💥</span><span class="gc-tx"><b><em>${echapperTexte(a.lanceur_pseudo || 'Un joueur')}</em> a lâché une bombe sur ${echapperTexte(a.cible_nom || '')}</b><small>${perte ? `Tu y perds ${[a.mes_garnisons ? a.mes_garnisons + ' garnison' + (a.mes_garnisons > 1 ? 's' : '') : '', a.mes_forteresses ? a.mes_forteresses + ' forteresse' + (a.mes_forteresses > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')} · ` : ''}+${btReglage('bombe_bonus', 15)} % en attaque dans la zone pendant 24 h</small></span>`
+    : `<span class="gc-ico">${estMissile(a) ? '🚀' : '💥'}</span><span class="gc-tx"><b><em>${echapperTexte(a.lanceur_pseudo || 'Un joueur')}</em> a ${estMissile(a) ? 'tiré un missile' : 'lâché une bombe'} sur ${echapperTexte(a.cible_nom || '')}</b><small>${perte ? `${estMissile(a) ? 'Énergie divisée par deux pour' : 'Tu y perds'} ${[a.mes_garnisons ? a.mes_garnisons + ' garnison' + (a.mes_garnisons > 1 ? 's' : '') : '', a.mes_forteresses ? a.mes_forteresses + ' forteresse' + (a.mes_forteresses > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')} · ` : ''}+${btReglage('bombe_bonus', 15)} % en attaque dans la zone pendant ${estMissile(a) ? s3Mi('duree_h', 12) : 24} h</small></span>`
       + (a.etat === 'active' && MODE_CANVAS ? '<button type="button" class="gc-voir">Voir ›</button>' : '');   // patch377
   el.addEventListener('click', (e) => { if(e.target.closest('.gc-voir')) bfxVoir(a.id); el.remove(); });
   document.body.appendChild(el);
@@ -34640,7 +34640,7 @@ function mpHtml(d, moi){
   const bats = (b.lignes || []).map(x => ligne(
     `${MP_BAT[x.type] || x.type}${x.comptes > 1 ? ` <span class="mp-x">× ${x.comptes}</span>` : ''}`, plus(x.pts),
     x.n > x.comptes ? `${x.n} construites, ${x.comptes} comptent au plus` : '')).join('');
-  const bombes = (b.bombes || []).map(x => ligne(
+  const bombes = (b.bombes || []).filter(x => Number(x.niveau) > 0).map(x => ligne(
     `Bombe de niveau ${x.niveau}`, plus(x.pts),
     `${x.nom ? e(x.nom) + ' · ' : ''}${new Date(x.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`)).join('');
   const reb = b.rebellions_lingots > 0 ? ligne('Rébellions', plus(b.rebellions_pts),
@@ -35572,6 +35572,24 @@ if(typeof BT_TRACES !== 'undefined' && BT_TRACES){
 }
 function s3Art(){ return !!(BATIMENTS && BATIMENTS.artilleries_ouvertes); }
 function s3ArtR(k, d){ const R = BATIMENTS && BATIMENTS.artillerie_reglages; return R && R[k] != null ? R[k] : d; }
+// patch583 : le missile (un tir d'Artillerie ; côté serveur, une bombe de niveau 0 et de 5 km)
+function s3Missile(){ return !!(s3Art() && BATIMENTS.missile && BATIMENTS.missile.ouvert); }
+function s3Mi(k, d){ const M = BATIMENTS && BATIMENTS.missile; return M && M[k] != null ? M[k] : d; }
+function s3MiDans(){ const p = s3Mi('pret_le', null); return p ? Math.max(0, new Date(p).getTime() - Date.now()) : 0; }
+function estMissile(z){ const r = Number(z && z.rayon_km); return r > 0 && r < 10; }
+function s3MissileBouton(code, c, mienne){
+  if(!s3Missile() || mienne || !c || c.lat == null) return '';
+  const A = BATIMENTS.artillerie;
+  if(!A || btPretDans(A) > 0) return '';
+  const base = collectionMap.get(String(A.code));
+  if(!base || base.lat == null) return '';
+  const km = distanceKm(Number(base.lat), Number(base.lon), Number(c.lat), Number(c.lon)), po = Number(A.portee_km) || s3ArtR('portee_km', 50);
+  if(km > po) return '';
+  const prix = s3Mi('prix', 15), r = s3Mi('rayon_km', 5), nl = lingotsActuels(), dans = s3MiDans(), a = btArme === code + '|missile';
+  const zone = (BOMBES_ZONES || []).some(z => z.lat != null && distanceKm(Number(z.lat), Number(z.lon), Number(c.lat), Number(c.lon)) < Number(z.rayon_km) + r);
+  const bloque = dans > 0 ? `Ton Artillerie recharge : prochain missile dans ${formatDuree(dans)}` : zone ? 'Cette zone est déjà bombardée' : nl < prix ? `Il te faut ${prix} lingots (tu en as ${nl})` : '';
+  return `<button class="pc-action bt-action s3-missile${a ? ' arme' : ''}" data-pc="s3-missile" ${bloque ? 'disabled' : ''}><i class="s3-mi-ic" aria-hidden="true">🚀</i><span>${a ? `Confirmer : missile sur ${echapperHtml(c.nom)}` : 'Tirer un missile ici'}<small>${bloque || (a ? `Les garnisons à ${r} km à la ronde perdent la moitié de leur énergie, les tiennes aussi · ton Artillerie devient visible 24 h` : `${r} km à la ronde · garnisons affaiblies de moitié · +${btReglage('bombe_bonus', 15)} % en attaque pendant ${s3Mi('duree_h', 12)} h`)}</small></span><span class="prix">${prix} ${ICONE_LINGOT}</span></button>`;
+}
 function s3CentraleOk(){ const c = S3C.centrale; return !!(c && c.ouverte && c.clan); }
 function s3OrdresOk(){ const o = S3C.ordres; return !!(o && o.ouverts && o.clan); }
 function s3Ordre(code){ return s3OrdresOk() ? (S3C.ordres.ordres || []).find(o => String(o.code) === String(code)) || null : null; }
@@ -35597,6 +35615,7 @@ async function s3Charger(force){
 setInterval(() => { if(document.visibilityState === 'visible') s3Charger(); }, 120e3);
 function s3Rendre(fiche){
   document.body.classList.toggle('art-on', s3Art());   // patch457 : les règles
+  document.body.classList.toggle('missile-on', s3Missile());   // patch583
   document.body.classList.toggle('centrale-on', s3CentraleOk());
   document.body.classList.toggle('ordres-on', s3OrdresOk());
   const ce = S3C.centrale && S3C.centrale.centrale;   // la Centrale de mon clan compte comme « à moi » sur la carte
@@ -35687,6 +35706,7 @@ function s3OrdreFiche(code, c, mienne, allie){
 }
 function s3ActionsFiche(code, c, mienne, allie){
   const out = [];
+  { const m = s3MissileBouton(code, c, mienne); if(m) out.push(m); }   // patch583
   const O = S3C.ordres;
   if(s3OrdresOk() && O.je_gere && !mienne && !allie && c.joueurId){
     const o = s3Ordre(code);
@@ -35713,7 +35733,7 @@ function s3EtatFiche(code, c, mienne){
     const pret = btPretDans(A) <= 0;
     const vis = A.devoilee ? `<b class="bt-rouge">Visible</b> jusqu’à ${new Date(A.devoile_jusqua).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} : elle a tiré` : 'Secrète tant qu’elle ne tire pas';
     h += `<div class="bt bt-artillerie"><div class="bt-haut">${ICONE_ARTILLERIE}Artillerie <b>${pret ? `portée ${s3ArtR('portee_km', 50)} km` : (A.deplacee ? 'en route · ' : '') + 'prête dans ' + formatDuree(btPretDans(A))}</b></div>
-      <p class="bt-txt">Tes sièges à moins de ${s3ArtR('portee_km', 50)} km d’ici n’ont plus le malus de distance (× ${s3Km(s3ArtR('malus', 0.8))}), contre ${s3ArtR('cout', 10)} % d’énergie en plus par vague. ${vis}. Si on te prend ${echapperHtml(c.nom)} ou qu’une bombe tombe ici, elle est détruite.</p>
+      <p class="bt-txt">Tes sièges à moins de ${s3ArtR('portee_km', 50)} km d’ici n’ont plus le malus de distance (× ${s3Km(s3ArtR('malus', 0.8))}), contre ${s3ArtR('cout', 10)} % d’énergie en plus par vague. ${vis}. Si on te prend ${echapperHtml(c.nom)} ou qu’une bombe tombe ici, elle est détruite.${s3Missile() ? ` 🚀 <b>Missile ${s3MiDans() > 0 ? 'dans ' + formatDuree(s3MiDans()) : 'prêt'}</b> : ouvre une commune adverse à portée et choisis « Tirer un missile ici ».` : ''}</p>
       ${pret ? '' : A.deplacee ? btDepAnnHtml(A, 'artillerie') : btAnnulerHtml(code, 'artillerie')}</div>`;
   }
   const ce = S3C.centrale && S3C.centrale.centrale;
@@ -35752,6 +35772,22 @@ function s3ClicPanneau(quoi, code, b){
     if(btArme !== code + '|centrale'){ btArme = code + '|centrale'; rouvrir(); return true; }
     btArme = null; b.disabled = true;
     s3Action('clan_centrale_construire', { p_code: code }, () => { notifier({ type: 'succes', titre: 'Centrale du clan en construction', texte: `Prête dans ${btReglage('construction_h', 6)} h : chaque membre pourra y ramasser sa part.` }); chargerBatiments(); }, true);
+    return true;
+  }
+  if(quoi === 's3-missile'){   // patch583
+    if(btArme !== code + '|missile'){ btArme = code + '|missile'; rouvrir(); return true; }
+    btArme = null; b.disabled = true;
+    sb.rpc('missile_tirer', { p_code: code }).then(async ({ data, error }) => {
+      if(error) notifier({ type: 'erreur', titre: 'Missile', texte: messageLisible(error.message) });
+      else {
+        const g = Number(data.garnisons) || 0, en = Number(data.energie) || 0;
+        notifier({ type: 'succes', titre: `Missile sur ${data.nom}`, duree: 6000,
+          texte: `${g ? `${g} garnison${g > 1 ? 's' : ''} affaiblie${g > 1 ? 's' : ''} (−${en} ⚡)` : 'Aucune garnison dans la zone'} · +${data.bonus} % en attaque dans la zone pendant ${data.duree_h} h.` });
+      }
+      await chargerBatiments();
+      try{ if(typeof demanderDessin === 'function' && canvasActif()){ CV.donneesSignature = null; demanderDessin(); } }catch(e){}
+      if(panneauCommune === code) rouvrir();
+    });
     return true;
   }
   if(quoi === 's3-art-dep'){
@@ -35825,6 +35861,7 @@ function s3ArtillerieHtml(){
       : `<button type="button" class="gl-r bt-ann${a ? ' arme' : ''}" data-bt-annuler="${echapperTexte(A.code)}" data-bt-type="artillerie">${a ? 'Confirmer ?' : 'Annuler'}</button>`;
     const sous = pret ? `Portée ${po} km · ${A.devoilee ? `visible jusqu’à ${new Date(A.devoile_jusqua).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} (elle a tiré)` : 'secrète tant qu’elle ne tire pas'}` : `Prête dans ${formatDuree(btPretDans(A))}${A.deplacee ? '' : ` · ${prix} lingots rendus si tu annules`}`;
     corps = `<div class="btl"><span class="btl-ic">${ICONE_ARTILLERIE}</span><span class="btl-t"><button type="button" class="btl-nom" data-voir-carte="${echapperTexte(A.code)}">${echapperTexte(A.nom)} (${echapperTexte(A.dept)})</button><small>${sous}</small></span>${fin}</div>
+      ${pret && s3Missile() ? `<p class="gl-vide s3-mi-etat">🚀 <b>Missile ${s3MiDans() > 0 ? 'dans ' + formatDuree(s3MiDans()) : 'prêt'}</b> · ${s3Mi('prix', 15)} lingots, un par ${s3Mi('recharge_h', 24)} h. Ouvre une commune adverse à moins de ${po} km sur la carte et choisis « Tirer un missile ici » : les garnisons à ${s3Mi('rayon_km', 5)} km à la ronde perdent la moitié de leur énergie.</p>` : ''}
       ${pret ? `<p class="gl-vide">Pour la déplacer (${s3ArtR('deplacer_prix', 10)} lingots) : ouvre une autre de tes communes sur la carte et choisis « Déplacer l’Artillerie ici ».</p>` : ''}`;
   }
   return `<div class="btl-titre">Artillerie <em>${A ? 1 : 0} / 1</em></div>${corps}`;

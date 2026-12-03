@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://terrafront.fr/og-terrafront.png?v=2">
 <script src="topo.js?v=1"></script><!-- patch433 : habillage Topo -->
-<link rel="stylesheet" href="style.css?v=b4912699b638">
+<link rel="stylesheet" href="style.css?v=78aae978ef43">
 <script defer src="lib/supabase-js-2.117.2.umd.js"></script>
 <script defer src="lib/d3-7.8.5.min.js"></script>
 </head>
@@ -1499,6 +1499,7 @@
             <p><b>Améliorer un bâtiment</b> : dans QG › Bâtiments, chaque Fonderie, Forteresse, Banque, Radar et Artillerie monte jusqu'au <b>niveau 3</b>, contre des lingots, en <b>6 h</b> de chantier (le bâtiment marche à son niveau actuel pendant les travaux). Fonderie : réserve <b>+10</b> par niveau (15 puis 30 lingots). Banque : réserve <b>60 → 90 → 120</b> (15 puis 30). Radar : vue <b>50 → 70 → 90 km</b> (20 puis 35). Artillerie : portée <b>50 → 65 → 80 km</b> (20 puis 35). Forteresse : appui <b>20 → 25 → 30 km</b> (15 puis 30). <b>+40</b> au classement par niveau. Si la commune est prise, le bâtiment est perdu avec ses niveaux.</p>
             <p><b>Radar</b> : avec une Fonderie, construis un <b>Radar</b> (30 lingots, un seul). Il voit les <b>Centres de recherche</b> et les <b>Banques</b> des autres joueurs à moins de <b>50 km</b>, même secrets (pas ceux de ton clan) : ils apparaissent sur ta carte et dans <span class="nom-s2">Combat</span><span class="nom-s3">QG</span> › Bâtiments, et leur propriétaire est prévenu.<!-- patch375 --> Le Radar est visible de tous ; si on prend sa commune, il est détruit. Il se <b>déplace</b> sur une autre de tes communes pour <b>10 lingots</b> (la fiche de la commune) : 6 h de chantier pendant lesquelles il ne voit rien ; tu peux l'annuler pendant <b>10 minutes</b>.<!-- patch573 --></p><!-- patch371 -->
             <p data-s3="artillerie"><b>Artillerie</b> : avec une Fonderie, construis une <b>Artillerie</b> (20 lingots, une seule, prête en 6 h). Tes sièges à moins de <b>50 km</b> d'elle n'ont plus le malus « aucune de tes communes à moins de 20 km » (−20 %), contre <b>10 % d'énergie en plus</b> par vague (dégâts × 0,91 au lieu de × 0,8). Elle est <b>secrète</b> tant qu'elle ne tire pas, puis <b>visible 24 h</b> après chaque vague qui s'en sert ; les Radars la voient. Prise avec sa commune, soufflée par une bombe. La déplacer : 10 lingots, 6 h sans effet.</p>
+            <p data-s3="missile"><b>Missile</b> : ton Artillerie peut tirer un <b>missile</b> sur une commune adverse à sa portée (ouvre la commune sur la carte, « Tirer un missile ici »). <b>15 lingots</b>, tir immédiat, <b>un par 24 h</b>. La bombe détruit, le missile <b>affaiblit</b> : dans un rayon de <b>5 km</b>, chaque garnison perd <b>la moitié de son énergie</b> (les tiennes aussi) et ne peut pas être renforcée tant que la zone est active ; aucun bâtiment n'est touché. Puis <b>+15 % de dégâts</b> pour tous dans la zone pendant <b>12 h</b>. Ton nom est donné à l'impact et ton Artillerie devient <b>visible 24 h</b>. Pas de missile sur une zone déjà bombardée. Un missile ne rapporte pas de points au classement.</p>
             <p><b>Rébellion</b> : sous la fiche d'attaque d'une ville, finance une rébellion avec tes lingots : <b>3 lingots par point</b>, de −1 % à <b>−15 %</b> de <span data-s2="des">défense</span><span data-s3="siege">résistance</span>, pendant <b>24 h</b>, pour toi seul. Le propriétaire est prévenu, sans savoir qui finance ni combien. Il peut l'étouffer à l'aveugle avec ses lingots, dans Défendre : ce qu'il paie est retiré de la caisse de la rébellion, et une caisse vide est étouffée. Une rébellion par ville et par joueur ; elle s'arrête si la ville change de main.</p><!-- lot 8/11 -->
             <p><b>Aurore et skins</b> : une commune Aurore reste Aurore quand elle change de main ; dans un paquet Front, une commune de la liste Aurore sort en Aurore une fois sur trois. Un skin, lui, appartient à celui qui l'a acheté : prendre une commune habillée ne te donne pas son skin, elle prend ton apparence.</p>
             <p>Astuce : dans <span class="nom-s2">Combat</span><span class="nom-s3">le QG</span> comme dans Échange, sépare tes critères par une virgule. « Arkhannou, 63 » montre les communes d'Arkhannou dans le Puy-de-Dôme.</p>
@@ -1977,6 +1978,6 @@
 <div class="notifs" id="notifs" aria-live="polite"></div>
 <div class="fenetre-fond" id="fenetre" hidden></div>
 
-<script defer src="app.js?v=b4912699b638"></script>
+<script defer src="app.js?v=78aae978ef43"></script>
 </body>
 </html>

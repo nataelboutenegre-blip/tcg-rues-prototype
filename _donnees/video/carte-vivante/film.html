@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const L=1080,H=1920, OR='#F0B429', NUIT='#0B1A33';
+const c=document.getElementById('c'), ctx=c.getContext('2d');
+const terr=new OffscreenCanvas(L,H), tctx=terr.getContext('2d'), land=new OffscreenCanvas(L,H), lctx=land.getContext('2d');
+let D=null, curseur=0, courant=-1, flashs=[], tenues=0, assauts=0, proprio=null, esVu=-1;
+const MOIS=['NOVEMBRE','DÉCEMBRE'];
+function chemin(k,g){ k.beginPath(); for(const r of g){ k.moveTo(r[0],r[1]); for(let i=2;i<r.length;i+=2) k.lineTo(r[i],r[i+1]); k.closePath(); } }
+function rr(k,x,y,w,h,r){ k.beginPath(); k.moveTo(x+r,y); k.arcTo(x+w,y,x+w,y+h,r); k.arcTo(x+w,y+h,x,y+h,r); k.arcTo(x,y+h,x,y,r); k.arcTo(x,y,x+w,y,r); k.closePath(); }
+function nb(n){ return Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' '); }
+function raz(){ tctx.clearRect(0,0,L,H); curseur=0; flashs=[]; tenues=0; assauts=0; proprio=new Int16Array(D.geo.length).fill(-1); esVu=-1; }
+function avancer(t,f){ const ev=D.ev; while(curseur<ev.length && ev[curseur][0]<=t){ const [,i,o,k]=ev[curseur++]; if(proprio[i]<0) tenues++; proprio[i]=o; const g=D.geo[i]; chemin(tctx,g); tctx.fillStyle=D.coul[o]||'#888'; tctx.fill(); tctx.strokeStyle=tctx.fillStyle; tctx.lineWidth=0.7; tctx.stroke(); if(k){ assauts++; flashs.push([i,f]); } if(esVu<0 && D.pays[i]==='ES' && k) esVu=f; } }
+const F1=30, F2=396, FS2=420, FS3=510, FIN=600;
+function tempsDe(f){ if(f<=F1) return 0; if(f>=F2) return D.duree; return D.duree*Math.pow((f-F1)/(F2-F1),1.12); }
+function ease(x){ x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); }
+function texte(t,x,y,police,col,align,alpha){ ctx.save(); ctx.globalAlpha=alpha==null?1:alpha; ctx.font=police; ctx.textAlign=align||'center'; ctx.fillStyle=col; ctx.shadowColor='rgba(0,0,0,.65)'; ctx.shadowBlur=22; ctx.fillText(t,x,y); ctx.restore(); }
+function fond(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0E2038'); g.addColorStop(1,'#060F1C'); ctx.fillStyle=g; ctx.fillRect(0,0,L,H); }
+function logo(y,a,e){ ctx.save(); ctx.globalAlpha=a; ctx.translate(L/2,y+105); ctx.scale(e,e); ctx.fillStyle=OR; rr(ctx,-105,-105,210,210,46); ctx.fill(); ctx.fillStyle=NUIT; ctx.font='400 184px Anton'; ctx.textAlign='center'; ctx.fillText('T',0,70); ctx.restore(); }
+function dessiner(f){
+  if(f<courant||courant<0) raz(); if(f<FS2){ for(let g=Math.max(courant+1,0); g<=f; g++) avancer(tempsDe(g),g); } else if(curseur<D.ev.length){ for(let g=Math.max(courant+1,0); g<=Math.min(f,FS2); g++) avancer(tempsDe(g),g); avancer(D.duree,FS2); }
+  courant=f; fond();
+  const sombre = f<F2 ? 1 : f<FS2 ? 1-0.84*ease((f-F2)/(FS2-F2)) : 0.16;
+  ctx.globalAlpha=Math.max(0.35,sombre); ctx.drawImage(land,0,0); ctx.globalAlpha=sombre; ctx.drawImage(terr,0,0); ctx.globalAlpha=1;
+  if(f<FS2){ ctx.save(); ctx.globalCompositeOperation='lighter'; flashs=flashs.filter(x=>f-x[1]<7); for(const [i,f0] of flashs){ const a=(1-(f-f0)/7)*0.85*sombre; chemin(ctx,D.geo[i]); ctx.fillStyle=`rgba(255,255,255,${a})`; ctx.fill(); ctx.strokeStyle=`rgba(255,255,255,${a*0.9})`; ctx.lineWidth=2.5; ctx.stroke(); } ctx.restore(); }
+  if(f<FS2){ const a=f<F2?1:1-ease((f-F2)/14); const t=tempsDe(f), jour=Math.floor(t/86400)+1, dt=new Date((1795338000+t)*1000), mois=MOIS[dt.getUTCMonth()===10?0:1];
+    const g=ctx.createLinearGradient(0,0,0,470); g.addColorStop(0,'rgba(6,15,28,.92)'); g.addColorStop(1,'rgba(6,15,28,0)'); ctx.fillStyle=g; ctx.globalAlpha=a; ctx.fillRect(0,0,L,470); ctx.globalAlpha=1;
+    texte('SAISON 3 · EN ACCÉLÉRÉ',L/2,120,'700 34px Poppins','#A9BCD4','center',a*ease(f/10));
+    texte('JOUR '+jour,L/2,300,'400 190px Anton','#fff','center',a*ease(f/10));
+    texte(dt.getUTCDate()+' '+mois,L/2,380,'700 50px Poppins',OR,'center',a*ease((f-4)/10));
+    texte(nb(tenues),L/2,1740,'400 150px Anton','#fff','center',a);
+    texte('communes tenues',L/2,1800,'700 40px Poppins','#C9D6E6','center',a);
+    texte(nb(assauts)+' prises d’assaut',L/2,1862,'700 34px Poppins','#FF8A8E','center',a*(assauts?1:0));
+    if(f<70){ const b=ease((f-8)/10)*(1-ease((f-56)/12)); ctx.save(); ctx.globalAlpha=b; ctx.fillStyle='rgba(240,180,41,.96)'; rr(ctx,150,930,780,120,60); ctx.fill(); ctx.restore(); texte('TOUT LE MONDE REPART DE ZÉRO',L/2,1006,'700 40px Poppins',NUIT,'center',b); }
+    if(esVu>=0 && f-esVu<48){ const b=ease((f-esVu)/8)*(1-ease((f-esVu-36)/12)); ctx.save(); ctx.globalAlpha=b; ctx.fillStyle='rgba(229,72,77,.96)'; rr(ctx,190,1290,700,110,55); ctx.fill(); ctx.restore(); texte('L’ESPAGNE ENTRE EN JEU',L/2,1362,'700 42px Poppins','#fff','center',b); } }
+  if(f>=FS2 && f<FS3){ const k=f-FS2; const l1=ease(k/7), l2=ease((k-18)/7), l3=ease((k-42)/10);
+    ctx.save(); ctx.translate(L/2,860); ctx.scale(1.1-0.1*l1,1.1-0.1*l1); texte('CECI N’EST PAS',0,0,'400 150px Anton','#fff','center',l1); ctx.restore();
+    ctx.save(); ctx.translate(L/2,1030); ctx.scale(1.1-0.1*l2,1.1-0.1*l2); texte('UNE SIMULATION.',0,0,'400 150px Anton','#fff','center',l2); ctx.restore();
+    texte('Chaque couleur est un vrai joueur.',L/2,1180,'700 46px Poppins',OR,'center',l3); }
+  if(f>=FS3){ const k=f-FS3; const a=ease(k/6); logo(560,a,0.8+0.2*ease(k/8)); texte('TERRAFRONT',L/2,930,'400 132px Anton','#fff','center',ease((k-4)/8));
+    texte('Et ta ville, elle est',L/2,1090,'700 52px Poppins','#fff','center',ease((k-18)/10)); texte('de quelle couleur ?',L/2,1160,'700 52px Poppins','#fff','center',ease((k-18)/10));
+    const p=ease((k-34)/10); ctx.save(); ctx.globalAlpha=p; ctx.fillStyle=OR; rr(ctx,250,1270,580,110,55); ctx.fill(); ctx.restore(); texte('terrafront.fr · gratuit',L/2,1342,'700 46px Poppins',NUIT,'center',p); }
+}
+window.image=(f)=>{ dessiner(f); return c.toDataURL('image/jpeg',0.92); };
+window.etat=()=>({tenues,assauts,curseur,esVu,jour:Math.floor(tempsDe(courant)/86400)+1});
+window.jours=()=>{ const r=[]; let j=0; for(let f=0;f<FS2;f++){ const jj=Math.floor(tempsDe(f)/86400)+1; if(jj!==j){ j=jj; r.push(f); } } return r; };
+(async()=>{ D=await (await fetch('donnees.json')).json(); await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Poppins');
+  for(const g of D.geo){ chemin(lctx,g); lctx.fillStyle='#16294A'; lctx.fill(); lctx.strokeStyle='#16294A'; lctx.lineWidth=0.7; lctx.stroke(); }
+  raz(); window.PRET=D.geo.length; })();
+</script></body></html>

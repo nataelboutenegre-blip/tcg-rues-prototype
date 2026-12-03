@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#07111F;font-family:Poppins,sans-serif;color:#E8F0FA}
+.board{width:1200px;padding:34px 30px 30px;background:#0B1A33;margin-bottom:40px}
+.board h1{font:400 54px Anton;letter-spacing:1px;margin:0;color:#F0B429;text-transform:uppercase}
+.board .sous{font-size:21px;color:#A9BCD4;margin:6px 0 24px}
+.grille{display:flex;flex-wrap:wrap;gap:24px 21px}
+.plan{width:366px}
+.plan canvas{width:366px;height:650px;border-radius:14px;display:block;box-shadow:0 0 0 1px rgba(169,188,212,.25)}
+.plan .t{font:700 17px Poppins;color:#F0B429;margin-top:10px}
+.plan .d{font-size:16px;line-height:1.35;color:#C9D6E6;margin-top:2px}
+.note{width:366px;box-sizing:border-box;border:1px dashed rgba(169,188,212,.4);border-radius:14px;padding:22px;font-size:17px;line-height:1.45;color:#C9D6E6;height:650px}
+.note b{color:#F0B429}
+</style></head><body><div id="racine"></div><script>
+const W=732,H=1300, OR='#F0B429', NUIT='#0B1A33', MER='#081426';
+const PAL=['#12A594','#F76B15','#B42318','#6E56CF','#FF977D','#F2E8D5','#0090A8','#3DD68C','#E5484D','#00C2FF','#FF5C8A','#E93D82','#8E7CF6','#C2A383','#2EC4B6','#E8C547','#C45BD6','#4C9BE8'];
+const K=Math.cos(46.5*Math.PI/180);
+let DEPS={}, COMMUNES=[];   // COMMUNES : {code, dep, rings, cx, cy, o (propriétaire simulé), d (distance à sa graine, 0..1)}
+function alea(s){ let h=2166136261; for(const c of String(s)) h=Math.imul(h^c.charCodeAt(0),16777619); return ((h>>>0)%100000)/100000; }
+// graines des territoires simulés (pour le storyboard : les vraies données viendront au rendu)
+const GRAINES=[]; for(let i=0;i<46;i++) GRAINES.push({x:-4.5+alea('x'+i)*12.5, y:42.5+alea('y'+i)*8.3, o:i%PAL.length, f:0.7+alea('f'+i)*0.9});
+GRAINES.push({x:0.35,y:45.75,o:8,f:1.2});   // un gros joueur doré en Charente
+async function charger(){
+  const d=await (await fetch('/contours-departements.json')).json();
+  const metro=Object.keys(d).filter(k=>/^(\d\d|2A|2B)$/.test(k));
+  for(const k of metro) DEPS[k]=d[k];
+  await Promise.all(metro.map(async k=>{ try{ const c=await (await fetch('/contours/'+k+'.json')).json();
+    for(const code in c){ const r=c[code]; let sx=0,sy=0,n=0; for(const p of r[0]){sx+=p[0];sy+=p[1];n++;} const cx=sx/n, cy=sy/n;
+      let best=null,bd=1e9; for(const g of GRAINES){ const dd=Math.hypot((cx-g.x)*K,cy-g.y)/g.f; if(dd<bd){bd=dd;best=g;} }
+      COMMUNES.push({code,dep:k,rings:r,cx,cy,o:best.o,d:Math.min(1,bd/1.6),a:alea(code)}); } }catch(e){} }));
+}
+// une vue : centre (lon,lat), largeur en degrés de longitude
+function vue(ctx,lon,lat,larg,yc){ const s=W/(larg*K); return {x:(l)=>W/2+(l-lon)*K*s, y:(a)=>(yc||H/2)-(a-lat)*s, s}; }
+function tracer(ctx,v,rings){ ctx.beginPath(); for(const r of rings){ r.forEach((p,i)=>{ const x=v.x(p[0]), y=v.y(p[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); } }
+function fond(ctx){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0E2038'); g.addColorStop(1,MER); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+function france(ctx,v,o){ o=o||{};
+  for(const k in DEPS){ tracer(ctx,v,DEPS[k]); ctx.fillStyle='#16294A'; ctx.fill(); }
+  for(const c of COMMUNES){ if(o.part!=null && c.d>o.part+ (c.a-0.5)*0.12) continue; if(c.a<0.06) continue;
+    let col=PAL[c.o]; if(o.bascule && Math.hypot((c.cx-o.bascule[0])*K,c.cy-o.bascule[1])<o.bascule[2]) col=o.bascule[3];
+    tracer(ctx,v,c.rings); ctx.fillStyle=col; ctx.globalAlpha=o.alpha||0.92; ctx.fill(); }
+  ctx.globalAlpha=1;
+  for(const k in DEPS){ tracer(ctx,v,DEPS[k]); ctx.strokeStyle='rgba(8,20,38,.55)'; ctx.lineWidth=o.trait||1; ctx.stroke(); } }
+function zoom(ctx,v,o){ o=o||{};
+  for(const c of COMMUNES){ if(Math.abs(c.cx-o.lon)>o.r*1.6||Math.abs(c.cy-o.lat)>o.r*2.2) continue;
+    tracer(ctx,v,c.rings); const mien=o.mien&&o.mien(c);
+    const vis=o.cible&&o.cible(c); ctx.fillStyle=vis?'#fff':c.a<0.06?'#16294A':(mien?(o.couleurMien||OR):PAL[c.o]); ctx.globalAlpha=o.estompe&&!mien&&!vis?0.3:0.95; ctx.fill(); ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(8,20,38,.8)'; ctx.lineWidth=1.3; ctx.stroke();
+    if(o.cible&&o.cible(c)){ ctx.strokeStyle='#fff'; ctx.lineWidth=5; ctx.stroke(); } } }
+function titre(ctx,t,y,taille,col,align){ ctx.font=`400 ${taille}px Anton`; while(taille>40 && Math.max(...String(t).split('\n').map(l=>ctx.measureText(l).width))>W-70){ taille-=4; ctx.font=`400 ${taille}px Anton`; } ctx.textAlign=align||'center'; ctx.fillStyle=col||'#fff'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=18;
+  String(t).split('\n').forEach((l,i)=>ctx.fillText(l,align==='left'?48:W/2,y+i*taille*1.08)); ctx.shadowBlur=0; }
+function texte(ctx,t,y,taille,col,gras){ ctx.font=`${gras?700:500} ${taille}px Poppins`; ctx.textAlign='center'; ctx.fillStyle=col||'#C9D6E6'; String(t).split('\n').forEach((l,i)=>ctx.fillText(l,W/2,y+i*taille*1.3)); }
+function pastille(ctx,t,x,y,fondc,col,taille){ ctx.font=`700 ${taille||26}px Poppins`; const w=ctx.measureText(t).width+44; ctx.fillStyle=fondc; rr(ctx,x-w/2,y-(taille||26)*0.95,w,(taille||26)*1.75,(taille||26)); ctx.fill(); ctx.fillStyle=col; ctx.textAlign='center'; ctx.fillText(t,x,y+(taille||26)*0.3); }
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function viseur(ctx,x,y,r){ ctx.strokeStyle='#fff'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); for(const a of [0,1,2,3]){ const dx=Math.cos(a*Math.PI/2), dy=Math.sin(a*Math.PI/2); ctx.beginPath(); ctx.moveTo(x+dx*r*0.7,y+dy*r*0.7); ctx.lineTo(x+dx*r*1.45,y+dy*r*1.45); ctx.stroke(); } }
+function logo(ctx,y){ ctx.fillStyle=OR; rr(ctx,W/2-70,y,140,140,30); ctx.fill(); ctx.fillStyle=NUIT; ctx.font='400 120px Anton'; ctx.textAlign='center'; ctx.fillText('T',W/2,y+115);
+  ctx.fillStyle='#fff'; ctx.font='400 84px Anton'; ctx.fillText('TERRAFRONT',W/2,y+250); }
+function jauge(ctx,x,y,w,p,col){ ctx.fillStyle='rgba(255,255,255,.14)'; rr(ctx,x,y,w,30,15); ctx.fill(); ctx.fillStyle=col||OR; rr(ctx,x,y,Math.max(30,w*p),30,15); ctx.fill(); }
+function telephone(ctx,dessin,pouce){ fond(ctx); const x=96,y=120,w=540,h=1000; ctx.fillStyle='#02060D'; rr(ctx,x-14,y-14,w+28,h+28,62); ctx.fill(); ctx.save(); rr(ctx,x,y,w,h,50); ctx.clip(); ctx.fillStyle=NUIT; ctx.fillRect(x,y,w,h); ctx.translate(x,y); dessin(w,h); ctx.restore();
+  if(pouce){ ctx.fillStyle='#E9B796'; ctx.beginPath(); ctx.ellipse(pouce[0],pouce[1]+170,70,190,-0.28,0,7); ctx.fill(); ctx.fillStyle='#F3CDB3'; ctx.beginPath(); ctx.ellipse(pouce[0]-8,pouce[1]+30,44,56,-0.28,0,7); ctx.fill(); } }
+function soustitre(ctx,t){ ctx.font='700 40px Poppins'; ctx.textAlign='center'; const l=String(t).split('\n'); l.forEach((s,i)=>{ const w=ctx.measureText(s).width+36; ctx.fillStyle='rgba(0,0,0,.78)'; rr(ctx,W/2-w/2,1150+i*62-44,w,58,12); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText(s,W/2,1150+i*62); }); }
+const ANG=[0.156,45.649], COG=[-0.33,45.695];
+const estCible=(P)=>{ let best=null,bd=1e9; for(const c of COMMUNES){ const d=Math.hypot((c.cx-P[0])*K,c.cy-P[1]); if(d<bd){bd=d;best=c;} } return (c)=>c===best; };
+const autour=(P,r)=>(c)=>Math.hypot((c.cx-P[0])*K,c.cy-P[1])<r && c.a>0.3;
+const PLANS={
+ v1:[
+  ['0 – 2 s · L’accroche',"La France entière, vivante. Le nom de TA ville tombe à l'écran : une version par ville.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.4,46.3,10.9,790); france(ctx,v,{}); const g=ctx.createLinearGradient(0,0,0,520); g.addColorStop(0,'rgba(8,20,38,.95)'); g.addColorStop(1,'rgba(8,20,38,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,520);
+     titre(ctx,'QUI POSSÈDE',150,84,'#fff'); titre(ctx,'ANGOULÊME ?',300,150,OR); viseur(ctx,v.x(ANG[0]),v.y(ANG[1]),26); }],
+  ['2 – 5 s · La plongée',"Zoom jusqu'aux vraies communes. La tienne s'allume, sa carte apparaît.",(ctx)=>{ fond(ctx); const v=vue(ctx,ANG[0],ANG[1],1.5,600); const cib=estCible(ANG); zoom(ctx,v,{lon:ANG[0],lat:ANG[1],r:1.2,cible:cib}); viseur(ctx,v.x(ANG[0]),v.y(ANG[1]),70);
+     ctx.fillStyle='rgba(11,26,51,.94)'; rr(ctx,60,930,612,250,28); ctx.fill(); ctx.strokeStyle=OR; ctx.lineWidth=3; ctx.stroke(); titre(ctx,'ANGOULÊME',1020,78,'#fff'); texte(ctx,'41 000 habitants · Charente',1075,28); pastille(ctx,'★ LÉGENDAIRE',W/2,1135,OR,NUIT,26); }],
+  ['5 – 8 s · La révélation',"Le vrai propriétaire du moment (pseudo affiché seulement avec son accord, sinon son clan).",(ctx)=>{ fond(ctx); const v=vue(ctx,ANG[0],ANG[1],2.6,640); zoom(ctx,v,{lon:ANG[0],lat:ANG[1],r:2,mien:(c)=>c.o===8&&c.a>0.06,couleurMien:'#E5484D',estompe:true});
+     titre(ctx,'ELLE APPARTIENT À',170,64,OR); titre(ctx,'KORRIGAN',320,150,'#fff'); texte(ctx,'depuis 12 jours · 257 communes autour',1090,30,'#fff',true); pastille(ctx,'pseudo inventé pour le storyboard',W/2,1170,'rgba(255,255,255,.14)','#C9D6E6',22); }],
+  ['8 – 12 s · La reprise',"Le siège en accéléré : les vagues partent, la jauge monte, la ville change de couleur.",(ctx)=>{ fond(ctx); const v=vue(ctx,ANG[0],ANG[1],1.5,640); const cib=estCible(ANG); const MOI=[ANG[0]-0.42,ANG[1]+0.12]; zoom(ctx,v,{lon:ANG[0],lat:ANG[1],r:1.2,mien:autour(MOI,0.17),cible:cib});
+     ctx.strokeStyle='#5FD39D'; ctx.lineWidth=7; ctx.setLineDash([16,12]); for(const [dx,dy] of [[-0.42,0.2],[-0.48,0.08],[-0.36,0.0]]){ ctx.beginPath(); ctx.moveTo(v.x(ANG[0]+dx),v.y(ANG[1]+dy)); ctx.lineTo(v.x(ANG[0]+dx*0.12),v.y(ANG[1]+dy*0.12)); ctx.stroke(); } ctx.setLineDash([]);
+     titre(ctx,'REPRENDS-LA.',190,130,'#fff'); ctx.fillStyle='rgba(11,26,51,.94)'; rr(ctx,60,1010,612,170,28); ctx.fill(); texte(ctx,'SIÈGE D’ANGOULÊME',1065,28,'#fff',true); jauge(ctx,100,1095,532,0.78,'#5FD39D'); texte(ctx,'78 %',1160,26,'#5FD39D',true); }],
+  ['12 – 15 s · La signature',"Logo, promesse, adresse. Fin sèche, sans fondu.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.2,46.4,15,640); france(ctx,v,{alpha:0.22}); logo(ctx,330); texte(ctx,'40 000 vraies communes.\nLa tienne t’attend.',720,40,'#fff',true); pastille(ctx,'terrafront.fr · gratuit',W/2,930,OR,NUIT,34); }]],
+ v2:[
+  ['0 – 3 s · Jour 1',"Carte vide. La date du vrai début de saison. Un compteur à zéro.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.4,46.3,10.9,690); france(ctx,v,{part:0.03}); titre(ctx,'22 NOVEMBRE',150,96,'#fff'); texte(ctx,'JOUR 1',215,34,OR,true); pastille(ctx,'312 communes prises',W/2,1180,'rgba(255,255,255,.14)','#fff',30); }],
+  ['3 – 9 s · La tache d’huile',"Les vrais territoires grandissent en accéléré, jour après jour, au rythme d'un battement.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.4,46.3,10.9,690); france(ctx,v,{part:0.34}); titre(ctx,'JOUR 3',150,96,'#fff'); pastille(ctx,'14 870 communes prises',W/2,1180,'rgba(255,255,255,.14)','#fff',30); }],
+  ['9 – 14 s · La guerre',"La carte est pleine : maintenant on se mange. Un département bascule, une bombe flashe.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.4,46.3,10.9,690); france(ctx,v,{bascule:[0.2,45.7,0.75,'#E5484D']}); const x=v.x(0.2), y=v.y(45.7); const g=ctx.createRadialGradient(x,y,0,x,y,150); g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(0.3,'rgba(255,214,102,.6)'); g.addColorStop(1,'rgba(255,214,102,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,150,0,7); ctx.fill();
+     titre(ctx,'JOUR 12',150,96,'#fff'); texte(ctx,'LA CHARENTE CHANGE DE MAINS',215,30,'#FF8A8E',true); pastille(ctx,'40 248 communes · 8 464 sièges cette semaine',W/2,1180,'rgba(255,255,255,.14)','#fff',26); }],
+  ['14 – 17 s · La phrase',"Noir presque complet, une seule phrase. C'est elle qui fait la vidéo.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.4,46.3,10.9,690); france(ctx,v,{alpha:0.16}); titre(ctx,'CECI N’EST PAS\nUNE SIMULATION.',560,104,'#fff'); texte(ctx,'Chaque couleur est un vrai joueur.',850,34,OR,true); }],
+  ['17 – 20 s · La signature',"Logo et question retournée au spectateur.",(ctx)=>{ fond(ctx); const v=vue(ctx,2.2,46.4,15,640); france(ctx,v,{alpha:0.22}); logo(ctx,330); texte(ctx,'Et ta ville, elle est de quelle couleur ?',720,34,'#fff',true); pastille(ctx,'terrafront.fr · gratuit',W/2,930,OR,NUIT,34); }]],
+ v5:[
+  ['0 – 3 s · Le geste',"Un téléphone, un pouce. Au tournage : capture du vrai jeu, sans retouche.",(ctx)=>{ telephone(ctx,(w,h)=>{ ctx.fillStyle='#132A4D'; rr(ctx,30,150,w-60,96,48); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='600 40px Poppins'; ctx.textAlign='left'; ctx.fillText('🔎  Cogn|',66,212);
+       [['Cognac','Charente · rare'],['Cognac-la-Forêt','Haute-Vienne · peu commune'],['Cognat-Lyonne','Allier · commune']].forEach(([a,b],i)=>{ ctx.fillStyle=i?'#0F2140':'#1C3963'; rr(ctx,30,280+i*130,w-60,112,22); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='700 36px Poppins'; ctx.fillText(a,60,330+i*130); ctx.fillStyle='#A9BCD4'; ctx.font='500 26px Poppins'; ctx.fillText(b,60,368+i*130); }); },[585,470]); soustitre(ctx,'Je tape le nom de mon village.'); }],
+  ['3 – 6 s · La découverte',"Sa fiche : la photo, la rareté, et le nom de quelqu'un d'autre dessus.",(ctx)=>{ telephone(ctx,(w,h)=>{ const g=ctx.createLinearGradient(0,90,0,520); g.addColorStop(0,'#4C9BE8'); g.addColorStop(1,'#1C3963'); ctx.fillStyle=g; rr(ctx,40,110,w-80,420,28); ctx.fill(); ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='500 26px Poppins'; ctx.textAlign='center'; ctx.fillText('photo de la commune',w/2,330);
+       ctx.fillStyle='#fff'; ctx.font='400 84px Anton'; ctx.fillText('COGNAC',w/2,640); pastille(ctx,'RARE · 18 700 hab.',w/2,705,'#4C9BE8','#fff',26); ctx.fillStyle='#A9BCD4'; ctx.font='500 28px Poppins'; ctx.fillText('Propriétaire',w/2,800); ctx.fillStyle='#FF8A8E'; ctx.font='700 52px Poppins'; ctx.fillText('Vortex',w/2,862); }); soustitre(ctx,'Il est à quelqu’un d’autre.'); }],
+  ['6 – 9 s · La décision',"La carte, sa commune au milieu, le bouton. Le pouce appuie.",(ctx)=>{ telephone(ctx,(w,h)=>{ ctx.save(); ctx.translate(-96,-120); const v=vue(ctx,COG[0],COG[1],1.25,560); zoom(ctx,v,{lon:COG[0],lat:COG[1],r:1.1,cible:estCible(COG)}); viseur(ctx,v.x(COG[0]),v.y(COG[1]),56); ctx.restore(); ctx.fillStyle='#E5484D'; rr(ctx,60,820,w-120,110,55); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='700 44px Poppins'; ctx.textAlign='center'; ctx.fillText('⚔  Assiéger',w/2,890); },[575,1000]); soustitre(ctx,'Pas pour longtemps.'); }],
+  ['9 – 12 s · Le siège',"Ellipse : « 3 h plus tard ». La jauge finit de monter.",(ctx)=>{ telephone(ctx,(w,h)=>{ ctx.fillStyle='#fff'; ctx.font='700 40px Poppins'; ctx.textAlign='center'; ctx.fillText('Siège de Cognac',w/2,220); ctx.fillStyle='#A9BCD4'; ctx.font='500 28px Poppins'; ctx.fillText('Vortex renforce…',w/2,270);
+       ctx.save(); ctx.translate(40,330); jauge(ctx,0,0,w-80,0.93,'#5FD39D'); ctx.restore(); ctx.fillStyle='#5FD39D'; ctx.font='400 150px Anton'; ctx.fillText('93 %',w/2,560); ctx.fillStyle='#132A4D'; rr(ctx,60,640,w-120,100,50); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='700 38px Poppins'; ctx.fillText('Envoyer une vague',w/2,704); }); pastille(ctx,'3 h plus tard',W/2,80,OR,NUIT,30); soustitre(ctx,'Il se défend. Moi aussi.'); }],
+  ['12 – 15 s · La chute',"« CONQUISE ! » puis la question retournée au spectateur, et l'adresse.",(ctx)=>{ telephone(ctx,(w,h)=>{ for(let i=0;i<70;i++){ ctx.fillStyle=PAL[i%PAL.length]; ctx.fillRect(alea('a'+i)*w,alea('b'+i)*h*0.8,14,22); } ctx.fillStyle=OR; ctx.font='400 120px Anton'; ctx.textAlign='center'; ctx.fillText('CONQUISE !',w/2,470); ctx.fillStyle='#fff'; ctx.font='700 44px Poppins'; ctx.fillText('Cognac est à toi.',w/2,560); }); soustitre(ctx,'Et ta ville, elle est à qui ?\nterrafront.fr'); }]]
+};
+const NOTES={
+ v1:"<b>Ce qui change d'une version à l'autre</b><br>Le nom de la ville, le zoom, la rareté, le propriétaire et la durée (« depuis 12 jours ») sont lus dans le jeu. Tout le reste est identique.<br><br><b>Série</b><br>Une vidéo par préfecture pour commencer (≈ 100), puis les villes de plus de 20 000 habitants. Publication ciblée par région.<br><br><b>Son</b><br>Un impact grave quand le nom tombe, une montée pendant le siège, un coup sec sur le logo. À valider à l'oreille : je ne peux pas l'écouter.<br><br><b>Règle</b><br>Aucun pseudo de joueur sans son accord : par défaut, le nom de son clan ou « un joueur de Charente ».",
+ v2:"<b>Données</b><br>Les vraies prises de la saison 3, heure par heure : chaque commune s'allume au moment où elle a été prise, dans la couleur de son propriétaire.<br><br><b>Rythme</b><br>Un battement par jour de saison. Les grandes bascules (un département qui change de mains, une bombe) sont choisies dans l'historique réel.<br><br><b>Style</b><br>Documentaire : pas d'effet, pas de musique épique. Un compteur, une date, la carte.<br><br><b>Déclinaison</b><br>La même vidéo refaite à chaque fin de saison devient un rendez-vous. La version saison 4 montrera l'Europe.",
+ v5:"<b>Tournage</b><br>Captures du vrai jeu sur un compte de démonstration, incrustées dans un téléphone. Le pouce est dessiné : pas d'acteur.<br><br><b>Ton</b><br>Sous-titres à la première personne, phrases courtes, aucun slogan avant la dernière seconde. Ça doit ressembler à une vidéo de joueur, pas à une publicité.<br><br><b>Variantes</b><br>Le même film avec un village différent (Cognac, Étretat, Chamonix…) et une fin différente : il se défend et je perds, pour une version « revanche ».<br><br><b>Son</b><br>Bruits de clavier et d'interface, un seul accent musical sur « CONQUISE ! »."};
+const TITRES={v1:['1 · « Qui possède ta ville ? »','15 s · vertical 1080 × 1920 · une version par ville, générée depuis les vraies données du jeu'],
+  v2:['2 · « La carte vivante »','20 s · vertical · la vraie saison 3 en accéléré, jour par jour (territoires simulés sur ce storyboard)'],
+  v5:['5 · « Pouce »','15 s · vertical · à hauteur de joueur, sous-titres seulement, captures du vrai jeu au rendu']};
+(async()=>{ await charger(); await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Poppins');
+  for(const id of ['v1','v2','v5']){ const b=document.createElement('div'); b.className='board'; b.id=id; b.innerHTML=`<h1>${TITRES[id][0]}</h1><div class="sous">${TITRES[id][1]}</div><div class="grille"></div>`; document.getElementById('racine').appendChild(b);
+    PLANS[id].forEach(([t,d,f])=>{ const p=document.createElement('div'); p.className='plan'; const c=document.createElement('canvas'); c.width=W; c.height=H; p.appendChild(c); p.insertAdjacentHTML('beforeend',`<div class="t">${t}</div><div class="d">${d}</div>`); b.querySelector('.grille').appendChild(p); f(c.getContext('2d')); }); b.querySelector('.grille').insertAdjacentHTML('beforeend','<div class="note">'+NOTES[id]+'</div>'); }
+  window.PRET=COMMUNES.length; })();
+</script></body></html>

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '4cb422ef55aa';
+const VERSION_JEU = 'b4912699b638';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -34157,7 +34157,7 @@ function sgCalcHtml(a){
   return `<details class="sg-calc"${SG.calc ? ' open' : ''}><summary data-sg="calc">Comment c'est calculé ?</summary>
     <ul>
       <li><b>Chaque énergie</b> fait 12 points sur la jauge, au hasard entre 10 et 14.</li>
-      <li><b>Tes dégâts</b> dépendent de tes communes à moins de 20 km (aucune : −20 %, une ou deux : −10 %, trois à cinq : normal, six ou plus : +10 %). Zone bombardée +15 %, ta Forteresse à côté +10 %, débutant +50 % sur les communes jusqu'à rare sans garnison. Ici : <b>${multTxt}</b>.</li>
+      <li><b>Tes dégâts</b> dépendent de tes communes à moins de 20 km (aucune : −20 %, une ou deux : −10 %, trois à cinq : normal, six ou plus : +10 %). Zone bombardée +15 % (et, à partir du 6 décembre, long siège 20 % plus rapide), ta Forteresse à côté +10 %, débutant +50 % sur les communes jusqu'à rare sans garnison. Ici : <b>${multTxt}</b>.</li>
       ${typeof s3SiegeCalc === 'function' ? s3SiegeCalc() : ''}
       <li><b>Résistance</b> : commune et peu commune 55, rare 65, épique 125, légendaire 250. Forteresse sur place × 1,5. <b>Rempart</b> : +5 % par commune du propriétaire à moins de 10 km au-delà de 3 (+50 % au plus). Une rébellion que tu finances la baisse.</li>
       <li><b>La nuit</b> (0 h – 7 h) : les attaques font moitié moins de dégâts. L'énergie mise en attente avant minuit attend 7 h, sauf si tu relances le siège pendant la nuit.</li>

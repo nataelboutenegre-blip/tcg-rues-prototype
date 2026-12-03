@@ -2,7 +2,7 @@
  {
   "date": "2026-12-03",
   "nouveautes": [
-   "🤝 Échanges de clan : une commune qui vient d'être échangée peut repartir au bout de 3 h, au lieu de 48 h. De quoi faire suivre une commune au bon coéquipier après un échange entre clans (demande d'Arkhannou)."
+   "🤝 Échanges de clan plus rapides : une commune conquise peut être échangée au bout de 6 h (au lieu de 24 h), et une commune qui vient d'être échangée peut repartir au bout de 3 h (au lieu de 48 h). De quoi faire suivre une commune au bon coéquipier (demande d'Arkhannou)."
   ],
   "correctifs": [
    "Cloche : une proposition d'échange de clan annonçait les deux communes à l'envers (« tu reçois » et « tu donnes » inversés). L'écran du clan, lui, était juste (signalé par Ulric)."

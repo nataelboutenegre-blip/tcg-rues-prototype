@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '31f5b05a3ad9';
+const VERSION_JEU = '4cb422ef55aa';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -21809,7 +21809,7 @@ function blocEchangesSolo(){   // patch561 : les échanges sans clan (s3-92)
     <h3 class="ce-h3">Proposer un échange</h3>
     <p class="clan-note">${so.raison ? echapperTexte(so.raison) : 'Sur la carte du Front, touche une commune d’un autre joueur puis « Proposer un échange », et choisis une de tes communes de même rareté.'}</p>
     ${envoyes.length ? `<h3 class="ce-h3">Envoyés</h3>${envoyes.map(x => prop(x, false)).join('')}` : ''}
-    <ul class="clan-regles"><li>Sans clan, tu peux échanger avec n’importe quel joueur : un autre joueur sans clan, ou un membre de clan. <b>Un échange par jour</b>, remis à zéro à minuit.</li><li>Une commune contre une commune <b>de même rareté</b>. Pas de commune en garnison, prise il y a moins de 24 h ou échangée il y a moins de 3 h.</li><li>L’autre joueur a 24 h pour répondre ; 2 propositions en attente au plus.</li></ul>
+    <ul class="clan-regles"><li>Sans clan, tu peux échanger avec n’importe quel joueur : un autre joueur sans clan, ou un membre de clan. <b>Un échange par jour</b>, remis à zéro à minuit.</li><li>Une commune contre une commune <b>de même rareté</b>. Pas de commune en garnison, prise il y a moins de 6 h ou échangée il y a moins de 3 h.</li><li>L’autre joueur a 24 h pour répondre ; 2 propositions en attente au plus.</li></ul>
   </div>`;
 }
 function blocEchangesClan(){
@@ -21843,7 +21843,7 @@ function blocEchangesClan(){
     ${(e.recus || []).length ? `<h3 class="ce-h3">Reçus</h3>${e.recus.map(x => prop(x, true)).join('')}` : ''}
     <h3 class="ce-h3">Proposer un échange</h3>${proposer}
     ${(e.envoyes || []).length ? `<h3 class="ce-h3">Envoyés</h3>${e.envoyes.map(x => prop(x, false)).join('')}` : ''}
-    <ul class="clan-regles"><li>Seulement entre membres du clan, une commune contre une commune de même rareté. <b>Une fois par jour</b>, chacun peut aussi faire un échange avec <b>un cran d'écart</b> (légendaire ↔ épique, épique ↔ rare, rare ↔ peu commun, peu commun ↔ commun).</li><li>${parMembre ? `<b>${maxEch} échanges par jour avec chaque coéquipier</b>, ${maxEch} propositions en attente par coéquipier` : `${maxEch} échanges par jour et par joueur, ${maxEch} propositions en attente au plus`}. Une proposition expire au bout de 24 h.</li><li>Impossible pour une commune prise il y a moins de 24 h, en garnison, ou échangée il y a moins de 3 h.</li><li>Il faut être dans le clan depuis 48 h. Un échange ne rapporte aucun point de combat.</li><li><b>Entre clans</b> : touche sur la carte une commune d’un joueur d’un autre clan, puis « Proposer un échange ». Mêmes règles, mais <b>un échange par jour avec chaque clan</b>, remis à zéro à minuit${clanEch.etat && (clanEch.etat.inter_faits || []).length ? ` (déjà fait aujourd’hui avec ${clanEch.etat.inter_faits.map(t => '[' + echapperHtml(t) + ']').join(', ')})` : ''}.</li></ul></div>`;   // patch398, patch542
+    <ul class="clan-regles"><li>Seulement entre membres du clan, une commune contre une commune de même rareté. <b>Une fois par jour</b>, chacun peut aussi faire un échange avec <b>un cran d'écart</b> (légendaire ↔ épique, épique ↔ rare, rare ↔ peu commun, peu commun ↔ commun).</li><li>${parMembre ? `<b>${maxEch} échanges par jour avec chaque coéquipier</b>, ${maxEch} propositions en attente par coéquipier` : `${maxEch} échanges par jour et par joueur, ${maxEch} propositions en attente au plus`}. Une proposition expire au bout de 24 h.</li><li>Impossible pour une commune prise il y a moins de 6 h, en garnison, ou échangée il y a moins de 3 h.</li><li>Il faut être dans le clan depuis 48 h. Un échange ne rapporte aucun point de combat.</li><li><b>Entre clans</b> : touche sur la carte une commune d’un joueur d’un autre clan, puis « Proposer un échange ». Mêmes règles, mais <b>un échange par jour avec chaque clan</b>, remis à zéro à minuit${clanEch.etat && (clanEch.etat.inter_faits || []).length ? ` (déjà fait aujourd’hui avec ${clanEch.etat.inter_faits.map(t => '[' + echapperHtml(t) + ']').join(', ')})` : ''}.</li></ul></div>`;   // patch398, patch542
 }
 // patch304 : par pages (plus de 1 000 communes chez les gros joueurs), de la plus rare à la plus commune
 async function ceCommunesDe(joueur){

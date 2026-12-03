@@ -66,7 +66,7 @@ PROV_FR = {'Torino': 'Turin', 'Genova': 'Gênes', 'Milano': 'Milan', 'Venezia': 
            'Cremona': 'Crémone', 'Piacenza': 'Plaisance', 'Parma': 'Parme', 'Modena': 'Modène', 'Bologna': 'Bologne', 'Lucca': 'Lucques',
            'Reggio Calabria': 'Reggio de Calabre', "Reggio nell'Emilia": "Reggio d'Émilie", 'Palermo': 'Palerme', 'Messina': 'Messine',
            'Catania': 'Catane', 'Sassari': 'Sassari', 'Cagliari': 'Cagliari', 'Agrigento': 'Agrigente', 'Trapani': 'Trapani',
-           'Bari': 'Bari', 'Brindisi': 'Brindes', 'Taranto': 'Tarente', 'Lecce': 'Lecce', 'Salerno': 'Salerne', 'Caserta': 'Caserte',
+           'Bari': 'Bari', 'Brindisi': 'Brindisi', 'Ravenna': 'Ravenne', 'Ragusa': 'Raguse', 'Taranto': 'Tarente', 'Lecce': 'Lecce', 'Salerno': 'Salerne', 'Caserta': 'Caserte',
            'Benevento': 'Bénévent', 'Ancona': 'Ancône', "L'Aquila": "L'Aquila", 'Verona': 'Vérone', 'Vicenza': 'Vicence',
            'Treviso': 'Trévise', 'Udine': 'Udine', 'Trieste': 'Trieste', 'Gorizia': 'Gorizia', 'Como': 'Côme', 'Pavia': 'Pavie',
            'Novara': 'Novare', 'Alessandria': 'Alexandrie', 'Imperia': 'Imperia', 'Savona': 'Savone', 'La Spezia': 'La Spezia',

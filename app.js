@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '718211fef3f9';
+const VERSION_JEU = 'b1e045e67f90';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -32222,7 +32222,7 @@ function roueTexteCase(k){
 }
 function roueGainsTexte(k){
   const e = Number(k.energie) || 0, l = Number(k.lingots) || 0, t = Number(k.terra) || 0, tp = Number(k.tp) || 0;
-  if(Number(k.relance)) return Number(k.relance) > 1 ? `${Number(k.relance)} tours offerts` : 'Un tour offert';   // patch351, patch385
+  if(Number(k.relance)) return Number(k.relance) > 1 ? `Tour rendu + ${Number(k.relance) - 1} offert${Number(k.relance) > 2 ? 's' : ''}` : 'Tour rendu';   // patch351, patch385, patch588
   return [e ? `+${e}<span class="rdf-e">${ICONE_ENERGIE}</span>` : '', l ? `+${l} lingot${l > 1 ? 's' : ''}` : '', t ? `${t} paquet${t > 1 ? 's' : ''} Terra` : '',
           tp ? `+${tp} TP` : '']
     .filter(Boolean).join(' ');
@@ -32450,7 +32450,7 @@ function roueGainMontrer(d){
   const rep = Number(d.tp_repli) || 0, chg = Number(d.lingots_changes) || 0;   // patch452 (s3-24) : réserve pleine → TP
   const parts = [];
   const nOff = Number(d.tours_offerts) || 1;   // patch385 : la Relance peut offrir plusieurs tours
-  if(offert) parts.push(nOff > 1 ? `${nOff} tours offerts` : 'Tour offert');
+  if(offert) parts.push(nOff > 1 ? `Tour rendu + ${nOff - 1} offert${nOff > 2 ? 's' : ''}` : 'Tour rendu');   // patch588
   if(tp) parts.push(`+${tp} TP`);
   if(ep) parts.push(`+${ep}<span class="rdf-e">${ICONE_ENERGIE}</span>`);
   if(rep){ if(l) parts.push(`+${l}${ICONE_LINGOT}`); parts.push(`+${rep} TP`); }
@@ -32464,7 +32464,7 @@ function roueGainMontrer(d){
   else if(ep && lp) note = `Énergie : ${d.energie_totale} · lingots : ${d.lingots_total}`;
   else if(ep) note = `Ton énergie : ${d.energie_totale}`;
   else if(lp) note = `Tes lingots : ${d.lingots_total}`;
-  else if(offert) note = nOff > 1 ? `Ton tour est rendu et tu gagnes ${nOff - 1 > 1 ? nOff - 1 + ' tours offerts' : 'un tour offert'}, hors des ${Number(ROUE && ROUE.par_jour) || 50} du jour : relance la roue !`   /* patch389 */ : 'Ton tour est rendu : il ne compte pas dans la journée';   // patch351, patch385
+  else if(offert) note = nOff > 1 ? `Ton tour revient dans tes tours du jour, et ${nOff - 1 > 1 ? nOff - 1 + ' tours offerts s’ajoutent' : 'un tour offert s’ajoute'} à ta réserve : ${nOff} tours de plus en tout !` /* patch588 */   /* patch389 */ : 'Ton tour est rendu : il ne compte pas dans la journée';   // patch351, patch385
   else if(tp) note = d.solde != null ? `Tes TerraPoints : ${Number(d.solde).toLocaleString('fr-FR')}` : 'Ajoutés à tes TerraPoints';
   else note = 'À ouvrir dans Terra';
   const g = document.getElementById('rdfGain'), el = document.getElementById('roueFront');

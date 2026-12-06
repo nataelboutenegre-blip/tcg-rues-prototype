@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://terrafront.fr/og-terrafront.png?v=2">
 <script src="topo.js?v=1"></script><!-- patch433 : habillage Topo -->
-<link rel="stylesheet" href="style.css?v=730d52a92401">
+<link rel="stylesheet" href="style.css?v=37d697973bb4">
 <script defer src="lib/supabase-js-2.117.2.umd.js"></script>
 <script defer src="lib/d3-7.8.5.min.js"></script>
 </head>
@@ -1501,6 +1501,7 @@
             <p data-s3="artillerie"><b>Artillerie</b> : avec une Fonderie, construis une <b>Artillerie</b> (20 lingots, une seule, prête en 6 h). Tes sièges à moins de <b>50 km</b> d'elle n'ont plus le malus « aucune de tes communes à moins de 20 km » (−20 %), contre <b>10 % d'énergie en plus</b> par vague (dégâts × 0,91 au lieu de × 0,8). Elle est <b>secrète</b> tant qu'elle ne tire pas, puis <b>visible 24 h</b> après chaque vague qui s'en sert ; les Radars la voient. Prise avec sa commune, soufflée par une bombe. La déplacer : 10 lingots, 6 h sans effet.</p>
             <p data-s3="troupes"><b>Troupes</b> : chaque commune donne <b>1 % de sa population</b> en troupes (Lyon 5 220, un village de 300 habitants 3). Tes dégâts ne dépendent plus du nombre de tes communes à moins de 20 km de ta cible, mais de leurs troupes : <b>× 1</b> avec 85 troupes, <b>× 1,1</b> avec 370, <b>× 1,2</b> avec 1 800, <b>× 1,3</b> au plus (8 000 et plus). Sans aucune commune à moins de 20 km : <b>× 0,8</b>, comme avant. La défense ne change pas.</p>
             <p data-s3="port"><b>Port</b> : avec une Fonderie, construis un <b>Port</b> sur une de tes communes au bord de la mer (20 lingots, un seul, prêt en 6 h). Contre une commune du littoral à moins de <b>150 km</b> par la mer, tes troupes autour du Port comptent comme si elles étaient à côté de la cible : la Corse, la Sardaigne, la Sicile, les Baléares, Malte deviennent attaquables de loin. Amélioré, il porte à <b>200 km</b> puis <b>300 km</b>. Visible de tous, soufflé par une bombe, détruit si on te prend sa commune. Le déplacer : 10 lingots, sur une autre de tes communes au bord de la mer, 6 h sans effet.</p>
+            <p data-s3="relief-r"><b>Relief</b> : monter coûte. Le dénivelé se mesure entre l'altitude moyenne de ta cible et celle de <b>ta commune la plus proche</b> (à moins de 20 km) : <b>+10 % d'énergie par 250 m</b> de montée (jusqu'à +60 %), <b>5 % de moins par 250 m</b> de descente (jusqu'à −20 %). Par l'Artillerie ou le Port, pas de pente. La zone d'une <b>Forteresse</b> suit aussi le relief : <b>10 % plus loin par 250 m</b> vers les communes plus basses qu'elle, 10 % moins loin vers les plus hautes (entre la moitié et une fois et demie de sa portée). La feuille de siège montre l'altitude et le dénivelé.</p><!-- patch590 -->
             <p data-s3="missile"><b>Missile</b> : ton Artillerie peut tirer un <b>missile</b> sur une commune adverse à sa portée (ouvre la commune sur la carte, « Tirer un missile ici »). <b>15 lingots</b>, tir immédiat, <b>un par 24 h</b>. La bombe détruit, le missile <b>affaiblit</b> : dans un rayon de <b>5 km</b>, chaque garnison perd <b>la moitié de son énergie</b> (les tiennes aussi) et ne peut pas être renforcée tant que la zone est active ; aucun bâtiment n'est touché. Puis <b>+15 % de dégâts</b> pour tous dans la zone pendant <b>12 h</b>. Ton nom est donné à l'impact et ton Artillerie devient <b>visible 24 h</b>. Pas de missile sur une zone déjà bombardée. Un missile ne rapporte pas de points au classement.</p>
             <p><b>Rébellion</b> : sous la fiche d'attaque d'une ville, finance une rébellion avec tes lingots : <b>3 lingots par point</b>, de −1 % à <b>−15 %</b> de <span data-s2="des">défense</span><span data-s3="siege">résistance</span>, pendant <b>24 h</b>, pour toi seul. Le propriétaire est prévenu, sans savoir qui finance ni combien. Il peut l'étouffer à l'aveugle avec ses lingots, dans Défendre : ce qu'il paie est retiré de la caisse de la rébellion, et une caisse vide est étouffée. Une rébellion par ville et par joueur ; elle s'arrête si la ville change de main.</p><!-- lot 8/11 -->
             <p><b>Aurore et skins</b> : une commune Aurore reste Aurore quand elle change de main ; dans un paquet Front, une commune de la liste Aurore sort en Aurore une fois sur trois. Un skin, lui, appartient à celui qui l'a acheté : prendre une commune habillée ne te donne pas son skin, elle prend ton apparence.</p>
@@ -1981,6 +1982,6 @@
 <div class="notifs" id="notifs" aria-live="polite"></div>
 <div class="fenetre-fond" id="fenetre" hidden></div>
 
-<script defer src="app.js?v=730d52a92401"></script>
+<script defer src="app.js?v=37d697973bb4"></script>
 </body>
 </html>

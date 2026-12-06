@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'b1e045e67f90';
+const VERSION_JEU = '730d52a92401';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -35307,6 +35307,7 @@ function messOuvrir(){
         <div data-mess="ration">${messRationHtml()}</div>
         <p class="mess-note">Chaque symbole a la même chance sur chaque rotor : un triple tombe 1 fois sur 216. Les tickets ne s’achètent pas et la machine n’en rend jamais. Pas de lingots ici.</p>
       </div>
+      <div class="mess-fil" data-mess="fil" hidden></div>
     </div>`, () => { messFen = null; });
   const fen = document.querySelector('#fenetre .mess-fen');
   messFen = fen;
@@ -35328,9 +35329,48 @@ function messOuvrir(){
   messOnglet(fen, (() => { try{ const j = localStorage.getItem('tf-mess-jeu'); return j === 'rec' || j === 'des' ? j : 'machine'; }catch(e){ return 'machine'; } })());   // patch444
   messFenMaj();
 }
+// patch589 : le fil du Mess
+let messFil = null, messFilLu = 0;
+async function messFilCharger(force){
+  const age = Date.now() - messFilLu;
+  if(age < (force ? 6000 : 60000)) { messFilRendre(); return; }
+  messFilLu = Date.now();
+  try{
+    const { data, error } = await sb.rpc('mess_journal');
+    if(error){ if(fonctionAbsente(error)) messFilLu = Date.now() + 3600000; return; }
+    messFil = data || null;
+  }catch(e){ return; }
+  messFilRendre();
+}
+const MESS_FIL_JEU = { machine: 'Machine', rec: 'Recensé', des: '421' };
+function messFilGain(g){
+  g = g || {};
+  return [g.terra ? `${g.terra} paquet${g.terra > 1 ? 's' : ''} Terra` : '', g.tp ? `+${g.tp} TP` : '', g.energie ? `+${g.energie} ⚡` : '',
+          g.lingots ? `+${g.lingots} lingot${g.lingots > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+}
+function messFilRendre(){
+  const el = messFen && messFen.querySelector('[data-mess="fil"]');
+  if(!el) return;
+  const F = messFil;
+  if(!F){ el.hidden = true; return; }
+  const lots = Array.isArray(F.lots) ? F.lots : [], m = F.moi || {};
+  const L = (MESS && MESS.machine && MESS.machine.lots) || {};
+  const nom = (x) => x.jeu === 'machine' ? ((L[x.res] && L[x.res].nom) || 'Triple')
+                   : x.jeu === 'rec' ? 'Recensement parfait'
+                   : ({ '421sec': '421 du premier coup', as: 'Trois as', '421': '4 2 1' })[x.res] || x.res;
+  const signe = (x) => x.jeu === 'machine' && MESS_SP[x.res] ? `<span class="mess-sy">${messSp(x.res) + messSp(x.res) + messSp(x.res)}</span>`
+                     : `<span class="mess-fil-jeu">${MESS_FIL_JEU[x.jeu] || ''}</span>`;
+  const ligne = (x) => `<div class="mess-fil-l">${signe(x)}<div class="mess-fil-qui"><div><b>${echapperTexte(x.pseudo || 'Un joueur')}</b> · ${echapperTexte(nom(x))}</div><div class="mess-fil-bas"><small>${roueIlya(x.le)}</small><em>${messFilGain(x.gain)}</em></div></div></div>`;
+  const n = Number(m.parties) || 0;
+  el.innerHTML = `<h3>Le fil du Mess</h3>
+    ${lots.length ? lots.map(ligne).join('') : '<p class="mess-fil-vide">Aucun gros lot cette semaine. Le premier sera ici.</p>'}
+    <div class="mess-fil-moi">Ta journée au Mess : <b>${n} partie${n > 1 ? 's' : ''}</b>${n ? ` · ${m.tickets} ticket${m.tickets > 1 ? 's' : ''} joué${m.tickets > 1 ? 's' : ''}${messFilGain(m) ? ' · ' + messFilGain(m) : ''}` : ''}</div>`;
+  el.hidden = false;
+}
 function messFenMaj(){
   const fen = messFen;
   if(!fen || !fen.isConnected || !MESS) return;
+  messFilCharger(true);   // patch589
   const t = fen.querySelector('[data-mess="tickets"]'); if(t) t.textContent = Number(MESS.tickets) || 0;
   const ra = fen.querySelector('[data-mess="ration"]'); if(ra) ra.innerHTML = messRationHtml();   // patch432
   const b = fen.querySelector('[data-mess="chiffrer"]');
@@ -35494,6 +35534,7 @@ function messRecRendre(fen, v, revele){
 }
 async function messRecAction(fen, rpc){
   if(fen.classList.contains('tourne')) return;
+  setTimeout(() => { if(messFen) messFilCharger(true); }, 3500);   // patch589 : après le dévoilement
   fen.classList.add('tourne');
   fen.querySelectorAll('.mess-rec .mess-levier').forEach(b => b.disabled = true);
   let v = null;
@@ -35585,6 +35626,7 @@ function messDesGarder(fen, i){
 }
 async function messDesAction(fen, rpc, args){
   if(fen.classList.contains('tourne')) return;
+  setTimeout(() => { if(messFen) messFilCharger(true); }, 3500);   // patch589
   fen.classList.add('tourne');
   fen.querySelectorAll('.mess-des .mess-levier').forEach(b => b.disabled = true);
   const garde = new Set(MESS_DES.garder);

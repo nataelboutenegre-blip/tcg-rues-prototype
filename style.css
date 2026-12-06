@@ -10326,6 +10326,22 @@ body.mess-on #panel-regles [data-s3="mess"]{ display:revert !important; }
 .mess-lot{ margin-left:auto; font-weight:600; color:#fff; text-align:right; }
 .mess-lot.or{ color:var(--c-legendaire); }
 .mess-note{ font-size:11.5px; color:var(--brume); line-height:1.45; margin:0; }
+/* patch589 : le fil du Mess */
+.mess-fil{ margin:0 14px 14px; border-radius:12px; background:#121a28; border:1px solid rgba(169,188,212,.14); padding:10px 12px; }
+.mess-fil[hidden]{ display:none; }
+.mess-fil h3{ margin:0 0 6px; font:800 15px var(--titre); text-transform:uppercase; letter-spacing:.05em; color:var(--brume); }
+.mess-fil-l{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid rgba(169,188,212,.08); font-size:13px; }
+.mess-fil h3 + .mess-fil-l{ border-top:0; }
+.mess-fil-l .mess-sy .mess-sp{ width:18px; height:18px; }
+.mess-fil-jeu{ flex:none; width:62px; text-align:center; font:700 10.5px var(--texte); text-transform:uppercase; letter-spacing:.03em; color:var(--c-legendaire);
+  background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.3); border-radius:6px; padding:3px 2px; }
+.mess-fil-qui{ flex:1; min-width:0; line-height:1.3; }
+.mess-fil-bas{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:1px; }
+.mess-fil-bas small{ color:var(--brume); font-size:11px; }
+.mess-fil-bas em{ font-style:normal; font-weight:600; color:var(--c-legendaire); font-size:12px; white-space:nowrap; }
+.mess-fil-vide{ margin:4px 0; color:var(--brume); font-size:13px; }
+.mess-fil-moi{ margin-top:6px; padding-top:8px; border-top:1px solid rgba(169,188,212,.14); font-size:12.5px; color:var(--brume); }
+.mess-fil-moi b{ color:#fff; }
 
 /* patch430 : le Recensement */
 .mess-onglets{ display:flex; gap:6px; padding:10px 14px 0; background:#0d1a2c; }

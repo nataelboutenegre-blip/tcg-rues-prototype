@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '37d697973bb4';
+const VERSION_JEU = 'c217c495addc';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -8329,7 +8329,10 @@ const TITRES = { parrain: 'Le Parrain', 'halloween-2026': 'Chasseur de fantômes
   'pass-s2-brumes': 'Gardien des brumes', 'pass-s2-legende': 'Légende de la saison 2', 'pass-s2-veteran': 'Vétéran de la saison 2',
   // patch439 : le pass de la saison 3
   'pass-s3-mecene': 'Mécène d’automne', 'pass-s3-recrue': 'Recrue d’automne', 'pass-s3-vignes': 'Seigneur des vignes',
-  'pass-s3-brumes': 'Gardien des brumes', 'pass-s3-legende': 'Légende de la saison 3', 'pass-s3-veteran': 'Vétéran de la saison 3' };
+  'pass-s3-brumes': 'Gardien des brumes', 'pass-s3-legende': 'Légende de la saison 3', 'pass-s3-veteran': 'Vétéran de la saison 3',
+  'pass-s4-pionnier': 'Pionnier de la saison 4', 'pass-s4-eclaireur': 'Éclaireur des cimes', 'pass-s4-col': 'Gardien du col',   // patch591
+  'pass-s4-neiges': 'Seigneur des neiges', 'pass-s4-sommets': 'Maître des sommets', 'pass-s4-recrue': 'Recrue des neiges',
+  'pass-s4-montagnard': 'Montagnard', 'pass-s4-veteran': 'Vétéran de la saison 4' };
 // ---------- patch443 : les récompenses de la saison 2 (s3-14) ----------
 const DEP_DE = (() => {   // « de la Charente », « du Nord », « des Landes », « de l'Ain »
   const art = {};
@@ -18910,7 +18913,7 @@ function passFeuilles(n){
 }
 async function chargerPass(){
   try{
-    const { data, error } = await sb.rpc('pass_etat');
+    const { data, error } = await sb.rpc('pass_etat', PASS_TEST ? { p_saison: 'saison-4' } : {});   // patch591
     passEtat = error ? null : data;
     if(passEtat && passEtat.apercu && !PASS_TEST) passEtat = null;   // patch439
   }catch(e){ passEtat = null; }
@@ -18939,7 +18942,7 @@ function renderPassQG(){
     <div class="qg-actions"><button type="button" class="qg-btn plein" id="qgPassBtn">Voir le pass</button><span class="qg-petit">Tes quêtes du jour font avancer le pass.</span></div>`;
 }
 // ---------- patch439 : le pass en vitrine ----------
-const PSX_TYPE = { tp: 'TerraPoints', energie: 'Énergie', titre: 'Titre de profil', dos: 'Dos de carte', habillage: 'Habillage de paquet', skin: 'Skin de carte', paquet: '5 communes', lingots: 'Lingots', atelier: 'Finition de l’atelier, sur toutes tes cartes Terra' };   // patch480
+const PSX_TYPE = { tp: 'TerraPoints', energie: 'Énergie', titre: 'Titre de profil', dos: 'Dos de carte', habillage: 'Habillage de paquet', skin: 'Skin de carte', paquet: '5 communes', lingots: 'Lingots', atelier: 'Effet de l’atelier, sur toutes tes cartes Terra', collection: 'Le skin et son dos', choix: 'Le skin et son dos, parmi les collections en vente' };   // patch480, patch591
 const PSX_LINGOT = '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M17 20h22l9 18H8z" fill="#F0B429" stroke="#7A5410" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 20h22l3 6H14z" fill="#FFE08A"/></svg>';
 function psxSachet(id){
   const p = makePackEl('achete');
@@ -18955,7 +18958,13 @@ function psxVisuel(r){
   if(t === 'skin') return skinVignetteHtml(skinCle(r.valeur));
   if(t === 'habillage') return habVignette(habCle(r.valeur));
   if(t === 'paquet') return psxSachet(r.valeur);
-  if(t === 'atelier') return `<span class="psx-or" aria-hidden="true"><i></i><b>Or</b></span>`;   // patch480 : la finition Or
+  if(t === 'atelier') return `<span class="psx-or${r.valeur === 'atelier-or' ? '' : ' autre'}" aria-hidden="true"><i></i><b>${echapperTexte(String(r.nom || 'Or').replace(/^(Finition|Halo|Bordure)\s+/, '').replace(/[«»]/g, '').trim())}</b></span>`;   // patch480, patch591
+  if(t === 'collection'){   // patch591 : le skin (et son dos avec) ; pas encore dessiné : une silhouette
+    const sk = skinCle((Array.isArray(r.contenu) ? r.contenu : []).find(x => /skin-/.test(x)) || '');
+    return sk && SKIN_GLSL[sk] ? skinVignetteHtml(sk) : '<span class="psx-bientot" aria-hidden="true">✦</span>';
+  }
+  if(t === 'choix') return r.choix && r.choix !== 'tp' && SKIN_GLSL[skinCle('skin-' + String(r.choix).replace(/^pack-/, ''))]
+    ? skinVignetteHtml(skinCle('skin-' + String(r.choix).replace(/^pack-/, ''))) : '<span class="psx-bientot choix" aria-hidden="true">★</span>';
   if(t === 'titre') return `<span class="psx-titre">${echapperTexte(String(r.nom || '').replace(/^Titre\s*/, '').replace(/[«»]/g, '').trim())}</span>`;
   if(t === 'lingots') return `<span class="psx-qte">${PSX_LINGOT}<b>${Number(r.quantite)}</b></span>`;
   return `<span class="psx-qte">${PS_ICO[t] || ''}<b>${t === 'energie' ? '+' : ''}${Number(r.quantite)}</b></span>`;
@@ -18966,9 +18975,16 @@ function psxDepSelect(){
 // le bouton d'une récompense prête : un paquet s'ouvre, le reste se réclame
 const psxBouton = (r, cls) => r.type === 'paquet'
   ? `<button type="button" class="${cls}" data-ps-paquet="${r.niveau}">Ouvrir</button>`
-  : `<button type="button" class="${cls}" data-ps-reclamer="${r.niveau}">Réclamer</button>`;
-const psxDep = (r) => r.type === 'paquet' && r.valeur === 'paquet-departement' ? psxDepSelect() : '';
-const psxNom = (r) => r.type === 'titre' ? String(r.nom || '').replace(/^Titre\s*/, '').replace(/[«»]/g, '').trim() : r.nom;
+  : `<button type="button" class="${cls}" data-ps-reclamer="${r.niveau}" data-ps-pay="${r.payant ? 1 : 0}"${r.type === 'choix' ? ' data-ps-choix="1"' : ''}>${r.type === 'choix' ? 'Choisir' : 'Réclamer'}</button>`;   // patch591
+// patch591 : la liste des collections à choisir (celles en vente que le joueur n'a pas)
+function psxChoixSelect(){
+  const L = (passEtat && Array.isArray(passEtat.choix_possibles)) ? passEtat.choix_possibles : [];
+  if(!L.length) return '<select class="psx-dep psx-choix" aria-label="Collection"><option value="tp">Tu les as toutes : 300 TerraPoints</option></select>';
+  return `<select class="psx-dep psx-choix" aria-label="Collection"><option value="">Choisis ta collection</option>${L.map(a => `<option value="${echapperTexte(a.id)}">${echapperTexte(String(a.nom || '').replace(/^Collection\s+/, ''))}</option>`).join('')}</select>`;
+}
+const psxDep = (r) => r.type === 'paquet' && r.valeur === 'paquet-departement' ? psxDepSelect() : r.type === 'choix' ? psxChoixSelect() : '';
+const psxNom = (r) => r.type === 'titre' ? String(r.nom || '').replace(/^Titre\s*/, '').replace(/[«»]/g, '').trim()
+  : r.type === 'choix' && r.choix ? (r.choix === 'tp' ? '300 TerraPoints' : 'Collection ' + String(r.choix).replace(/^pack-/, '').replace(/^./, c => c.toUpperCase())) : r.nom;   // patch591
 function renderPassLuxe(el, e){
   const nb = (n) => Number(n || 0).toLocaleString('fr-FR');
   const jours = psJours(e);
@@ -18980,11 +18996,11 @@ function renderPassLuxe(el, e){
   const jourXp = Number(e.jour_quetes || 0) + Number(e.jour_actions || 0);
   const recs = e.recompenses;
   const prets = recs.filter(r => psEtatRecompense(r, e) === 'pret');
-  const directs = prets.filter(r => r.type !== 'paquet').length;   // « Tout réclamer » laisse les paquets : ils s'ouvrent
+  const directs = prets.filter(r => r.type !== 'paquet' && r.type !== 'choix').length;   // « Tout réclamer » laisse les paquets (ils s'ouvrent) et les collections au choix
   const payantes = recs.filter(r => r.payant);
   const atteintesPass = payantes.filter(r => r.niveau <= e.niveau).length;
   // le contenu du pass, en clair : « 2 dos, 2 paquets, 2 skins et 4 titres »
-  const mots = { dos: ['dos', 'dos'], habillage: ['habillage de paquet', 'habillages de paquet'], skin: ['skin', 'skins'], titre: ['titre', 'titres'] };
+  const mots = { collection: ['collection exclusive (skin + dos)', 'collections exclusives (skin + dos)'], choix: ['collection au choix', 'collections au choix'], dos: ['dos', 'dos'], habillage: ['habillage de paquet', 'habillages de paquet'], skin: ['skin', 'skins'], atelier: ['effet de carte', 'effets de carte'], titre: ['titre', 'titres'] };   // patch591
   const parts = Object.keys(mots).map(k => { const n = payantes.filter(r => r.type === k).length; return n ? `${n} ${mots[k][n > 1 ? 1 : 0]}` : ''; }).filter(Boolean);
   const contenu = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' et ' + parts[parts.length - 1] : parts.join('');
   // à la une : ce qui est à réclamer, sinon la prochaine récompense
@@ -19005,22 +19021,23 @@ function renderPassLuxe(el, e){
   const achat = e.possede
     ? `<div class="psx-achat ok"><div><b>Pass débloqué ✓</b><p>Les ${payantes.length} récompenses du pass sont à toi, au fil des niveaux. Merci pour ton soutien !</p></div></div>`
     : e.en_vente && e.actif
-      ? `<div class="psx-achat"><div><b>Pass complet</b><p>${contenu}.${atteintesPass ? ` Tu reçois tout de suite ${atteintesPass > 1 ? `les ${atteintesPass} déjà atteintes` : 'celle déjà atteinte'}.` : ''} Achat unique, gardé à vie.</p></div><button type="button" class="psx-cta" data-ps-acheter>${e.prix ? euros(e.prix) : 'Voir'}</button></div>`
+      ? `<div class="psx-achat${atteintesPass > 1 ? ' attend' : ''}"><div><b>${atteintesPass > 1 ? `${atteintesPass} récompenses du pass t’attendent déjà` : 'Pass complet'}</b><p>${contenu}.${atteintesPass ? ` Tu reçois tout de suite ${atteintesPass > 1 ? `les ${atteintesPass} déjà atteintes` : 'la première'}.` : ''} Uniquement de l’apparence, aucun tirage au sort. Achat unique, gardé à vie.</p></div><button type="button" class="psx-cta" data-ps-acheter>${e.prix ? euros(e.prix) : 'Voir'}</button></div>`
       : `<div class="psx-achat"><div><b>Pass complet</b><p>${e.actif ? 'Bientôt en vente.' : 'La saison est terminée.'}</p></div></div>`;
   const defis = Array.isArray(e.defis) && e.defis.length ? `<div class="psx-defis">
       <div class="psx-h2"><h2>Défis de la semaine</h2><span>${e.defis.filter(d => d.fait).length} sur ${e.defis.length}${e.defis_fin ? ' · ' + echapperTexte(e.defis_fin) : ''}</span></div>
       ${e.defis.map(d => `<div class="psx-defi${d.fait ? ' fait' : ''}"><div class="l"><b>${echapperTexte(d.nom)}</b><span>${d.fait ? '✓ ' : ''}+${nb(d.xp)} XP</span></div>
         <div class="psx-jauge"><i style="width:${Math.min(100, Math.round(100 * d.n / d.sur))}%"></i></div><small>${nb(Math.min(d.n, d.sur))} / ${nb(d.sur)}</small></div>`).join('')}</div>` : '';
+  const doubles = recs.some(r => r.payant && recs.some(x => !x.payant && x.niveau === r.niveau));   // patch591 : deux récompenses par niveau
   const lignes = recs.map(r => {
     const st = psEtatRecompense(r, e), verrou = r.payant && !e.possede;
     const etat = st === 'recu' ? '<span class="psx-ok">✓ Reçu</span>'
       : st === 'pret' ? psxBouton(r, 'psx-recl')
       : verrou ? `<span class="psx-verrou">${PS_CADENAS}Pass</span>`
       : st === 'bientot' ? '<span class="psx-loin">Bientôt</span>' : '';
-    return `<li class="psx-l${r.niveau <= e.niveau ? ' atteint' : ''}${r.niveau === e.niveau + 1 ? ' courant' : ''}${r.payant ? ' pass' : ''}${st === 'recu' ? ' recu' : ''}">
-        <span class="psx-n">${r.niveau}</span>
+    return `<li class="psx-l${r.niveau <= e.niveau ? ' atteint' : ''}${r.niveau === e.niveau + 1 ? ' courant' : ''}${r.payant ? ' pass' : ''}${st === 'recu' ? ' recu' : ''}${doubles && r.payant && r.niveau ? ' suite' : ''}">
+        <span class="psx-n">${r.niveau || '★'}</span>
         <div class="psx-carte"><div class="psx-vis t-${r.type}">${psxVisuel(r)}</div>
-          <div class="psx-txt"><b>${echapperTexte(psxNom(r))}</b><span>${PSX_TYPE[r.type] || ''}</span>${st === 'pret' ? psxDep(r) : ''}</div>
+          <div class="psx-txt"><b>${echapperTexte(psxNom(r))}</b><span>${PSX_TYPE[r.type] || ''}${doubles ? (r.payant ? ' · pass' : ' · pour tous') : ''}</span>${st === 'pret' ? psxDep(r) : ''}</div>
           <div class="psx-etat">${etat}</div></div></li>`;
   }).join('');
   const bonus = bonusOn ? `<li class="psx-l bonus${fini ? ' courant' : ''}"><span class="psx-n">+</span>
@@ -19035,12 +19052,12 @@ function renderPassLuxe(el, e){
         <div class="psx-niveau"><span class="psx-pastille">${e.niveau}</span>
           <div class="psx-barre"><div class="l"><span><b>Niveau ${e.niveau}</b> sur ${e.niveaux}</span><span>${fini ? (bonusOn ? `Bonus · ${nb(bonusDans)} / ${nb(e.bonus_xp)} XP` : 'Pass terminé') : `${nb(e.dans_niveau)} / ${nb(e.xp_niveau)} XP`}</span></div>
             <div class="psx-jauge"><i style="width:${pct}%"></i></div>
-            <div class="psx-jour">${e.apercu ? 'Le pass ouvrira avec la saison 3. Les joueurs ne le voient pas encore.' : e.actif ? `Aujourd’hui : ${nb(jourXp)} XP gagnés` : 'Réclame tes récompenses avant qu’elles disparaissent.'}</div></div></div>
+            <div class="psx-jour">${e.apercu ? `Le pass ouvrira avec la ${nomSaison(e.saison).toLowerCase()}. Les joueurs ne le voient pas encore.` : e.actif ? `Aujourd’hui : ${nb(jourXp)} XP gagnés` : 'Réclame tes récompenses avant qu’elles disparaissent.'}</div></div></div>
       </div>
       ${uneHtml}
       ${achat}
       ${defis}
-      <div class="psx-h2"><h2>Les ${e.niveaux} niveaux</h2>${directs > 1 ? `<button type="button" class="psx-recl" data-ps-tout>Tout réclamer (${directs})</button>` : '<span>Impairs : pour tous · pairs : pass</span>'}</div>
+      <div class="psx-h2"><h2>Les ${e.niveaux} niveaux</h2>${directs > 1 ? `<button type="button" class="psx-recl" data-ps-tout>Tout réclamer (${directs})</button>` : `<span>${doubles ? 'À chaque niveau : une pour tous, une avec le pass' : 'Impairs : pour tous · pairs : pass'}</span>`}</div>
       <ol class="psx-piste">${lignes}${bonus}</ol>
       <div class="psx-infos">
         <div><h3>Gagner de l’XP</h3><ul>
@@ -19118,24 +19135,27 @@ function renderPass(){
     if(piste && cible && piste.offsetWidth) piste.scrollLeft = Math.max(0, cible.offsetLeft - piste.offsetLeft - piste.offsetWidth / 2 + 59);
   });
 }
-async function passReclamer(niveau, bouton){
+async function passReclamer(niveau, bouton, payant, choix){
   if(bouton) bouton.disabled = true;
-  const { data, error } = await sb.rpc('pass_reclamer', { p_niveau: niveau == null ? null : Number(niveau) });
+  const args = { p_niveau: niveau == null ? null : Number(niveau) };   // patch591
+  if(niveau != null && payant != null) args.p_payant = !!payant;
+  if(choix) args.p_choix = choix;
+  const { data, error } = await sb.rpc('pass_reclamer', args);
   if(error){ notifier({ type: 'erreur', titre: 'Impossible', texte: messageLisible(error.message) }); if(bouton) bouton.disabled = false; return; }
   const avant = passEtat;
   passEtat = data;
   const n = Number(data.reclamees || 0);
-  const r = niveau != null && avant ? avant.recompenses.find(x => x.niveau === Number(niveau)) : null;
+  const r = niveau != null && avant ? avant.recompenses.find(x => x.niveau === Number(niveau) && (payant == null || !!x.payant === !!payant)) : null;
   notifier({ type: 'succes', titre: n > 1 ? `${n} récompenses récupérées` : 'Récompense récupérée',
-             texte: (r ? r.nom + (r.type === 'titre' ? ' : choisis-le dans ton profil.' : r.type === 'dos' || r.type === 'habillage' || r.type === 'skin' ? ' : dans Profil › Personnaliser.' : r.type === 'atelier' ? ' : dans Profil › Personnaliser › L’atelier.' : '') : '')
-               + (Number(data.tp_repli) > 0 ? ` Réserve de lingots pleine : ${Number(data.tp_repli)} TP à la place.` : '') });   // patch439
+             texte: (r ? r.nom + (r.type === 'titre' ? ' : choisis-le dans ton profil.' : r.type === 'dos' || r.type === 'habillage' || r.type === 'skin' || r.type === 'collection' || r.type === 'choix' ? ' : dans Profil › Personnaliser.' : r.type === 'atelier' ? ' : dans Profil › Personnaliser › L’atelier.' : '') : '')
+               + (Number(data.tp_repli) > 0 ? ` Déjà à toi, ou réserve de lingots pleine : ${Number(data.tp_repli)} TP à la place.` : '') });   // patch439
   renderPassQG(); renderPass();
   if(typeof loadPackStatus === 'function') loadPackStatus();   // solde et énergie
   if(SAISON2 && typeof majEnergie === 'function') majEnergie();
 }
 // patch439 : ouvrir un paquet du pass (même chemin qu'un paquet de boutique)
 async function passOuvrirPaquet(niveau, sel){
-  const e = passEtat, r = e && e.recompenses ? e.recompenses.find(x => x.niveau === Number(niveau)) : null;
+  const e = passEtat, r = e && e.recompenses ? e.recompenses.find(x => x.niveau === Number(niveau) && x.type === 'paquet') : null;   // patch591
   if(!r) return;
   if(paquetEnCours){ notifier({ type: 'erreur', titre: 'Un paquet t\'attend déjà', texte: 'Ouvre d\'abord celui qui est sur la table.' }); return; }
   let dep = null;
@@ -19188,7 +19208,15 @@ document.addEventListener('click', (ev) => {
   const t = ev.target;
   if(t.closest('#qgPassBtn')){ const tab = document.querySelector('.tab[data-tab="pass"]'); if(tab) tab.click(); return; }
   const r = t.closest('[data-ps-reclamer]');
-  if(r){ passReclamer(r.dataset.psReclamer, r); return; }
+  if(r){   // patch591
+    let choix = null;
+    if(r.dataset.psChoix){
+      const boite = r.closest('.psx-une, .psx-l, .ps-niv'), sel = boite ? boite.querySelector('select.psx-choix') : null;
+      choix = sel ? sel.value : '';
+      if(!choix){ notifier({ type: 'erreur', titre: 'Choisis d’abord ta collection' }); if(sel) sel.focus(); return; }
+    }
+    passReclamer(r.dataset.psReclamer, r, r.dataset.psPay == null ? null : r.dataset.psPay === '1', choix); return;
+  }
   const tout = t.closest('[data-ps-tout]');
   if(tout){ passReclamer(null, tout); return; }
   if(t.closest('[data-ps-acheter]')) passAcheter();

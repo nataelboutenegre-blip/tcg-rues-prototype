@@ -11848,3 +11848,16 @@ body.tto-ouvert{ overflow:hidden; }
 /* patch569 : annuler un déplacement (10 min) */
 .btl + .bt-dep-ann, .gl-r + .bt-dep-ann{ margin:2px 0 8px; }
 .bt-dep-ann{ display:block; width:100%; }
+
+/* ---------- patch592 : Collection Cimes et Paquet Glacier (pass « Sommets d'hiver ») ---------- */
+.mini.skin-cimes{ --sk-acc: #FFC9B5; }
+.mini.skin-cimes .mini-nom{ color: #F6F9FF; text-shadow: 0 1px 1px rgba(4,10,28,.95), 0 0 5px rgba(4,10,28,.85), 0 0 11px rgba(4,10,28,.6); }
+.mini.skin-cimes .mini-num{ color: #DCE6FA; text-shadow: 0 1px 2px rgba(4,10,28,.9); } .mini.skin-cimes .mini-rarete{ color: #FFC9B5 !important; } .mini.skin-cimes .mini-dept{ color: rgba(235,242,255,.36); }
+.sk-p-cimes{ background: linear-gradient(160deg, #1B2C66 20%, #E79AA6 62%, #FFD08F); }
+body[data-dos="cimes"], .bq-dos-apercu[data-dos="cimes"]{
+  --dos-fond: linear-gradient(180deg, #0A1438 0%, #3A3F86 42%, #E9A08E 70%, #0A1430 100%);
+  --dos-liseret: rgba(255,214,196,.6); --dos-or: #FFD9C4; --dos-embleme: #0A1532; --dos-anneau: rgba(10,21,50,.92); --dos-halo: rgba(255,170,130,.42);
+}
+:is(.paquet.hab-glacier, .hab-vignette[data-hab="glacier"]){
+  --hab-fond: linear-gradient(180deg, #EAF6FF 0 9%, #2FA9D6 16%, #0B4F8F 70%, #062A5C);
+  --hab-texte: #fff; --hab-bande: #062447; --hab-bande-texte: #C9F1FF; --hab-lueur: 0 2px 8px rgba(0,26,60,.6); }

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '13d17064b5ed';
+const VERSION_JEU = '6ab2a02806bb';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -32550,7 +32550,8 @@ function roueSoirHtml(){
   const now = Date.now(), r = roueSoirReste();
   if(now < d) return `<span class="rdf-lune">🌙</span><span>Ce soir de ${h(d)} à ${h(f)} : <b>${n} tours offerts</b></span>`;
   if(now >= f) return '';
-  if(r > 0) return `<span class="rdf-lune">🌙</span><span><b>Soirée de la roue</b> · ${r} tour${r > 1 ? 's' : ''} offert${r > 1 ? 's' : ''} jusqu’à ${h(f)}</span>`;
+  const o = Math.max(0, Number(ROUE.offerts) || 0);   // patch594 : les tours offerts gagnés pendant la soirée se jouent après
+  if(r > 0) return `<span class="rdf-lune">🌙</span><span><b>Soirée de la roue</b> · ${r} tour${r > 1 ? 's' : ''} du soir jusqu’à ${h(f)}${o ? ` · <b class="rdf-offerts">+ ${o} offert${o > 1 ? 's' : ''} ensuite</b>` : ''}</span>`;
   return ROUE.soir ? `<span class="rdf-lune">🌙</span><span>Tes ${n} tours du soir sont joués : rendez-vous demain à ${h(d)}</span>` : '';
 }
 
@@ -32684,7 +32685,7 @@ function roueGainMontrer(d){
   else if(ep && lp) note = `Énergie : ${d.energie_totale} · lingots : ${d.lingots_total}`;
   else if(ep) note = `Ton énergie : ${d.energie_totale}`;
   else if(lp) note = `Tes lingots : ${d.lingots_total}`;
-  else if(offert) note = nOff > 1 ? `Ton tour revient dans tes tours du jour, et ${nOff - 1 > 1 ? nOff - 1 + ' tours offerts s’ajoutent' : 'un tour offert s’ajoute'} à ta réserve : ${nOff} tours de plus en tout !` /* patch588 */   /* patch389 */ : 'Ton tour est rendu : il ne compte pas dans la journée';   // patch351, patch385
+  else if(offert) note = nOff > 1 ? `Ce tour ne t’a rien coûté, et ${nOff - 1 > 1 ? nOff - 1 + ' tours offerts s’ajoutent' : 'un tour offert s’ajoute'} à ta réserve${Number(d.offerts) > 0 ? ` (${d.offerts} en réserve)` : ''}` /* patch588, patch594 */   /* patch389 */ : 'Ton tour est rendu : il ne compte pas dans la journée';   // patch351, patch385
   else if(tp) note = d.solde != null ? `Tes TerraPoints : ${Number(d.solde).toLocaleString('fr-FR')}` : 'Ajoutés à tes TerraPoints';
   else note = 'À ouvrir dans Terra';
   const g = document.getElementById('rdfGain'), el = document.getElementById('roueFront');
@@ -32715,13 +32716,12 @@ async function roueTourner(){
     chargerRoue();
     return;
   }
+  await roueAnimer(data.case);   // patch594 : les compteurs changent quand la roue s'arrête, pas quand elle part
   ROUE.jetons = Number(data.jetons); roueLu = Date.now();
   ROUE.tours_jour = Number(data.tours_jour); if(data.par_jour) ROUE.par_jour = Number(data.par_jour);
   if(data.soir !== undefined){ ROUE.soir = !!data.soir; ROUE.soir_restants = Number(data.soir_restants) || 0; }   // patch388
   if(data.offerts !== undefined) ROUE.offerts = Number(data.offerts) || 0;   // patch389
   if(packStatusCache && !ROUE.propres){ packStatusCache.jetons_actuels = Number(data.jetons); packStatusFetchedAt = Date.now(); dispoPrecedente = Math.floor(Number(data.jetons)); }   // patch445
-  renderRoueInfos();
-  await roueAnimer(data.case);
   if(el) el.classList.remove('tourne');
   roueTourne = false;
   roueGainMontrer(data);

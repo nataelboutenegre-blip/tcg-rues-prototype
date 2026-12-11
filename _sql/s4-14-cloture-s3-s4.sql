@@ -21,6 +21,52 @@
 --  aussi (clan_coffres.saison).
 -- ===========================================================================
 
+
+-- ---------- le palmarès suit le classement affiché dans le jeu ----------
+-- Depuis s3-30, le classement du Front compte une légendaire 45 points (front_scores) ; le palmarès comptait encore
+-- 60 (points_rarete). L'ordre du podium pouvait donc différer de ce que les joueurs voient (11/12 : écart de
+-- 68 points entre le 2e et le 3e affichés, 143 au palmarès). Le palmarès prend maintenant les points des cartes
+-- de front_scores, comme le classement.
+create or replace function public.palmares_saison(p_exclus text[] default array[]::text[])
+ returns table(joueur_id uuid, pseudo text, rang integer, communes integer, legendaires integer, rares integer, departements integer, score integer)
+ language sql stable security definer set search_path to 'public'
+as $function$
+  select t.joueur_id, t.pseudo,
+         row_number() over (order by t.score desc, t.communes desc,
+                                     t.habitants desc, t.pseudo)::integer,
+         t.communes, t.legendaires, t.rares, t.departements, t.score
+    from (
+      select j.id as joueur_id,
+             coalesce(j.pseudo, 'Joueur')::text as pseudo,
+             coalesce(bo.pts, 0)::integer as score,
+             coalesce(pc.communes, 0) as communes,
+             coalesce(pc.habitants, 0) as habitants,
+             coalesce(pc.legendaires, 0) as legendaires,
+             coalesce(pc.rares, 0) as rares,
+             coalesce(pc.departements, 0) as departements
+        from (
+          select p.joueur_id,
+                 count(*)::integer as communes,
+                 sum(coalesce(c.population, 0))::bigint as habitants,
+                 count(*) filter (where c.tier = 'legendaire')::integer as legendaires,
+                 count(*) filter (where c.tier = 'rare')::integer as rares,
+                 count(distinct c.departement)::integer as departements
+            from possessions p join communes c on c.code = p.commune_code
+           group by p.joueur_id
+        ) pc
+        full join (select x.joueur_id, sum(x.pts) as pts from (
+                     select f.joueur_id, f.cartes + case when score_bonus_actif() then f.combats + f.territoires else 0 end as pts from front_scores() f   -- s4-14
+                     union all
+                     select s.joueur_id, s.points from score_batiments() s) x   -- s2-105
+                    group by x.joueur_id) bo
+          on bo.joueur_id = pc.joueur_id
+        join joueurs j on j.id = coalesce(pc.joueur_id, bo.joueur_id)
+       where not exists (select 1 from unnest(coalesce(p_exclus, ARRAY[]::text[])) x
+                          where lower(normalize(x, NFC)) = lower(normalize(j.pseudo, NFC)))
+    ) t
+   where t.communes > 0 or t.score > 0;
+$function$;
+
 create or replace function public.cloture_s3_s4(p_confirmer boolean default false)
  returns table(etape text, valeur text)
  language plpgsql security definer set search_path to 'public'

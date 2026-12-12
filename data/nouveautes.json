@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-12",
+  "nouveautes": [],
+  "correctifs": [
+   "Banque : au-delà de 60 lingots, l'intérêt de la nuit était mal affiché (il baissait, puis « Moins de 10 lingots »). Les intérêts versés étaient justes : 10 % jusqu'à la capacité de ta banque. Merci D.C.A.",
+   "Carte : les morceaux détachés d'une commune (enclaves, comme Malancourt-la-Montagne pour Amnéville, ou en Espagne) se sélectionnent maintenant. Merci ASMFCB."
+  ]
+ },
+ {
   "date": "2026-12-11",
   "nouveautes": [
    "🏆 Les récompenses de fin de saison 3 : titres et médailles pour le podium et le top 10, la Collection Lauriers · S3 (skin et dos, or, argent ou bronze) pour les trois premiers, des lauriers pour les trois premiers clans, 13 distinctions, des titres de seigneur et de maître de région, et un paquet Terra pour tous ceux qui ont tenu une commune du Front. Le classement est figé dimanche 13 décembre à 10 h. Tout est dans Communauté › Classement › « Les récompenses »."

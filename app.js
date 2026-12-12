@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'd5ca0c720a60';
+const VERSION_JEU = '6fd6a194dff9';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -2661,7 +2661,7 @@ const ICONE_RADAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="non
 if(BT_TRACES) BT_TRACES.radar = [new Path2D('M12 21a9 9 0 1 1 9-9M12 17a5 5 0 1 1 5-5M12 12l5.5-5.5'), new Path2D('M13.6 12a1.6 1.6 0 1 1-3.2 0a1.6 1.6 0 1 1 3.2 0')];
 // patch364 : la Banque épargne (s2-110)
 const bqEpargne = () => !!bqReglage('epargne', false);
-const bqInteretNuit = (contenu) => { const res = Number(bqReglage('reserve', 60)) || 60, c = Number(contenu) || 0; return Math.max(0, Math.floor(Math.min(res, c * (1 + (Number(bqReglage('interet', 10)) || 10) / 100))) - Math.floor(c)); };
+const bqInteretNuit = (contenu, cap) => { const res = Number(cap) || Number(bqReglage('reserve', 60)) || 60, c = Number(contenu) || 0; /* patch596 : capacité du niveau */ return Math.max(0, Math.floor(Math.min(res, c * (1 + (Number(bqReglage('interet', 10)) || 10) / 100))) - Math.floor(c)); };
 let bqEnVol = false;
 async function banqueMouvement(sens, n){
   if(bqEnVol || !(n > 0)) return;
@@ -2746,7 +2746,7 @@ function banqueGestionHtml(){
   const bq = B.banque, pret = btPretDans(bq) <= 0, route = !!bq.deplacee && !pret;   // patch375
   const res = Number((btNiv('banque', bq.code) || {}).val) || Number(bqReglage('reserve', 60)) || 60, dedans = Math.min(res, Number(bq.contenu) || 0);   // patch555 : selon le niveau
   const poche = Math.floor(lingotsActuels()), place = Math.max(0, res - dedans);
-  const nuit = bqInteretNuit(dedans);
+  const nuit = bqInteretNuit(dedans, res);   // patch596
   const bouton = (sens, n, txt) => `<button type="button" class="bq-b ${sens}" data-bq="${sens}" data-bq-n="${n}" ${n > 0 && !bqEnVol ? '' : 'disabled'}>${txt}</button>`;
   return `<div class="bq-bloc">
     <div class="bq-haut"><span class="btl-ic">${ICONE_BANQUE}</span>
@@ -4188,10 +4188,37 @@ function lignesDept(s){
   return tete;
 }
 
+// patch596 : une commune en plusieurs morceaux (enclave) : le point est-il dans l'un d'eux ?
+// Pair-impair sur tous ses anneaux, pour qu'un trou ne compte pas.
+function communeEnMorceaux(r, p){
+  if(zoomDepts()) return null;
+  for(const c of r.liste){
+    const ct = CONTOURS.get(c.dept);
+    if(!ct || ct === 'erreur') continue;
+    const poly = ct[c.code];
+    if(!poly || poly.length < 2) continue;
+    const b = boiteCommune(c.code, poly);
+    if(p.x < b[0] || p.x > b[2] || p.y < b[1] || p.y > b[3]) continue;
+    let dedans = false;
+    for(const anneau of poly){
+      const n = anneau.length;
+      for(let i = 0, j = n - 1; i < n; j = i++){
+        const a = project(anneau[i][1], anneau[i][0]), d = project(anneau[j][1], anneau[j][0]);
+        const xi = a.x * MAP_W, yi = a.y * MAP_H, xj = d.x * MAP_W, yj = d.y * MAP_H;
+        if((yi > p.y) !== (yj > p.y) && p.x < (xj - xi) * (p.y - yi) / (yj - yi) + xi) dedans = !dedans;
+      }
+    }
+    if(dedans) return c;
+  }
+  return null;
+}
+
 function communeSousLePoint(xCss, yCss){
   const r = CV.reperage;
   if(!r) return null;
   const p = ecranVersCarte(xCss, yCss);
+  const enc = communeEnMorceaux(r, p);   // patch596
+  if(enc) return { commune: enc, joueur: r.joueurs.get(enc.joueur) };
   const i = r.delaunay.find(p.x, p.y);
   if(i == null || i < 0) return null;
   const c = r.liste[i];

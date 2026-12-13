@@ -8,7 +8,8 @@
    "⚔️ Les troupes : la population de tes communes à 20 km de ta cible renforce ton siège (jusqu'à +30 %). ⚓ Le Port : un par joueur, sur une commune du littoral ; tes troupes autour du Port comptent contre les côtes à portée (150 km, puis 200 et 300 km).",
    "🎟️ Le pass « Sommets d'hiver » : deux récompenses par niveau, une pour tous et une pour le pass (3,50 €), avec la Collection Cimes dès l'achat. Fin de la saison le dimanche 10 janvier à 10 h.",
    "⛰️ En relief, les bâtiments sont maintenant debout, en pixel art, et tes sièges en cours apparaissent en flèches dorées au-dessus des montagnes (en rouge : les sièges contre toi).",
-   "🌊 Les fleuves et les rivières sont sur la carte : les grands fleuves de loin (Loire, Rhin, Rhône, Danube, Pô, Tage, Èbre…), les rivières en zoomant. En relief, ils suivent leurs vallées."
+   "🌊 Les fleuves et les rivières sont sur la carte : les grands fleuves de loin (Loire, Rhin, Rhône, Danube, Pô, Tage, Èbre…), les rivières en zoomant. En relief, ils suivent leurs vallées.",
+   "🪖 En relief, tes garnisons sont des petits soldats en pixel art : 1, 2 ou 3 selon leur énergie, avec un fanion qui donne le chiffre. La garnison elle-même ne change pas."
   ],
   "correctifs": [
    "Carte : la frontière entre les Pays-Bas et l'Allemagne est maintenant dessinée en entier (il n'y avait que des bouts de trait). Merci Arkhannou."

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '364a44fa4a6a';
+const VERSION_JEU = '5430a62258dd';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -13921,6 +13921,7 @@ function dessinerSiegesCanvas(ctx, liste){
 // vert : 4 à 10 · ambre : 1 à 3, à recharger · bleu : vide
 const GN_BOUCLIER = new Path2D('M12 1.5 3.5 4.8v6.4c0 5.3 3.6 9.6 8.5 11.3 4.9-1.7 8.5-6 8.5-11.3V4.8z');
 function dessinerGarnisonsCanvas(ctx, liste){
+  if(window.R3 && R3.peint && R3.troupesDebout) return;   // patch602 : en relief, des soldats debout
   const vue = vueCarteUnites(12);
   for(const c of liste){
     if(c.joueur !== ID_MOI) continue;

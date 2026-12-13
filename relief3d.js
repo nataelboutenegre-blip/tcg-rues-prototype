@@ -441,10 +441,10 @@ function peindre(t){
 
 // ---------- patch599 : les bâtiments debout et les flèches des sièges ----------
 const BAT_TYPES = ['fonderie', 'forteresse', 'centre', 'banque', 'radar', 'artillerie', 'centrale', 'port'];
-const AT = 96, ACOL = 16;   // une case de l'atlas : 96 px ; 16 cases par ligne (les 2 premières : les halos)
+const AT = 96, ACOL = 16, ALIG = 6;   // patch602 : 6 lignes   // une case de l'atlas : 96 px ; 16 cases par ligne (les 2 premières : les halos)
 function atlasToile(){
   if(atlasToile.t) return atlasToile.t;
-  const t = document.createElement('canvas'); t.width = AT * ACOL; t.height = AT * 4; t.g = t.getContext('2d');
+  const t = document.createElement('canvas'); t.width = AT * ACOL; t.height = AT * ALIG; t.g = t.getContext('2d');
   for(const [i, coul] of [[0, '5,10,22'], [1, '240,180,41']]){   // halo sombre (les autres) et doré (les miens)
     const h = t.g.createRadialGradient(AT * (i + .5), AT / 2, AT * .1, AT * (i + .5), AT / 2, AT * .5);
     h.addColorStop(0, `rgba(${coul},${i ? .55 : .8})`); h.addColorStop(.55, `rgba(${coul},${i ? .3 : .5})`); h.addColorStop(1, `rgba(${coul},0)`);
@@ -467,7 +467,7 @@ function atlasEnvoyer(){
 function atlasCase(nom){
   if(atlasCases.has(nom)) return atlasCases.get(nom);
   const t = atlasToile();
-  if(atlasN >= ACOL * 4){ atlasCases.set(nom, -1); return -1; }
+  if(atlasN >= ACOL * ALIG){ atlasCases.set(nom, -1); return -1; }
   const i = atlasN++; atlasCases.set(nom, null);
   const im = new Image();
   im.onload = () => {
@@ -478,6 +478,35 @@ function atlasCase(nom){
   im.onerror = () => atlasCases.set(nom, -1);
   im.src = 'batiments/' + nom + '.svg?v=' + ((typeof VERSION_JEU === 'string' && VERSION_JEU) || '1');
   return null;
+}
+// patch602 : une garnison = 1 à 3 soldats (pixel art dessiné ici) et un fanion avec son énergie
+const SOLDAT = ['....hhhh....', '...hhhhhh...', '..hhsssshh..', '....ssss....', '..bbbbbbbb..', '.bbbbbbbbbb.', '.bsbbccbbsb.', '.bsbbbbbbsb.', '..dddddddd..', '..bbb..bbb..', '..bbb..bbb..', '..kkk..kkk..'];
+function atlasTroupe(n){
+  const nom = 'troupe-' + n;
+  if(atlasCases.has(nom)) return atlasCases.get(nom);
+  const t = atlasToile();
+  if(atlasN >= ACOL * ALIG){ atlasCases.set(nom, -1); return -1; }
+  const i = atlasN++, ox = (i % ACOL) * AT, oy = Math.floor(i / ACOL) * AT, g = t.g, P = 4;
+  const ton = n >= 4 ? ['#2BD48B', '#17865A', '#0C3024', '#D8FFEC'] : n >= 1 ? ['#F0B429', '#B07A10', '#3A280A', '#FFEBB0'] : ['#6EA8FF', '#3B6CC0', '#0E1E3A', '#D6E4FF'];
+  const coul = { h: '#55606F', s: '#F2C9A0', b: ton[0], c: ton[3], d: ton[1], k: '#1A2233' };
+  const combien = n >= 7 ? 3 : n >= 4 ? 2 : 1, places = combien === 3 ? [[6, 34], [42, 34], [24, 44]] : combien === 2 ? [[10, 40], [38, 44]] : [[24, 44]];
+  for(const [sx, sy] of places){
+    g.fillStyle = '#0A1428';   // le liseré sombre : lisible sur toutes les couleurs
+    SOLDAT.forEach((l, r) => [...l].forEach((ch, c) => { if(ch !== '.') g.fillRect(ox + sx + c * P - 2, oy + sy + r * P - 2, P + 4, P + 4); }));
+    g.fillRect(ox + sx + 11 * P - 1, oy + sy - 14, P + 2, 14 + 12 * P);   // la lance
+    SOLDAT.forEach((l, r) => [...l].forEach((ch, c) => { if(ch !== '.'){ g.fillStyle = coul[ch]; g.fillRect(ox + sx + c * P, oy + sy + r * P, P, P); } }));
+    g.fillStyle = '#C9D3E0'; g.fillRect(ox + sx + 11 * P + 1, oy + sy - 8, P - 2, 8 + 12 * P);
+    g.fillStyle = '#F4F7FB'; g.fillRect(ox + sx + 11 * P - 1, oy + sy - 14, P + 2, 8);
+  }
+  // le fanion
+  g.fillStyle = '#0A1428'; g.fillRect(ox + 58, oy + 2, 36, 30);
+  g.fillStyle = ton[2]; g.fillRect(ox + 60, oy + 4, 32, 26);
+  g.fillStyle = ton[0]; g.fillRect(ox + 60, oy + 4, 32, 4); g.fillRect(ox + 60, oy + 26, 32, 4); g.fillRect(ox + 60, oy + 4, 4, 26); g.fillRect(ox + 88, oy + 4, 4, 26);
+  g.fillStyle = ton[3]; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + (n >= 10 ? 17 : 20) + 'px "Big Shoulders Display", Impact, sans-serif';
+  g.fillText(String(n), ox + 76, oy + 18);
+  atlasCases.set(nom, i);
+  if(gl) atlasEnvoyer();
+  return i;
 }
 function majObjets(){
   const bats = [], fleches = [];
@@ -497,6 +526,16 @@ function majObjets(){
           bats.push({ x: c.x, z: c.y, k, n: types.length, nom, moi: !!bt[t].moi, pret: !!bt[t].pret });
           atlasCase(nom);
         });
+      }
+    }
+    // patch602 : mes garnisons, à gauche de la commune (les bâtiments sont à droite)
+    if(typeof garnisonsMoi !== 'undefined' && garnisonsMoi.size && !(typeof CALQUES !== 'undefined' && CALQUES.batiments === false)){
+      for(const c of liste){
+        if(c.joueur !== ID_MOI) continue;
+        const gn = garnisonsMoi.get(String(c.code)); if(!gn) continue;
+        const n = Math.max(0, Math.min(10, Number(gn.energie) || 0));
+        atlasTroupe(n);
+        bats.push({ x: c.x, z: c.y, k: 0, n: 1, nom: 'troupe-' + n, moi: false, pret: true, troupe: true });
       }
     }
     // les flèches : mes sièges (or), les sièges contre moi (rouge)
@@ -527,16 +566,16 @@ function dessinerBatiments(){
   const C = base.C, Kp = 2 * base.t / haut, v = [], dessines = [];
   for(const b of L){
     const i = atlasCases.get(b.nom); if(i == null || i < 0) continue;
-    const ec = (b.k - (b.n - 1) / 2) * 1.6 / KM, x = b.x + ec * base.r[0], z = b.z + ec * base.r[2];
+    const ec = b.troupe ? -2.1 / KM : (b.k - (b.n - 1) / 2) * 1.6 / KM, x = b.x + ec * base.r[0], z = b.z + ec * base.r[2];   // patch602
     const y = altitude(x, z) * HK, dist = Math.hypot(C[0] - x, C[1] - y, C[2] - z);
     const brut = 3.2 / KM / (dist * Kp);   // 3,2 km de haut (comme la maquette)
     if(brut < 16 || dist > base.brume) continue;   // trop loin : la carte garde l'essentiel
-    dessines.push([x, y, z, borne(brut, 38, 84), i, b]);
+    dessines.push([x, y, z, borne(brut, 38, 84) * (b.troupe ? .78 : 1), i, b]);
   }
   if(!dessines.length) return;
   for(const halo of [true, false]) for(const [x, y, z, px, i, b] of dessines){
-    const c = halo ? (b.moi ? 1 : 0) : i, u0 = (c % ACOL) * AT / (AT * ACOL), v0 = Math.floor(c / ACOL) * AT / (AT * 4);
-    const du = 1 / ACOL, dv = 1 / 4, s = halo ? 1.75 : 1, bas = halo ? -.28 * px : 0, w = px * s / 2, h = px * s, a = b.pret ? 1 : .55;
+    const c = halo ? (b.moi ? 1 : 0) : i, u0 = (c % ACOL) * AT / (AT * ACOL), v0 = Math.floor(c / ACOL) / ALIG;
+    const du = 1 / ACOL, dv = 1 / ALIG, s = halo ? 1.75 : 1, bas = halo ? -.28 * px : 0, w = px * s / 2, h = px * s, a = b.pret ? 1 : .55;
     const coin = (cx, cy, tu, tv) => v.push(x, y, z, cx, cy, tu, tv, a);
     coin(-w, bas, u0, v0 + dv); coin(w, bas, u0 + du, v0 + dv); coin(w, bas + h, u0 + du, v0);
     coin(-w, bas, u0, v0 + dv); coin(w, bas + h, u0 + du, v0); coin(-w, bas + h, u0, v0);
@@ -822,7 +861,8 @@ R3.nord = function(){ allerA(Math.abs(cam.cap) < .5 ? { pente: cam.pente > 5 ? 0
 R3.etat = function(){ return { tampons: tampons.length, msBase: R3.msBase, msDetail: R3.msDetail, dens: R3.dens, toile: toileD ? [toileD.width, toileD.height] : null, cam: Object.assign({}, cam), larg, haut, tuiles: tuiles.size, morceaux: morceaux.length, triangles: R3.triangles, images: R3.images, rectD, KM, gl2: GL2 }; };
 R3.toiles = function(){ return [toileB, toileD]; };
 R3.objets = function(){ return { bats: objets.bats.length, fleches: objets.fleches.length, atlas: atlasN, pret: atlasPret }; };   // patch599
-R3.batimentsDebout = true;   // patch599 : en relief, les bâtiments sont dessinés debout (les pastilles à plat ne sont plus peintes)
+R3.batimentsDebout = true;
+R3.troupesDebout = true;   // patch602 : les garnisons sont des soldats debout (le bouclier à plat n'est plus peint en relief)   // patch599 : en relief, les bâtiments sont dessinés debout (les pastilles à plat ne sont plus peintes)
 R3.regler = function(o){ Object.assign(cam, o); limiter(); ecrire(); aPeindre = true; majBoussole(); };
 R3.activer = async function(oui){
   wrap = document.getElementById('mapWrap');

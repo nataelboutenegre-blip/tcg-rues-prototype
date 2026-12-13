@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '3350cd9ceef5';
+const VERSION_JEU = 'ca60309b2f48';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -6234,6 +6234,7 @@ function departementsRegion(texte){
 // Une recherche peut viser un nom de commune, un numero de departement ou son nom
 function correspondRecherche(nom, dept, recherche){
   if(!recherche) return true;
+  { const U = String(recherche).trim().toUpperCase(); if(U.length >= 2 && estEtrangerDep(U)) return String(dept).toUpperCase() === U; }   // patch607 : « ICE » = la province de Caserte, pas « Nice »
   return sansAccents(nom).includes(recherche)
       // patch219 : « 74 » ne doit pas trouver La Réunion (974) — un code d'outre-mer se tape par le début
       || (estEtrangerDep(dept) ? String(dept).toLowerCase() === recherche   // patch332, patch462 : un code de canton ou de province se tape en entier
@@ -21996,7 +21997,8 @@ function ceListeHtml(liste, cle, choisi, filtre, cote){
                          && (!f || correspondUnTerme(c.nom, c.departement, f)));   // patch509 : « 25, 90, 70 »
   if(!l.length) return '<p class="ce-attente">Aucune commune.</p>';
   const pro = cePropose(cote);   // patch537
-  return l.slice(0, 80).map(c => { const qui = !c.raison && pro.get(c.code);
+  const plus = l.length > 80 ? `<p class="ce-attente" style="margin:6px 4px 2px">80 communes affichées sur ${l.length} : filtre par pays ou cherche un département.</p>` : '';   // patch607
+  return plus + l.slice(0, 80).map(c => { const qui = !c.raison && pro.get(c.code);
     return `<button type="button" class="ce-choix${qui ? ' ce-pro' : ''}" data-${cle}="${echapperTexte(c.code)}" aria-pressed="${c.code === choisi}"${c.raison ? ' disabled' : ''}${qui ? ` title="Déjà proposée à ${echapperTexte(qui)}"` : ''}>${ceCommune(c)}${c.raison ? `<span class="ce-raison">${echapperTexte(c.raison)}</span>` : qui ? '<span class="ce-tag-pro">⇄ proposée</span>' : ''}</button>`; }).join('');
 }
 // patch537 : communes déjà dans une de mes propositions en attente (côté 1 : les miennes ; côté 2 : celles du coéquipier choisi)
@@ -22034,6 +22036,12 @@ function majListesCe(){
   const d = document.getElementById('ceDonne'), r = document.getElementById('ceRecoit'), rc = document.getElementById('ceRecap'), t3 = document.getElementById('ceT3');
   if(d) d.innerHTML = ceListeHtml(clanEch.mes, 'ce-donne', clanEch.donne, clanEch.r1, 1);
   const leurs = ceLeursFiltrees();
+  // patch607 : un filtre resté sur un pays ou un département que la liste ne contient plus (autre coéquipier, autre rareté) se remet à zéro
+  for(const [cote, l] of [[1, clanEch.mes], [2, leurs]]){
+    if(!l) continue;
+    if(clanEch['p' + cote] && !l.some(c => cePays(c.departement) === clanEch['p' + cote])){ clanEch['p' + cote] = ''; clanEch['d' + cote] = ''; }
+    if(clanEch['d' + cote] && !l.some(c => String(c.departement) === clanEch['d' + cote])) clanEch['d' + cote] = '';
+  }
   const f1 = document.getElementById('ceF1'), f2 = document.getElementById('ceF2');   // patch534
   if(f1) f1.innerHTML = ceFiltresHtml(clanEch.mes, 1);
   if(f2) f2.innerHTML = clanEch.qui ? ceFiltresHtml(leurs, 2) : '';

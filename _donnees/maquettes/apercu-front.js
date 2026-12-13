@@ -103,5 +103,28 @@ window.AF = (() => {
     return 1;
   }
   function flechesRelief(){ sgMes = cibles.slice(1).map((c, i) => ({ commune: c.code, resistance: 55, degats: 20 })); sgMenaces = []; R3.demander(); return sgMes.length; }
-  return { prep, choix, avance, defense, relief, flechesRelief, vider };
+
+  // QG : la carte du front en cours, au-dessus des sièges ; et le front contre moi dans Défendre
+  function carteQG(rouge){
+    document.querySelectorAll('.af').forEach(e => e.remove());
+    const coul = rouge ? ROUGE : OR, bord = rouge ? 'rgba(240,96,106,.6)' : 'rgba(240,180,41,.55)';
+    const d = document.createElement('div'); d.className = 'af';
+    d.style.cssText = `margin:12px 0 14px;background:rgba(10,20,40,.96);border:1.5px solid ${bord};border-radius:18px;padding:14px 16px 16px;color:#EAF1FB;font-family:Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)`;
+    const etape = (n, nom, etat, c) => `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13.5px"><span style="width:22px;height:22px;border-radius:50%;background:${c};color:${NUIT};font:800 13px 'Big Shoulders Display',Impact,sans-serif;display:flex;align-items:center;justify-content:center">${n}</span><span style="flex:1;color:#EAF1FB">${nom}</span><span style="color:#9FB2CE">${etat}</span></div>`;
+    const petit = (t) => `<div style="flex:1;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 6px;text-align:center;font:800 14px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#EAF1FB">${t}</div>`;
+    d.innerHTML = rouge
+      ? `<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('🛡️ Offensive contre toi', ROUGE)}<b style="font-size:13px">0 / 3</b></div>
+         <div style="font-size:13px;color:#C9D6EA;margin-top:2px"><b>Vortex</b> · lancé à 17 h 42</div>${jauge(28, ROUGE)}
+         <div style="font-size:12.5px;color:#9FB2CE;margin:5px 0 6px">52 / 185 · Castagniers tombe en premier, dans ≈ 40 min</div>
+         ${etape(1, 'Castagniers', 'attaquée', ROUGE)}${etape(2, 'Aspremont', 'ensuite · garnison 6 🛡️', 'rgba(240,96,106,.45)')}${etape(3, 'Carros', 'ensuite', 'rgba(240,96,106,.45)')}
+         ${bouton('Renforcer Castagniers · 6 ⚡', ROUGE)}<div style="display:flex;gap:8px;margin-top:8px">${petit('Voir sur la carte')}${petit('Poser une garnison')}</div>`
+      : `<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Ton offensive · Saint-Blaise')}<b style="font-size:13px">1 / 4</b></div>
+         ${jauge(41)}<div style="font-size:12.5px;color:#9FB2CE;margin:5px 0 6px">94 / 230 · élan +5 % · réserve 9 ⚡</div>
+         ${etape('✓', 'Saint-Blaise', 'prise à 17 h 31', '#2BD48B')}${etape(2, 'Saint-Martin-du-Var', 'tombe dans ≈ 12 min', OR)}${etape(3, 'La Roquette-sur-Var', 'ensuite', 'rgba(240,180,41,.4)')}${etape(4, 'Le Broc', 'ensuite', 'rgba(240,180,41,.4)')}
+         ${bouton('Envoyer une vague · 6 ⚡')}<div style="display:flex;gap:8px;margin-top:8px">${petit('Voir sur la carte')}${petit('Dissoudre')}</div>`;
+    const v = [...document.querySelectorAll('[data-volet="defense"]')].find(e => e.offsetParent).parentNode; v.after(d);
+    d.scrollIntoView({ block: 'start' }); window.scrollBy(0, -130);
+    return 1;
+  }
+  return { prep, choix, avance, defense, relief, flechesRelief, vider, carteQG };
 })();

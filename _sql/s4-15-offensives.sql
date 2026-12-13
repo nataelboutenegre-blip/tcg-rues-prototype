@@ -5,7 +5,7 @@
 -- Les deux sens sont de VRAIS sièges (front_sieges) : toutes les règles du siège s'appliquent sans exception.
 -- L'offensive ne fait que les relier (colonne offensive_id) et faire suivre l'énergie.
 --
--- Interrupteur : config_jeu 'offensives' → actif 0 (éteint). Tant qu'aucun siège n'a d'offensive_id, les cinq retouches
+-- Interrupteur : config_jeu 'offensives' → actif 0 (éteint). Tant qu'aucun siège n'a d'offensive_id, les six retouches
 -- des fonctions du siège (tout en bas) ne changent rien.
 -- Rejouable. À lancer seulement après le « ok » de Nataël.
 
@@ -79,7 +79,7 @@ language plpgsql stable security definer set search_path to 'public' as $f$
 declare v_n integer := coalesce(array_length(p_codes, 1), 0); v_max integer := offensive_n('max', 5)::integer; i integer;
   c communes; po possessions; v_def uuid; v_min numeric; v_mises integer;
 begin
-  if not offensives_ouvertes(p_uid) then return 'Les offensives ne sont pas encore ouvertes'; end if;
+  if not offensives_ouvertes(p_uid) or not siege_actif() then return 'Les offensives ne sont pas encore ouvertes'; end if;
   if siege_nuit_mode() = 'ferme' then return 'Le Front dort entre 0 h et 7 h : reviens à 7 h'; end if;
   if v_n < 2 then return 'Choisis au moins 2 communes qui se touchent'; end if;
   if v_n > v_max then return 'Au plus ' || v_max || ' communes par offensive'; end if;
@@ -93,8 +93,11 @@ begin
     if po.joueur_id = p_uid then return c.nom || ' est à toi'; end if;
     if i = 1 then v_def := po.joueur_id;
       if meme_clan(p_uid, v_def) then return 'Tu ne peux pas attaquer un membre de ton clan'; end if;
-      if po.acquired_at > now() - make_interval(hours => siege_n('immunite_h')::int) then return c.nom || ' vient de changer de main : elle est protégée 3 h'; end if;
+      if siege_doit_etre_long(c.code, c.tier, v_def, false) and siege_longs_en_cours(p_uid) >= siege_places(p_uid) then
+        return 'Tes ' || siege_places(p_uid) || ' places de sièges longs sont prises : finis-en un ou abandonne-le'; end if;
     elsif po.joueur_id <> v_def then return 'Une offensive vise un seul joueur : ' || c.nom || ' est à quelqu''un d''autre'; end if;
+    if po.acquired_at > now() - make_interval(hours => siege_n('immunite_h')::int) then
+      return c.nom || ' vient de changer de main : elle est protégée ' || siege_n('immunite_h')::int || ' h'; end if;
     if offensive_interdite(c.code, c.tier) then return c.nom || ' est une légendaire ou une capitale : assiège-la à part'; end if;
     if po.bouclier_jusqua is not null and po.bouclier_jusqua > now() then return c.nom || ' est protégée par un bouclier'; end if;
     if exists (select 1 from front_sieges where attaquant = p_uid and commune_code = c.code and fini_le is null) then
@@ -157,10 +160,9 @@ begin
   if v_id is null then
     insert into front_sieges (attaquant, commune_code, defenseur, tier, offensive_id) values (o.attaquant, v_code, o.defenseur, v_tier, p_o) returning id into v_id;
   else
-    update front_sieges set offensive_id = p_o where id = v_id;
+    update front_sieges set offensive_id = p_o, derniere_vague = now() where id = v_id;
   end if;
   if coalesce(p_attente, 0) > 0 then
-    update front_sieges set derniere_vague = now() where id = v_id;
     v_reste := siege_appliquer(v_id, p_attente);
     update front_sieges set attente = attente + v_reste where id = v_id and fini_le is null;
   end if;
@@ -180,12 +182,12 @@ begin
     loop
       if o.rang_mise > v_n then   -- plus rien en jeu
         perform siege_rendre_energie(o.defenseur, p_energie);
-        perform offensive_finir(p_o, 'retournee');
+        perform offensive_finir(p_o, case when o.perdues > 0 then 'retournee' else 'repoussee' end);
         return null;
       end if;
       v_code := o.mises[o.rang_mise];
       select * into po from possessions where commune_code = v_code;
-      exit when po.joueur_id = o.attaquant and (po.bouclier_jusqua is null or po.bouclier_jusqua <= now());
+      exit when po.joueur_id = o.attaquant;   -- un bouclier ne protège pas une commune mise en jeu : pas de fuite
       o.rang_mise := o.rang_mise + 1;
     end loop;
     update front_offensives set rang_mise = o.rang_mise where id = p_o;
@@ -231,6 +233,8 @@ begin
       update front_sieges set energie_mise = energie_mise + p_n, derniere_vague = now() where id = v_tete;
       v_reste := siege_appliquer(v_tete, p_n);
       update front_sieges set attente = attente + v_reste where id = v_tete and fini_le is null;
+    else
+      perform offensive_ouvrir_tete(o.id, p_n);   -- la tête était tombée : elle repart
     end if;
   end if;
 end $f$;
@@ -261,21 +265,47 @@ end $f$;
 -- ---------- après une fermeture (appelé par siege_fermer) ----------
 create or replace function public.offensive_apres_fermeture(p_siege bigint, p_resultat text) returns void
 language plpgsql security definer set search_path to 'public' as $f$
-declare s front_sieges; o front_offensives;
+declare s front_sieges; o front_offensives; v_autre boolean;
 begin
   if p_resultat in ('repoussee', 'fin_offensive', 'conquise') then return; end if;
   select * into s from front_sieges where id = p_siege;
   select * into o from front_offensives where id = s.offensive_id and fini_le is null for update;
   if o.id is null then return; end if;
+  -- l'autre sens est-il encore ouvert ?
+  v_autre := exists (select 1 from front_sieges where offensive_id = o.id and fini_le is null and id <> p_siege);
   if s.attaquant = o.attaquant then
     if p_resultat in ('proprio_change', 'prise_par_autre', 'liberee') then   -- la cible n'est plus à prendre : on passe à la suivante
       update front_offensives set rang = rang + 1 where id = o.id;
       perform offensive_ouvrir_tete(o.id, 0);
-    else   -- tombée (24 h sans vague), abandon, clôture
+    elsif p_resultat = 'tombee' and v_autre then
+      null;   -- pas de fuite : 24 h sans vague n'arrêtent pas une contre-offensive en cours
+    else   -- tombée, abandon, clôture
       perform offensive_finir(o.id, case p_resultat when 'abandon' then 'dissoute' else p_resultat end);
     end if;
-  elsif p_resultat in ('proprio_change', 'prise_par_autre', 'liberee') then   -- la commune mise en jeu n'est plus à l'attaquant
-    update front_offensives set rang_mise = rang_mise + 1 where id = o.id;
+  else
+    if p_resultat in ('proprio_change', 'prise_par_autre', 'liberee') then   -- la commune mise en jeu n'est plus à l'attaquant
+      update front_offensives set rang_mise = rang_mise + 1 where id = o.id;
+    end if;
+    if not v_autre then perform offensive_finir(o.id, 'tombee'); end if;   -- plus personne ne pousse
+  end if;
+end $f$;
+
+-- une vague directe sur un siège d'offensive : la jauge n'a qu'un sens à la fois
+create or replace function public.offensive_garde_vague(p_siege bigint) returns void
+language plpgsql stable security definer set search_path to 'public' as $f$
+declare s front_sieges; o front_offensives; v_nom text;
+begin
+  select * into s from front_sieges where id = p_siege;
+  if s.offensive_id is null then return; end if;
+  select * into o from front_offensives where id = s.offensive_id and fini_le is null;
+  if o.id is null then return; end if;
+  if s.attaquant = o.attaquant then
+    select c.nom into v_nom from front_sieges f join communes c on c.code = f.commune_code where f.offensive_id = o.id and f.attaquant = o.defenseur and f.fini_le is null;
+    if v_nom is not null and coalesce(current_setting('terrafront.offensive_vague', true), '') <> '1' then
+      raise exception 'Ton adversaire pousse sur % : repousse-le d''abord, depuis ton offensive', v_nom; end if;
+  else
+    select c.nom into v_nom from front_sieges f join communes c on c.code = f.commune_code where f.offensive_id = o.id and f.attaquant = o.attaquant and f.fini_le is null and f.degats > 0;
+    if v_nom is not null then raise exception 'Vide d''abord la jauge de % : renforce-la', v_nom; end if;
   end if;
 end $f$;
 
@@ -399,7 +429,7 @@ do $d$ declare f text; begin
   foreach f in array array['offensive_n(text, numeric)', 'offensives_ouvertes(uuid)', 'offensive_interdite(text, text)', 'offensive_elan(uuid, text)',
       'offensive_mises(uuid, text, integer)', 'offensive_refus(uuid, text[])', 'offensive_finir(bigint, text)', 'offensive_ouvrir_tete(bigint, integer)',
       'offensive_ouvrir_contre(bigint, integer)', 'offensive_surplus(bigint, integer)', 'offensive_apres_prise(bigint, integer)',
-      'offensive_apres_fermeture(bigint, text)', 'offensive_vue(bigint)'] loop
+      'offensive_apres_fermeture(bigint, text)', 'offensive_garde_vague(bigint)', 'offensive_vue(bigint)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon, authenticated';
   end loop;
   foreach f in array array['mon_offensive()', 'offensives_contre_moi()', 'offensive_estimer(text[])', 'offensive_lancer(text[], integer)', 'offensive_vague(integer)', 'offensive_dissoudre()'] loop
@@ -409,7 +439,7 @@ do $d$ declare f text; begin
 end $d$;
 revoke all on table public.front_offensives from anon, authenticated;
 
--- ---------- les cinq retouches du siège (sans effet tant qu'aucun siège n'a d'offensive_id) ----------
+-- ---------- les six retouches du siège (sans effet tant qu'aucun siège n'a d'offensive_id) ----------
 do $r$
 declare d text;
 begin
@@ -454,6 +484,14 @@ begin
       || E'\n  perform siege_fermer(v_id, ''abandon'');');
     execute d;
   end if;
+  -- 6. siege_vague : une vague directe ne contourne pas la jauge à double sens
+  d := pg_get_functiondef('public.siege_vague'::regproc);
+  if position('offensive_garde_vague' in d) = 0 then
+    if position('select id into v_id from front_sieges where attaquant = v_uid and commune_code = p_code and fini_le is null for update;' in d) = 0 then raise exception 'siege_vague : repère introuvable'; end if;
+    d := replace(d, 'select id into v_id from front_sieges where attaquant = v_uid and commune_code = p_code and fini_le is null for update;',
+      'select id into v_id from front_sieges where attaquant = v_uid and commune_code = p_code and fini_le is null for update;' || E'\n  if v_id is not null then perform offensive_garde_vague(v_id); end if;   /* s4-15 */');
+    execute d;
+  end if;
 end $r$;
 
 commit;
@@ -461,9 +499,10 @@ commit;
 -- Contrôle (à lire après l'installation) :
 select (select valeur from public.config_jeu where cle = 'offensives') as reglages,
        (select count(*) from public.front_offensives) as offensives,
-       (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'offensive%' or p.proname = 'mon_offensive') as fonctions,
+       (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'offensive%' or p.proname = 'mon_offensive')) as fonctions,
        position('offensive_apres_prise' in pg_get_functiondef('public.siege_conquerir'::regproc)) > 0 as conquerir,
        position('offensive_apres_fermeture' in pg_get_functiondef('public.siege_fermer'::regproc)) > 0 as fermer,
        position('offensive_surplus' in pg_get_functiondef('public.siege_renforcer'::regproc)) > 0 as renforcer,
        position('offensive_elan' in pg_get_functiondef('public.siege_mult'::regproc)) > 0 as mult,
-       position('front_offensives' in pg_get_functiondef('public.siege_abandonner'::regproc)) > 0 as abandonner;
+       position('front_offensives' in pg_get_functiondef('public.siege_abandonner'::regproc)) > 0 as abandonner,
+       position('offensive_garde_vague' in pg_get_functiondef('public.siege_vague'::regproc)) > 0 as vague;

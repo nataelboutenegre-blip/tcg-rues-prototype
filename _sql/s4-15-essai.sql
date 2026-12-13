@@ -6,14 +6,16 @@ declare a uuid := 'be0515d7-31de-40a3-9834-f0fb97ef0d89'; d uuid; c0 communes; c
 begin
   update config_jeu set valeur = jsonb_set(valeur::jsonb, '{actif}', '1')::text where cle = 'offensives';
   select j2.id into d from joueurs j2 where j2.id <> a and not meme_clan(a, j2.id) and exists (select 1 from possessions p where p.joueur_id = j2.id) order by j2.id limit 1;
-  select c.* into c0 from communes c where length(c.departement) = 2 and c.departement ~ '^[0-9]' and c.tier = 'commun' and c.latitude is not null
-     and not exists (select 1 from possessions p where p.commune_code = c.code) and communes_proches(a, c.code, 45) = 0 and communes_proches(d, c.code, 45) = 0 order by c.code limit 1;
+  select c.* into c0 from (select k1.* from communes k1 where k1.departement in ('23', '48', '15', '19', '46', '58', '52', '36') and k1.tier = 'commun' and k1.latitude is not null
+            and not exists (select 1 from possessions p where p.commune_code = k1.code) order by k1.code limit 240) c
+   where communes_proches(a, c.code, 45) = 0 and communes_proches(d, c.code, 45) = 0 limit 1;
+  if c0.code is null then raise exception 'ESSAI : pas de coin libre'; end if;
   select array_agg(x.code order by x.dd) into codes from (select k2.code, dist_km(k2.latitude, k2.longitude, c0.latitude, c0.longitude) dd from communes k2
      where k2.tier = 'commun' and k2.latitude between c0.latitude - 0.3 and c0.latitude + 0.3 and k2.longitude between c0.longitude - 0.4 and c0.longitude + 0.4
        and not exists (select 1 from possessions p where p.commune_code = k2.code) order by 2 limit 8) x;
   if coalesce(array_length(codes, 1), 0) < 8 then raise exception 'ESSAI : pas 8 communes libres autour de %', c0.nom; end if;
-  insert into possessions (commune_code, joueur_id, acquired_at, saison) select x, d, now() - interval '2 days', 'saison-4' from unnest(codes[1:4]) x;
-  insert into possessions (commune_code, joueur_id, acquired_at, saison) select x, a, now() - interval '2 days', 'saison-4' from unnest(codes[5:8]) x;
+  insert into possessions (commune_code, joueur_id, acquired_at, saison) select x, d, now() - interval '2 days', saison_en_cours_id() from unnest(codes[1:4]) x;
+  insert into possessions (commune_code, joueur_id, acquired_at, saison) select x, a, now() - interval '2 days', saison_en_cours_id() from unnest(codes[5:8]) x;
   update joueurs set front_energie = 120, front_energie_maj = now() where id in (a, d);
   cib := codes[1:3];
   r := r || 'lieu ' || c0.nom || ' (' || c0.departement || ') | ';
@@ -77,6 +79,8 @@ begin
   exception when others then get stacked diagnostics v_msg = message_text; r := r || '7 refus : ' || v_msg || ' | '; end;
   begin perform siege_abandonner(cib[2]); r := r || '7b ABANDON (ne devrait pas) | ';
   exception when others then get stacked diagnostics v_msg = message_text; r := r || '7b refus : ' || v_msg || ' | '; end;
+  begin perform siege_vague(cib[2], 3); r := r || '7c VAGUE DIRECTE (ne devrait pas) | ';
+  exception when others then get stacked diagnostics v_msg = message_text; r := r || '7c refus : ' || v_msg || ' | '; end;
 
   -- 8. l'attaquant repousse encore, puis se retire
   j := offensive_vague(25);

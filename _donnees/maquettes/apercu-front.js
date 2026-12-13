@@ -1,7 +1,7 @@
-// Maquette « Fronts » (13/12/2026) : des calques dessinés par-dessus le vrai jeu, pour l'aperçu seulement.
+// Maquette « Offensives » (13/12/2026, version 2 : mises et jauge à double sens) : des calques dessinés par-dessus le vrai jeu, pour l'aperçu seulement.
 window.AF = (() => {
   const OR = '#F0B429', NUIT = '#0A1428', ROUGE = '#F0606A';
-  let cibles = [], menaces = [], mes = [], KMu = 1;
+  let cibles = [], menaces = [], mes = [], mises = [], KMu = 1;
   const km = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) * KMu;
   function prep(noms){
     KMu = 111.19 / (Math.abs(project(44, 7).y - project(43, 7).y) * MAP_H);
@@ -14,7 +14,8 @@ window.AF = (() => {
     cibles = bord.slice().sort((a, b) => km(a, graine) - km(b, graine)).slice(0, 4);
     if(noms){ const t = noms.map(n => d.liste.find(c => c.nom === n && c.joueur !== ID_MOI)).filter(Boolean); if(t.length >= 3) cibles = t; }
     menaces = mes.slice().sort((a, b) => km(a, cibles[1]) - km(b, cibles[1])).slice(0, 3);
-    return [cibles.map(c => c.nom), menaces.map(c => c.nom), bord.length];
+    mises = mes.slice().sort((a, b) => km(a, cibles[0]) - km(b, cibles[0])).slice(0, cibles.length);
+    return [cibles.map(c => c.nom), mises.map(c => c.nom), menaces.map(c => c.nom), bord.length];
   }
   function ecran(X, Y){
     if(window.R3 && R3.actif){ const p = R3.carteVersEcran(X, Y); return Array.isArray(p) ? p : [p.x, p.y]; }
@@ -55,76 +56,97 @@ window.AF = (() => {
   const bouton = (t, coul = OR) => `<div style="margin-top:10px;background:${coul};color:${NUIT};font:800 17px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-align:center;border-radius:12px;padding:11px">${t}</div>`;
   const jauge = (p, coul = OR) => `<div style="height:9px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:7px"><div style="width:${p}%;height:100%;background:${coul}"></div></div>`;
 
-  // 1. je choisis mon front : quatre communes qui se touchent
+  const BLEU = '#7FD0FF';
+  // la jauge à double sens : à droite ce que je prends, à gauche ce qu'on me prend
+  const jauge2 = (g, d, tg, td) => `<div style="position:relative;height:11px;border-radius:6px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:8px">
+      <div style="position:absolute;right:50%;width:${g / 2}%;top:0;bottom:0;background:${ROUGE}"></div><div style="position:absolute;left:50%;width:${d / 2}%;top:0;bottom:0;background:${OR}"></div>
+      <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#EAF1FB"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:4px"><span style="color:${g ? ROUGE : '#7F92AE'}">◀ ${tg}</span><span style="color:${d ? OR : '#7F92AE'}">${td} ▶</span></div>`;
+  const etiquette = (c, t, coul) => { const [x, y] = centre(c), w = t.length * 6.3 + 12; return `<rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="18" rx="9" fill="${NUIT}" stroke="${coul}" stroke-width="1.6"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${coul}" font-family="Inter,system-ui,sans-serif" letter-spacing=".04em">${t}</text>`; };
+  const enJeu = (l, fort) => l.map(c => `<path d="${chemin(c)}" fill="rgba(127,208,255,${fort ? .28 : .12})" stroke="${BLEU}" stroke-width="2.2" stroke-dasharray="3 4" stroke-linejoin="round"/>`).join('') + l.map(c => etiquette(c, 'EN JEU', BLEU)).join('');
+  const puces = (l, coul) => `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px">${l.map(n => `<span style="border:1.4px solid ${coul};border-radius:10px;padding:3px 9px;font-size:12.5px;color:#EAF1FB">${n}</span>`).join('')}</div>`;
+  const note = (t) => `<div style="font-size:12.5px;color:#9FB2CE;margin-top:6px;line-height:1.35">${t}</div>`;
+
+  // 1. j'ouvre une offensive : les communes visées, et ce que je mets en jeu en face
   function choix(){
-    const tout = cibles.map(chemin).join('');
+    const tout = cibles.map(chemin).join(''), n = cibles.length;
     calque(`<path d="${tout}" fill="${OR}" opacity=".5" filter="url(#afG)"/>` +
       cibles.map(c => `<path d="${chemin(c)}" fill="url(#afH)" stroke="${OR}" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round"/>`).join('') +
-      cibles.map((c, i) => pastille(c, i + 1)).join(''),
-      feuille(titre('Ouvrir un front') +
-        `<div style="font-size:13px;color:#9FB2CE;margin:2px 0 8px">Touche jusqu'à 5 communes ennemies qui se touchent.</div>` +
+      enJeu(mises, true) + cibles.map((c, i) => pastille(c, i + 1)).join(''),
+      feuille(titre('Ouvrir une offensive') +
+        `<div style="font-size:13px;color:#9FB2CE;margin:2px 0 6px">2 à 5 communes du même joueur, qui se touchent.</div>` +
         cibles.map((c, i) => ligne(`<b style="color:${OR}">${i + 1}</b> · ${c.nom}`, ['55', '55', '65', '55'][i] + ' pts')).join('') +
-        `<div style="border-top:1px solid rgba(255,255,255,.12);margin:7px 0 4px"></div>` +
-        ligne('Résistance du front', '230 pts') + ligne('Énergie (dont +15 % de front)', '22 ⚡') + ligne('Au plus tôt', '≈ 35 min') +
-        bouton('Lancer l\'offensive · 22 ⚡')));
+        `<div style="border-top:1px solid rgba(255,255,255,.12);margin:7px 0 6px"></div>` +
+        `<div style="font-size:13px;color:${BLEU};font-weight:700">Tu mises autant que tu vises</div>` + puces(mises.map(c => c.nom), BLEU) +
+        note(`Tes ${n} communes les plus proches. Si Vortex vide ta jauge, il peut te les prendre.`) +
+        `<div style="border-top:1px solid rgba(255,255,255,.12);margin:8px 0 4px"></div>` +
+        ligne(`Pose ${n} ⚡ + 1re vague 10 ⚡`, (n + 10) + ' ⚡') +
+        bouton(`Lancer l'offensive · ${n + 10} ⚡`)));
     return 1;
   }
-  // 2. le front avance : une seule jauge, les communes tombent l'une après l'autre
+  // 2. l'offensive avance : la jauge est de mon côté
   function avance(){
-    const [a, b, c, d] = cibles;
-    calque(`<path d="${[b, c, d].map(chemin).join('')}" fill="${OR}" opacity=".45" filter="url(#afG)"/>` +
+    const [a, b, ...reste] = cibles, n = cibles.length;
+    calque(`<path d="${[b, ...reste].map(chemin).join('')}" fill="${OR}" opacity=".45" filter="url(#afG)"/>` +
       `<path d="${chemin(a)}" fill="rgba(240,180,41,.62)" stroke="${OR}" stroke-width="2.6" stroke-linejoin="round"/>` +
       `<path d="${chemin(b)}" fill="url(#afH)" stroke="${OR}" stroke-width="3" stroke-linejoin="round"/>` +
-      [c, d].map(x => `<path d="${chemin(x)}" fill="rgba(240,180,41,.08)" stroke="${OR}" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round"/>`).join('') +
-      fleche(proche(b), b, OR, 'afP') + fleche(a, c, OR, 'afP') +
-      pastille(a, '✓', '#2BD48B') + pastille(b, 2) + pastille(c, 3, NUIT, OR) + pastille(d, 4, NUIT, OR),
-      bandeau(`<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Front de ' + a.nom)}<b style="font-size:13px;color:#EAF1FB">1 / 4</b></div>` +
-        jauge(41) + `<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#9FB2CE;margin-top:5px"><span>${b.nom} tombe dans ≈ 12 min</span><span>94 / 230</span></div>`, 'rgba(240,180,41,.55)') +
-      feuille(ligne('Vague en attente', '9 ⚡') + ligne('Défenseur', 'a renforcé 1 fois') + bouton('Envoyer une vague sur le front · 6 ⚡')));
+      reste.map(x => `<path d="${chemin(x)}" fill="rgba(240,180,41,.08)" stroke="${OR}" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round"/>`).join('') +
+      enJeu(mises, false) + fleche(a, b, OR, 'afP') +
+      pastille(a, '✓', '#2BD48B') + pastille(b, 2) + reste.map((x, i) => pastille(x, i + 3, NUIT, OR)).join(''),
+      bandeau(`<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Ton offensive')}<b style="font-size:13px;color:#EAF1FB">1 / ${n} · élan +5 %</b></div>` +
+        jauge2(0, 62, 'il te prend', `${b.nom} 34 / 55`), 'rgba(240,180,41,.55)') +
+      feuille(ligne('Énergie en attente', '9 ⚡') + ligne(`${b.nom} tombe dans`, '≈ 12 min') + ligne('En jeu de ton côté', n + ' communes') + bouton('Envoyer une vague · 6 ⚡')));
     return 1;
   }
-  // 3. vu par le défenseur : une seule alerte, un seul bouton
-  function defense(){
-    const att = cibles[1];
-    calque(`<path d="${menaces.map(chemin).join('')}" fill="${ROUGE}" opacity=".4" filter="url(#afG)"/>` +
-      menaces.map(c => `<path d="${chemin(c)}" fill="url(#afR)" stroke="${ROUGE}" stroke-width="2.6" stroke-linejoin="round"/>`).join('') +
-      menaces.map(c => fleche(att, c, ROUGE, 'afPr')).join('') + menaces.map((c, i) => pastille(c, i + 1, ROUGE, '#fff')).join(''),
-      bandeau(titre('🛡️ Un front contre toi', ROUGE) + `<div style="font-size:13px;color:#C9D6EA;margin-top:2px"><b>Vortex</b> attaque ${menaces.length} de tes communes d'un coup.</div>` + jauge(28, ROUGE) +
-        `<div style="font-size:12.5px;color:#9FB2CE;margin-top:5px">${menaces[0].nom} tombe en premier, dans ≈ 40 min</div>`, 'rgba(240,96,106,.6)') +
-      feuille(ligne('Renforcer tient tout le front', '−25 % sur sa jauge') + ligne('Garnison sur une commune', 'le front s\'arrête devant') + bouton('Renforcer le front · 6 ⚡', ROUGE)));
+  // 3. l'offensive se retourne : il a vidé ma jauge et pousse sur ma première commune mise en jeu
+  function retournee(){
+    const [a, b, ...reste] = cibles, n = cibles.length, m = mises[0];
+    calque(`<path d="${chemin(m)}" fill="${ROUGE}" opacity=".5" filter="url(#afG)"/>` +
+      `<path d="${chemin(a)}" fill="rgba(240,180,41,.62)" stroke="${OR}" stroke-width="2.6" stroke-linejoin="round"/>` +
+      [b, ...reste].map(x => `<path d="${chemin(x)}" fill="rgba(240,180,41,.08)" stroke="${OR}" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round"/>`).join('') +
+      enJeu(mises.slice(1), false) +
+      `<path d="${chemin(m)}" fill="url(#afR)" stroke="${ROUGE}" stroke-width="3" stroke-linejoin="round"/>` +
+      fleche(b, m, ROUGE, 'afPr') +
+      pastille(a, '✓', '#2BD48B') + pastille(b, 2, NUIT, OR) + reste.map((x, i) => pastille(x, i + 3, NUIT, OR)).join('') + pastille(m, '!', ROUGE, '#fff'),
+      bandeau(`<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('💥 Contre-offensive', ROUGE)}<b style="font-size:13px;color:#EAF1FB">1 / ${n}</b></div>` +
+        `<div style="font-size:13px;color:#C9D6EA;margin-top:2px"><b>Vortex</b> a vidé ta jauge et pousse sur <b>${m.nom}</b>.</div>` +
+        jauge2(45, 0, `${m.nom} 25 / 55`, 'tu lui prends'), 'rgba(240,96,106,.6)') +
+      feuille(ligne(`${m.nom} tombe dans`, '≈ 9 min') + note('Ta vague le repousse d\'abord. Ce qui dépasse repart à l\'attaque.') +
+        bouton('Repousser · 6 ⚡', ROUGE) + `<div style="margin-top:8px;border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:8px;text-align:center;font-size:12.5px;color:#7F92AE">Dissoudre : impossible tant qu'il pousse</div>`));
     return 1;
   }
-  // 4. en relief : les flèches du jeu (déjà en ligne) et les communes du front
-  function relief(){
-    const [a, b, c, d] = cibles;
-    calque(cibles.map((x, i) => `<path d="${chemin(x)}" fill="${i ? 'rgba(240,180,41,.22)' : 'rgba(240,180,41,.5)'}" stroke="${OR}" stroke-width="2.2" ${i > 1 ? 'stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/>`).join('') +
-      pastille(a, '✓', '#2BD48B') + pastille(b, 2) + pastille(c, 3, NUIT, OR) + pastille(d, 4, NUIT, OR),
-      bandeau(`<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Front de ' + a.nom)}<b style="font-size:13px;color:#EAF1FB">1 / 4</b></div>` + jauge(41), 'rgba(240,180,41,.55)'));
-    return 1;
-  }
-  function flechesRelief(){ sgMes = cibles.slice(1).map((c, i) => ({ commune: c.code, resistance: 55, degats: 20 })); sgMenaces = []; R3.demander(); return sgMes.length; }
+  function relief(){ return 0; }
+  function defense(){ return 0; }
+  function flechesRelief(){ return 0; }
 
-  // QG : la carte du front en cours, au-dessus des sièges ; et le front contre moi dans Défendre
-  function carteQG(rouge){
+  // QG : la carte de mon offensive dans « Mon front », et l'offensive contre moi dans « Défendre »
+  function carteQG(rouge, nMises){
     document.querySelectorAll('.af').forEach(e => e.remove());
     const coul = rouge ? ROUGE : OR, bord = rouge ? 'rgba(240,96,106,.6)' : 'rgba(240,180,41,.55)';
     const d = document.createElement('div'); d.className = 'af';
     d.style.cssText = `margin:12px 0 14px;background:rgba(10,20,40,.96);border:1.5px solid ${bord};border-radius:18px;padding:14px 16px 16px;color:#EAF1FB;font-family:Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)`;
     const etape = (n, nom, etat, c) => `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13.5px"><span style="width:22px;height:22px;border-radius:50%;background:${c};color:${NUIT};font:800 13px 'Big Shoulders Display',Impact,sans-serif;display:flex;align-items:center;justify-content:center">${n}</span><span style="flex:1;color:#EAF1FB">${nom}</span><span style="color:#9FB2CE">${etat}</span></div>`;
     const petit = (t) => `<div style="flex:1;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 6px;text-align:center;font:800 14px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#EAF1FB">${t}</div>`;
+    const sous = (t, c) => `<div style="border-top:1px solid rgba(255,255,255,.12);margin:8px 0 0;padding-top:8px;font-size:13px;font-weight:700;color:${c}">${t}</div>`;
     d.innerHTML = rouge
       ? `<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('🛡️ Offensive contre toi', ROUGE)}<b style="font-size:13px">0 / 3</b></div>
-         <div style="font-size:13px;color:#C9D6EA;margin-top:2px"><b>Vortex</b> · lancé à 17 h 42</div>${jauge(28, ROUGE)}
-         <div style="font-size:12.5px;color:#9FB2CE;margin:5px 0 6px">52 / 185 · Castagniers tombe en premier, dans ≈ 40 min</div>
-         ${etape(1, 'Castagniers', 'attaquée', ROUGE)}${etape(2, 'Aspremont', 'ensuite · garnison 6 🛡️', 'rgba(240,96,106,.45)')}${etape(3, 'Carros', 'ensuite', 'rgba(240,96,106,.45)')}
+         <div style="font-size:13px;color:#C9D6EA;margin-top:2px"><b>Vortex</b> · lancée à 17 h 42</div>${jauge2(51, 0, 'Castagniers 28 / 55', 'tu lui prends')}
+         <div style="height:4px"></div>
+         ${etape(1, 'Castagniers', 'tombe dans ≈ 14 min', ROUGE)}${etape(2, 'Aspremont', 'ensuite · garnison 6 🛡️', 'rgba(240,96,106,.45)')}${etape(3, 'Carros', 'ensuite', 'rgba(240,96,106,.45)')}
+         ${sous('Si tu vides sa jauge, tu peux lui prendre', OR)}${puces(['Gilette', 'Bonson', 'Revest-les-Roches'], OR)}
          ${bouton('Renforcer Castagniers · 6 ⚡', ROUGE)}<div style="display:flex;gap:8px;margin-top:8px">${petit('Voir sur la carte')}${petit('Poser une garnison')}</div>`
-      : `<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Ton offensive · Saint-Blaise')}<b style="font-size:13px">1 / 4</b></div>
-         ${jauge(41)}<div style="font-size:12.5px;color:#9FB2CE;margin:5px 0 6px">94 / 230 · élan +5 % · réserve 9 ⚡</div>
-         ${etape('✓', 'Saint-Blaise', 'prise à 17 h 31', '#2BD48B')}${etape(2, 'Saint-Martin-du-Var', 'tombe dans ≈ 12 min', OR)}${etape(3, 'La Roquette-sur-Var', 'ensuite', 'rgba(240,180,41,.4)')}${etape(4, 'Le Broc', 'ensuite', 'rgba(240,180,41,.4)')}
+      : `<div style="display:flex;justify-content:space-between;align-items:baseline">${titre('⚔️ Ton offensive')}<b style="font-size:13px">1 / 3 · élan +5 %</b></div>
+         ${jauge2(0, 62, 'il te prend', 'Saint-Martin-du-Var 34 / 55')}
+         <div style="font-size:12.5px;color:#9FB2CE;margin:5px 0 4px">contre <b style="color:#EAF1FB">Vortex</b> · 9 ⚡ en attente</div>
+         ${etape('✓', 'Saint-Blaise', 'prise à 17 h 31', '#2BD48B')}${etape(2, 'Saint-Martin-du-Var', 'tombe dans ≈ 12 min', OR)}${etape(3, 'La Roquette-sur-Var', 'ensuite', 'rgba(240,180,41,.4)')}
+         ${sous('Tu as mis en jeu', BLEU)}${puces(nMises || ['—'], BLEU)}
          ${bouton('Envoyer une vague · 6 ⚡')}<div style="display:flex;gap:8px;margin-top:8px">${petit('Voir sur la carte')}${petit('Dissoudre')}</div>`;
-    const v = [...document.querySelectorAll('[data-volet="defense"]')].find(e => e.offsetParent).parentNode; v.after(d);
-    d.scrollIntoView({ block: 'start' }); window.scrollBy(0, -130);
-    return 1;
+    // posée au-dessus du premier bloc large de l'écran (les barres de volets existent en double, dont une cachée)
+    document.body.appendChild(d); window.scrollTo(0, 0);
+    let x = document.elementFromPoint(215, 300), n = 0;
+    while(x && x.parentElement && n++ < 12){ const p = x.parentElement; const larges = [...p.children].filter(c => c !== d && c.getBoundingClientRect().width > 300 && c.getBoundingClientRect().height > 30); if(x.getBoundingClientRect().width > 300 && larges.length >= 3) break; x = p; }
+    if(x && x.parentElement){ x.parentElement.insertBefore(d, x); d.style.margin = '0 0 14px'; }
+    const r = d.getBoundingClientRect(); return [x && (x.id || x.className), Math.round(r.top), Math.round(r.width)];
   }
-  return { prep, choix, avance, defense, relief, flechesRelief, vider, carteQG };
+  return { prep, choix, avance, retournee, defense, relief, flechesRelief, vider, carteQG };
 })();

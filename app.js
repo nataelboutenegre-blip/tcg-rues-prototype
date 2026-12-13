@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '471b380b1e56';
+const VERSION_JEU = '679be4a0ae24';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -34646,7 +34646,7 @@ function sgMfoAttaques(){
 // ---------- patch603 : les offensives ----------
 // Une file de 2 à 5 communes d'un même joueur, attaquées l'une après l'autre ; en face, autant de mes communes mises en jeu.
 // La jauge va dans les deux sens : à droite ce que je prends, à gauche ce qu'on me prend.
-var OFFENSIVES_OUVERTES = false;   // l'ouverture à tous (le serveur : config_jeu › offensives › actif)
+var OFFENSIVES_OUVERTES = true;   // patch604 : ouvert à tous le 13/12/2026 (le serveur : config_jeu › offensives › actif)
 var OFF_TEST = false;
 try{ const q = new URLSearchParams(location.search).get('offensive'); if(q === 'test') localStorage.setItem('tf-offensive', '1'); if(q === 'non') localStorage.removeItem('tf-offensive'); OFF_TEST = localStorage.getItem('tf-offensive') === '1'; }catch(e){}
 var OFF = { mienne: null, contre: [], sel: null, envoi: false, inv: null, invN: -1 };

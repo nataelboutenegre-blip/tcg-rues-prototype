@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://terrafront.fr/og-terrafront.png?v=2">
 <script src="topo.js?v=1"></script><!-- patch433 : habillage Topo -->
-<link rel="stylesheet" href="style.css?v=471b380b1e56">
+<link rel="stylesheet" href="style.css?v=679be4a0ae24">
 <script defer src="lib/supabase-js-2.117.2.umd.js"></script>
 <script defer src="lib/d3-7.8.5.min.js"></script>
 </head>
@@ -1142,6 +1142,17 @@
           </ol>
           <p class="gd-p">Un allié de ton clan peut aussi renforcer, jusqu'à 60 ⚡ par siège. Une <b>garnison</b> posée à l'avance protège sans que tu sois là.</p>
         </details>
+        <details class="gd-b"><!-- patch604 -->
+          <summary><span class="gd-i">🎯</span><span><b>L'offensive : plusieurs communes à la suite</b><small>Tu mises autant que tu vises</small></span></summary>
+          <ol class="gd-etapes">
+            <li><b>Ouvre-la</b> depuis la fiche de siège d'une commune ennemie : « Ouvrir une offensive ici ». Ajoute ses voisines du même joueur : <b>2 à 5 communes</b> qui se touchent (ni légendaire, ni capitale).</li>
+            <li><b>Tu les prends l'une après l'autre</b>, avec les règles du siège. Quand une commune tombe, ton énergie en attente <b>passe à la suivante</b>, et chaque commune prise te donne <b>+5 % de dégâts</b> (jusqu'à +20 %).</li>
+            <li><b>Tu mises autant que tu vises</b> : tes communes les plus proches de la première cible (à 20 km au plus) sont mises en jeu. Elles te sont montrées avant de lancer.</li>
+            <li><b>Si le défenseur vide ta jauge</b>, ce qui dépasse de son renfort part en contre-offensive sur tes communes mises en jeu, l'une après l'autre. Ta vague le repousse d'abord ; ce qui dépasse repart à l'attaque.</li>
+          </ol>
+          <p class="gd-p">Ce qui est pris reste pris, des deux côtés. Une seule offensive à la fois. Tu ne peux la dissoudre que si personne ne pousse sur tes communes, et un bouclier ne protège pas une commune mise en jeu. Elle s'arrête quand l'un des deux a tout pris, ou si plus personne n'envoie d'énergie pendant 24 h.</p>
+          <p class="gd-p">Le siège simple ne change pas. Ton offensive se suit dans <b>Mon front</b>, une offensive contre toi dans <b>Défendre</b>.</p>
+        </details>
         <details class="gd-b">
           <summary><span class="gd-i">🌙</span><span><b>La nuit, attaquer coûte le double</b><small>De 0 h à 7 h, heure de Paris</small></span></summary>
           <p class="gd-p">On peut attaquer à toute heure, mais la nuit chaque énergie fait <b>moitié moins de dégâts</b>. L'énergie mise en attente avant minuit attend 7 h pour garder sa valeur, sauf si tu relances le siège pendant la nuit. Renforcer ne change pas.</p>
@@ -1982,6 +1993,6 @@
 <div class="notifs" id="notifs" aria-live="polite"></div>
 <div class="fenetre-fond" id="fenetre" hidden></div>
 
-<script defer src="app.js?v=471b380b1e56"></script>
+<script defer src="app.js?v=679be4a0ae24"></script>
 </body>
 </html>

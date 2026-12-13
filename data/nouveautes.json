@@ -6,7 +6,8 @@
    "👑 Les capitales (Paris, Madrid, Rome, Berlin, Lisbonne, Amsterdam, Bruxelles, Berne, Luxembourg) rapportent 2 000 points au classement des clans. Paris compte pour le clan qui tient au moins 11 arrondissements.",
    "⛰️ La carte en relief : touche « Relief » sur la carte pour la pencher et voir les montagnes. Et le relief compte : attaquer en montée coûte plus d'énergie (+10 % par 250 m, jusqu'à +60 %), en descente moins (−5 % par 250 m) ; la zone d'une forteresse va plus loin vers le bas, moins loin vers le haut (idée de H34VEN).",
    "⚔️ Les troupes : la population de tes communes à 20 km de ta cible renforce ton siège (jusqu'à +30 %). ⚓ Le Port : un par joueur, sur une commune du littoral ; tes troupes autour du Port comptent contre les côtes à portée (150 km, puis 200 et 300 km).",
-   "🎟️ Le pass « Sommets d'hiver » : deux récompenses par niveau, une pour tous et une pour le pass (3,50 €), avec la Collection Cimes dès l'achat. Fin de la saison le dimanche 10 janvier à 10 h."
+   "🎟️ Le pass « Sommets d'hiver » : deux récompenses par niveau, une pour tous et une pour le pass (3,50 €), avec la Collection Cimes dès l'achat. Fin de la saison le dimanche 10 janvier à 10 h.",
+   "⛰️ En relief, les bâtiments sont maintenant debout, en pixel art, et tes sièges en cours apparaissent en flèches dorées au-dessus des montagnes (en rouge : les sièges contre toi)."
   ],
   "correctifs": []
  },

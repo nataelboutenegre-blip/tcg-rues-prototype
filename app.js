@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'abc1272a07a2';
+const VERSION_JEU = '6de17a8f2028';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -13795,6 +13795,7 @@ const ML_HTML = (dep, niv, portee) => `<div class="ml-scene" id="ml-scene">
 // la carte : une pastille par bâtiment (doré : les miens), pointillés tant qu'il est en construction
 function dessinerBatimentsCanvas(ctx, liste){
   if(!BT_TRACES) return;
+  if(window.R3 && R3.peint && R3.batimentsDebout) return;   // patch599 : en relief, ils sont debout
   const e = 1 / Math.max(1, mapZoom);
   const vue = vueCarteUnites(12);
   for(const c of liste){

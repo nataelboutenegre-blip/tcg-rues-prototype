@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'f64bb5e6d690';
+const VERSION_JEU = '3350cd9ceef5';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -2517,7 +2517,7 @@ function departementsVisibles(liste){
     if(!departementsVisibles.boites || departementsVisibles.boitesDe !== mapBounds){
       const bt = {};
       for(const d in CONTOURS_DEPTS){
-        if(!estEtrangerDep(d) || !estZoneCarte(d)) continue;
+        if(!estZoneCarte(d)) continue;   // patch606 : la France aussi (avant : seulement les autres pays)
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         for(const r of CONTOURS_DEPTS[d]) for(const [lon, lat] of r){
           const p = project(lat, lon), x = p.x * MAP_W, y = p.y * MAP_H;

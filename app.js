@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '679be4a0ae24';
+const VERSION_JEU = 'f64bb5e6d690';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -11753,9 +11753,20 @@ document.getElementById('combatIntensite').addEventListener('click', (e) => {
 });
 
 // patch125 : ce que la liste montre, et ce qu'elle ne montre pas
+// patch605 : les codes de département tapés qui n'existent pas, dits au-dessus de la liste
+function combatCodesInconnus(l){
+  const grid = document.getElementById('combatGrid');
+  if(!grid) return;
+  let el = document.getElementById('combatInconnu');
+  if(!l || !l.length){ if(el) el.hidden = true; return; }
+  if(!el){ el = document.createElement('p'); el.id = 'combatInconnu'; el.className = 'combat-aide'; el.style.cssText = 'margin:8px 2px 10px;color:#FFD98A'; grid.before(el); }
+  el.hidden = false;
+  el.textContent = `⚠️ ${l.join(', ')} : ${l.length > 1 ? 'codes inconnus, ignorés' : 'code inconnu, ignoré'}. France : le numéro seul (94). Allemagne : D + code (D94). Italie : I + sigle (IMI). Espagne : E + numéro (E08).`;
+}
 function majAideCombat(searchText){
   const grid = document.getElementById('combatGrid');
   if(!grid) return;
+  if(!searchText) combatCodesInconnus(null);
   let aide = document.getElementById('combatAide');
   if(!aide){
     aide = document.createElement('p');
@@ -11853,14 +11864,17 @@ function renderCombatGrid(){
     // patch218 : comme l'Echange — pseudo ET departement ET nom (ET entre categories,
     // OU a l'interieur). « Arkhannou, 63 » = les communes d'Arkhannou DANS le 63.
     const owners = new Set(combatCibles.map(c => c.joueurs && c.joueurs.pseudo).filter(Boolean).map(x => sansAccents(x)));
-    const deps = [], pseudos = [], noms = [];
+    const deps = [], pseudos = [], noms = [], inconnus = [];   // patch605
     for(const t of searchText.split(/[,;]/).map(s => s.trim()).filter(Boolean)){
       const ds = codesDepartements(t);   // patch368 : « corse » = 2A et 2B ; patch369 : une région
       if(ds.length > 1){ deps.push(...ds); continue; }
       const d = ds[0] || t;
       if(/^(\d{2,3}|2a|2b)$/i.test(d) || (SUISSE && estCanton(d.toUpperCase())) || (BELGIQUE && estProvinceBe(d.toUpperCase())) || (LUXEMBOURG && estCantonLu(d.toUpperCase())) || (ESPAGNE && (estProvinceEs(d.toUpperCase()) || estMicroEtat(d.toUpperCase()))) || (SAISON4 && (estDepS4(d.toUpperCase()) || estMicroS4(d.toUpperCase())))){ deps.push(d.toUpperCase()); continue; }   // patch332
-      if([...owners].some(x => x.includes(t))) pseudos.push(t); else noms.push(t);
+      if([...owners].some(x => x.includes(t))) pseudos.push(t);
+      else if(/^[a-z0-9]{2,4}$/.test(t) && /\d/.test(t) && !combatCibles.some(c => sansAccents(c.communes.nom).includes(t))) inconnus.push(t.toUpperCase());   // patch605 : un code de département qui n'existe pas (« D01 ») ne vide plus la liste ; « 13e » reste un nom (Paris 13e)
+      else noms.push(t);
     }
+    combatCodesInconnus(inconnus);
     cibles = cibles.filter(c => {
       const dept = String(c.communes.departement).toUpperCase();
       const ps = c.joueurs && c.joueurs.pseudo ? sansAccents(c.joueurs.pseudo) : '';

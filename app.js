@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '5430a62258dd';
+const VERSION_JEU = '471b380b1e56';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -3356,6 +3356,7 @@ function dessinerTerritoiresCanvas(ctx, trait, k){
   if(SAISON2 && CALQUES.batiments && BATIMENTS_CARTE.size) dessinerBatimentsCanvas(ctx, liste);   // patch243-244
   if(SAISON2 && CALQUES.batiments && garnisonsMoi.size) dessinerGarnisonsCanvas(ctx, liste);   // patch395
   if(typeof SIEGE !== 'undefined' && SIEGE && (sgMes.length || sgMenaces.length)) dessinerSiegesCanvas(ctx, liste);   // patch435
+  if(typeof offDessinerCanvas === 'function') offDessinerCanvas(ctx, liste);   // patch603 : mon offensive
   if(typeof s3DessinerOrdres === 'function') s3DessinerOrdres(ctx, liste);   // patch456 : les cibles du clan
   majLegendeSiBesoin(joueurs);
 }
@@ -31328,7 +31329,7 @@ function mfoRendre(){
   // 5. les quêtes du jour : le même bandeau que dans le Tirage
   const ob = document.getElementById('objBandeau');
   const blocQ = ob && !ob.hidden && ob.innerHTML ? `<button type="button" class="${ob.className} mfo-quetes" data-mfo="quetes" aria-label="${echapperTexte(ob.getAttribute('aria-label') || 'Quêtes du jour')}">${ob.innerHTML}</button>` : '';
-  z.innerHTML = blocDanger + (typeof sgaMfo === 'function' ? sgaMfo() : '') + (typeof s3MfoOrdres === 'function' ? s3MfoOrdres() : '') + (typeof objMfo === 'function' ? objMfo() : '') + blocEnergie + blocAtt + mfoBatimentsHtml() + blocCom + blocQ;   // patch366, patch456
+  z.innerHTML = (typeof offMfoHtml === 'function' ? offMfoHtml() : '') /* patch603 */ + blocDanger + (typeof sgaMfo === 'function' ? sgaMfo() : '') + (typeof s3MfoOrdres === 'function' ? s3MfoOrdres() : '') + (typeof objMfo === 'function' ? objMfo() : '') + blocEnergie + blocAtt + mfoBatimentsHtml() + blocCom + blocQ;   // patch366, patch456
 }
 // patch513 : les bâtiments pris et perdus cette saison (idée d'Arkhannou)
 function bthCreer(){
@@ -34350,7 +34351,7 @@ function sgRendre(){
   const places = `<p class="sg-places">Sièges longs : <b>${sgNb(a.longs)} / ${sgNb(a.places)}</b> · les sièges éclair ne comptent pas</p>`;
   const retour = SG.dernier ? `<p class="sg-retour" role="status">${SG.dernier}</p>` : '';
   const sec = `<div class="pc-sec">${s ? '<button type="button" data-sg="abandon">Abandonner le siège</button>' : '<span></span>'}<button type="button" data-sg="fermer">Fermer</button></div>`;
-  b.innerHTML = tete + chiffres + jauge + retour + sgNuitHtml() + lignes + avert + autres + choix + bouton + places + (SG.err ? `<p class="sg-err">${echapperTexte(SG.err)}</p>` : '') + sgCalcHtml(a) + sec;
+  b.innerHTML = tete + chiffres + jauge + retour + sgNuitHtml() + lignes + avert + autres + choix + bouton + (typeof offEntreeHtml === 'function' ? offEntreeHtml(a, s, proprio) : '') /* patch603 */ + places + (SG.err ? `<p class="sg-err">${echapperTexte(SG.err)}</p>` : '') + sgCalcHtml(a) + sec;
   sgAnimerVague(b);   // patch406
   if(!SG.tic && b.querySelector('[data-sg-fin]')) SG.tic = setInterval(sgTic, 1000);   // patch497
 }
@@ -34363,6 +34364,7 @@ async function sgClic(ev){
   if(t.dataset.sgV){ SG.n = t.dataset.sgV === 'fin' ? Math.max(1, sgResteNet()) : Number(t.dataset.sgV); sgRendre(); return; }   // patch494
   const act = t.dataset.sg;
   if(act === 'fermer'){ sgFermer(); return; }
+  if(act === 'offensive'){ const c = SG.code; sgFermer(); offOuvrir(c); return; }   // patch603
   if(act === 'calc'){ ev.preventDefault(); SG.calc = !SG.calc; const d = t.closest('details'); if(d) d.open = SG.calc; return; }   // patch406
   if(act === 'abandon'){
     if(!confirm('Abandonner ce siège ? L\'énergie en attente te revient, le reste est perdu.')) return;
@@ -34411,6 +34413,7 @@ async function loadMenacesSiege(){
   sgMenaces = Array.isArray(data) ? data : [];
   if(typeof canvasActif === 'function' && canvasActif()) demanderDessin();   // patch435
   renderMenacesSiege();
+  if(typeof offChargerContre === 'function') offChargerContre();   // patch603
   if(typeof sgaCharger === 'function') sgaCharger();   // patch458
   sgRafraichirFiche();   // patch406
   if(typeof mfoRendre === 'function') mfoRendre();
@@ -34596,6 +34599,7 @@ async function sgChargerMes(){
   if(typeof canvasActif === 'function' && canvasActif()) demanderDessin();   // patch435
   renderMesSieges();
   if(typeof mfoRendre === 'function') mfoRendre();
+  if(typeof offChargerMienne === 'function') offChargerMienne();   // patch603
 }
 function renderMesSieges(){
   const grid = document.getElementById('combatGrid');
@@ -34637,6 +34641,273 @@ function sgMfoAttaques(){
         + `<button type="button" class="mfo-btn mfo-rouge" data-sg-ouvrir="${echapperTexte(s.commune)}">Continuer</button></div>`;
     }).join('') + (l.length > 4 ? `<p class="mfo-p">+ ${l.length - 4} autre${l.length - 4 > 1 ? 's' : ''} dans Attaquer</p>` : '')
       : '<p class="mfo-p">Aucun siège en cours. <button type="button" class="mfo-lien" data-mfo="attaquer">Choisir une cible ›</button></p>') + '</div>';
+}
+
+// ---------- patch603 : les offensives ----------
+// Une file de 2 à 5 communes d'un même joueur, attaquées l'une après l'autre ; en face, autant de mes communes mises en jeu.
+// La jauge va dans les deux sens : à droite ce que je prends, à gauche ce qu'on me prend.
+var OFFENSIVES_OUVERTES = false;   // l'ouverture à tous (le serveur : config_jeu › offensives › actif)
+var OFF_TEST = false;
+try{ const q = new URLSearchParams(location.search).get('offensive'); if(q === 'test') localStorage.setItem('tf-offensive', '1'); if(q === 'non') localStorage.removeItem('tf-offensive'); OFF_TEST = localStorage.getItem('tf-offensive') === '1'; }catch(e){}
+var OFF = { mienne: null, contre: [], sel: null, envoi: false, inv: null, invN: -1 };
+function offActif(){ return typeof SIEGE !== 'undefined' && !!SIEGE && (OFFENSIVES_OUVERTES || OFF_TEST); }
+async function offChargerMienne(){
+  if(!offActif()) return;
+  const { data, error } = await sb.rpc('mon_offensive');
+  if(error) return;
+  OFF.mienne = data && data.id && !data.fini_le ? data : null;
+  offApresLecture();
+}
+async function offChargerContre(){
+  if(!offActif()) return;
+  const { data, error } = await sb.rpc('offensives_contre_moi');
+  if(error) return;
+  OFF.contre = Array.isArray(data) ? data : [];
+  offApresLecture();
+}
+function offApresLecture(){
+  if(typeof canvasActif === 'function' && canvasActif()) demanderDessin();
+  if(typeof mfoRendre === 'function') mfoRendre();
+  offRendreContre();
+}
+function offPct(s){ const r = s ? Number(s.resistance) || 0 : 0; return r > 0 ? Math.max(0, Math.min(100, 100 * (Number(s.degats) || 0) / r)) : 0; }
+function offJauge2(g, d, tg, td){
+  return `<div class="off-j2"><i class="off-j2g" style="width:${(g / 2).toFixed(1)}%"></i><i class="off-j2d" style="width:${(d / 2).toFixed(1)}%"></i><i class="off-j2m"></i></div>
+    <div class="off-j2t"><span${g > 0 ? ' class="g"' : ''}>◀ ${tg}</span><span${d > 0 ? ' class="d"' : ''}>${td} ▶</span></div>`;
+}
+function offNom(o, code){ const c = (o.cibles || []).concat(o.mises || []).find(x => String(x.code) === String(code)); return echapperTexte((c && c.nom) || code || ''); }
+function offSiegeTxt(o, s){ return `${offNom(o, s.commune)} ${sgNb(s.degats)} / ${sgNb(s.resistance)}`; }
+function offEtape(n, nom, etat, cl){ return `<div class="off-e ${cl}"><i>${n}</i><span>${nom}</span><small>${etat}</small></div>`; }
+function offVagues(attr, extra){ return `<div class="off-v">${[5, 10, 20].map(x => `<button type="button" ${attr}="${x}"${extra || ''}>${x} ⚡</button>`).join('')}</div>`; }
+// QG › Mon front : mon offensive
+function offMfoHtml(){
+  const o = OFF.mienne;
+  if(!offActif() || !o) return '';
+  const n = (o.cibles || []).length, t = o.tete, k = o.contre, adv = echapperTexte(o.defenseur_pseudo || 'ton adversaire');
+  const etapes = (o.cibles || []).map((c, i) => c.etat === 'prise' ? offEtape('✓', echapperTexte(c.nom), 'prise', 'ok')
+    : c.etat === 'en_cours' ? offEtape(i + 1, echapperTexte(c.nom), k ? 'en pause' : t && sgAssautMin(t) ? `assaut final · ${sgAssautMin(t)} min` : `${Math.round(offPct(t))} %`, 'cours')
+    : c.etat === 'a_venir' ? offEtape(i + 1, echapperTexte(c.nom), 'ensuite', 'apres') : offEtape('–', echapperTexte(c.nom), 'sautée', 'saut')).join('');
+  const mises = (o.mises || []).map(m => `<span class="${m.etat === 'attaquee' ? 'att' : m.etat === 'perdue' ? 'perdue' : m.etat === 'sortie' ? 'sortie' : ''}">${echapperTexte(m.nom)}${m.etat === 'perdue' ? ' · perdue' : m.etat === 'attaquee' ? ' · attaquée' : ''}</span>`).join('');
+  const att = t ? Number(t.attente) || 0 : 0;
+  const voir = k ? k.commune : t ? t.commune : ((o.cibles || [])[Math.max(0, (o.rang || 1) - 1)] || {}).code;
+  return `<div class="mfo-t off-carte${k ? ' off-rouge' : ''}">
+    <div class="off-h"><b>${k ? '💥 Contre-offensive' : '⚔️ Ton offensive'}</b><span>${o.prises || 0} / ${n}${Number(o.elan_pct) > 0 ? ` · élan +${o.elan_pct} %` : ''}</span></div>
+    ${k ? `<p class="off-p"><b>${adv}</b> a vidé ta jauge et pousse sur <b>${offNom(o, k.commune)}</b>.</p>` : ''}
+    ${offJauge2(offPct(k), offPct(t), k ? offSiegeTxt(o, k) : 'il te prend', t && !k ? offSiegeTxt(o, t) : 'tu lui prends')}
+    ${k ? '' : `<p class="off-p">contre <b>${adv}</b>${att > 0 ? ` · ${att} ⚡ en attente` : ''}</p>`}
+    ${etapes}
+    <div class="off-st off-bleu">Tu as mis en jeu</div><div class="off-puces bleu">${mises}</div>
+    <div class="off-st">${k ? 'Repousser (ce qui dépasse repart à l\'attaque)' : 'Envoyer une vague'}</div>${offVagues('data-off-vague')}
+    <div class="off-b"><button type="button" data-voir-carte="${echapperTexte(String(voir || ''))}">Voir sur la carte</button><button type="button" data-off-dissoudre="1"${k ? ' disabled' : ''}>${k ? 'Dissoudre : pas tant qu\'il pousse' : 'Dissoudre'}</button></div>
+  </div>`;
+}
+// QG › Défendre : les offensives contre moi
+function offContreHtml(o){
+  const n = (o.cibles || []).length, t = o.tete, k = o.contre, adv = echapperTexte(o.attaquant_pseudo || 'un joueur');
+  const quand = o.cree_le ? new Date(o.cree_le).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ') : '';
+  const etapes = (o.cibles || []).map((c, i) => c.etat === 'prise' ? offEtape('✗', echapperTexte(c.nom), 'perdue', 'perdu')
+    : c.etat === 'en_cours' ? offEtape(i + 1, echapperTexte(c.nom), t && sgAssautMin(t) ? `🚨 tombe dans ${sgAssautMin(t)} min` : t ? `jauge à ${Math.round(offPct(t))} %` : 'en pause', 'cours')
+    : c.etat === 'a_venir' ? offEtape(i + 1, echapperTexte(c.nom), 'ensuite', 'apres') : offEtape('–', echapperTexte(c.nom), 'hors jeu', 'saut')).join('');
+  const gains = (o.mises || []).map(m => `<span class="${m.etat === 'perdue' ? 'gagnee' : m.etat === 'attaquee' ? 'cours' : m.etat === 'sortie' ? 'sortie' : ''}">${echapperTexte(m.nom)}${m.etat === 'perdue' ? ' · à toi ✓' : m.etat === 'attaquee' ? ' · tu pousses' : ''}</span>`).join('');
+  const suiv = (o.cibles || []).find(c => c.etat === 'a_venir');
+  const action = t ? `<div class="off-st">${offPct(t) > 0 ? `Renforcer ${offNom(o, t.commune)}` : `Sa jauge est vide : pousser sur ${k ? offNom(o, k.commune) : 'ses communes'}`}</div>${offVagues('data-sg-renf', ` class="sg-renf" data-code="${echapperTexte(String(t.commune))}" data-att="${echapperTexte(String(o.attaquant))}"`)}`
+    : k ? `<button type="button" class="off-go" data-sg-ouvrir="${echapperTexte(String(k.commune))}">Continuer sur ${offNom(o, k.commune)}</button>` : '';
+  return `<div class="off-carte off-rouge">
+    <div class="off-h"><b>🛡️ Offensive contre toi</b><span>${o.prises || 0} / ${n}${Number(o.elan_contre_pct) > 0 ? ` · ton élan +${o.elan_contre_pct} %` : ''}</span></div>
+    <p class="off-p"><b>${adv}</b>${quand ? ` · lancée à ${quand}` : ''}</p>
+    ${offJauge2(offPct(t), offPct(k), t ? offSiegeTxt(o, t) : 'il te prend', k ? offSiegeTxt(o, k) : 'tu lui prends')}
+    ${etapes}
+    <div class="off-st off-or">Si tu vides sa jauge, tu peux lui prendre</div><div class="off-puces or">${gains}</div>
+    ${action}
+    <div class="off-b">${t ? `<button type="button" data-voir-carte="${echapperTexte(String(t.commune))}">Voir sur la carte</button>` : ''}${suiv ? `<button type="button" data-sg-gn="${echapperTexte(String(suiv.code))}">Garnison sur ${echapperTexte(suiv.nom)} · 5 ⚡</button>` : ''}</div>
+  </div>`;
+}
+function offRendreContre(){
+  const bloc = document.getElementById('combatMenaces');
+  if(!bloc) return;
+  let el = document.getElementById('offContre');
+  const l = offActif() ? (OFF.contre || []) : [];
+  if(!l.length){ if(el){ el.hidden = true; el.innerHTML = ''; } return; }
+  if(!el){ el = document.createElement('div'); el.id = 'offContre'; el.className = 'off-contre'; bloc.parentNode.insertBefore(el, bloc); }
+  el.hidden = false;
+  el.innerHTML = l.map(offContreHtml).join('');
+}
+// la fiche du siège : l'entrée
+function offEntreeHtml(a, s, proprio){
+  if(!offActif() || s || OFF.mienne || !a || a.tier === 'legendaire') return '';
+  return `<button type="button" class="off-entree" data-sg="offensive">⚔️ Ouvrir une offensive ici</button>
+    <p class="off-entree-n">2 à 5 communes de ${proprio} qui se touchent, l'une après l'autre. Tu mises autant de communes que tu en vises.</p>`;
+}
+// la sélection, par liste : les voisines du même joueur
+function offVoisinesTopo(code){   // null : les contours de cette commune ne sont pas chargés
+  const ci = TOPO.communes.get(String(code));
+  if(ci === undefined) return null;
+  if(!OFF.inv || OFF.invN !== TOPO.segsCommune.length){ OFF.inv = []; for(const [k, i] of TOPO.communes) OFF.inv[i] = k; OFF.invN = TOPO.segsCommune.length; }
+  const s = new Set();
+  for(const g of TOPO.segsCommune[ci]){
+    let x = TOPO.c1[g] === ci ? TOPO.c2[g] : TOPO.c1[g];
+    if(x < 0) x = TOPO.c3[g];
+    if(x >= 0 && x !== ci) s.add(OFF.inv[x]);
+  }
+  return s;
+}
+function offKm(a, b){ const r = Math.PI / 180; return 6371 * Math.hypot((b.lon - a.lon) * r * Math.cos((Number(a.lat) + Number(b.lat)) * r / 2), (b.lat - a.lat) * r); }
+function offCandidates(){
+  const S = OFF.sel, prem = S && othersMap.get(S.codes[0]);
+  if(!prem) return [];
+  const pris = new Set(S.codes), vus = new Map();
+  for(const c of S.codes){
+    const o = othersMap.get(c);
+    if(!o) continue;
+    const t = offVoisinesTopo(c);
+    if(t){ for(const k of t){ const v = othersMap.get(k); if(v && v.joueurId === prem.joueurId && !pris.has(k)) vus.set(k, v); } }
+    else { for(const [k, v] of othersMap){ if(v.joueurId === prem.joueurId && !pris.has(k) && v.lat != null && offKm(o, v) <= 5) vus.set(k, v); } }   // sans contours : les très proches
+  }
+  return [...vus.values()].filter(v => !v.tier || v.tier.id !== 'legendaire').sort((x, y) => offKm(prem, x) - offKm(prem, y)).slice(0, 8);
+}
+function offVoileEl(){ return document.getElementById('offVoile'); }
+function offOuvrir(code){
+  let v = offVoileEl();
+  if(!v){
+    v = document.createElement('div');
+    v.className = 'pc-voile sg-voile'; v.id = 'offVoile'; v.hidden = true;
+    v.innerHTML = '<div class="pc-boite sg-boite off-boite" id="offBoite" role="dialog" aria-modal="true" aria-label="Ouvrir une offensive"></div>';
+    v.addEventListener('click', offClic);
+    document.body.appendChild(v);
+  }
+  OFF.sel = { codes: [String(code)], n: 10, est: null, err: '', envoi: false, jeton: 0 };
+  offSelRendre();
+  v.hidden = false;
+  requestAnimationFrame(() => v.classList.add('ouvert'));
+  if(energieEtat === null || energieEtat === undefined) majEnergie();
+  offEstimer();
+}
+function offFermer(){
+  const v = offVoileEl();
+  if(!v || v.hidden) return;
+  v.classList.remove('ouvert');
+  setTimeout(() => { v.hidden = true; }, 180);
+  OFF.sel = null;
+}
+async function offEstimer(){
+  const S = OFF.sel;
+  if(!S) return;
+  const j = ++S.jeton;
+  const { data, error } = await sb.rpc('offensive_estimer', { p_codes: S.codes });
+  if(OFF.sel !== S || S.jeton !== j) return;
+  if(error){ S.err = messageLisible(error.message); S.est = null; } else { S.est = data || null; S.err = ''; }
+  offSelRendre();
+}
+function offSelRendre(){
+  const b = document.getElementById('offBoite'), S = OFF.sel;
+  if(!b || !S) return;
+  const E = S.est, max = E ? Number(E.max) || 5 : 5, n = S.codes.length;
+  const prem = othersMap.get(S.codes[0]) || {}, adv = echapperTexte(prem.pseudo || 'ce joueur');
+  const cE = (code) => E && Array.isArray(E.cibles) ? E.cibles.find(x => String(x.code) === String(code)) : null;
+  const nomC = (code) => { const o = othersMap.get(code), e = cE(code); return echapperTexte((o && o.nom) || (e && e.nom) || code); };
+  const lignes = S.codes.map((c, i) => `<div class="off-l"><i>${i + 1}</i><span>${nomC(c)}</span><small>${cE(c) ? sgNb(cE(c).resistance) + ' pts' : ''}</small>${i === n - 1 && i > 0 ? `<button type="button" data-off="retirer" aria-label="Retirer ${nomC(c)}">×</button>` : '<u></u>'}</div>`).join('');
+  const cand = n < max ? offCandidates() : [];
+  const ajout = n >= max ? `<p class="off-note">${max} communes : c'est le maximum.</p>`
+    : cand.length ? `<div class="off-st">Ajouter une voisine</div><div class="off-cand">${cand.map(v => `<button type="button" data-off-ajouter="${echapperTexte(v.code)}">+ ${echapperTexte(v.nom)}</button>`).join('')}</div>`
+    : `<p class="off-note">Aucune autre commune de ${adv} ne touche ${n > 1 ? 'celles-ci' : 'celle-ci'}.</p>`;
+  const mises = E && Array.isArray(E.mises) ? E.mises.slice(0, Math.max(n, 2)) : [];
+  const km = E ? Number(E.base_km) || 20 : 20;
+  const blocMises = `<div class="off-st off-bleu">Tu mises autant que tu vises</div>`
+    + (mises.length ? `<div class="off-puces bleu">${mises.map(m => `<span>${echapperTexte(m.nom)}</span>`).join('')}</div>` : '')
+    + `<p class="off-note">${mises.length ? `Tes communes les plus proches (${km} km au plus). Si ${adv} vide ta jauge, il peut te les prendre.` : E ? `Tu n'as aucune commune à moins de ${km} km : il en faut autant que de cibles.` : 'Un instant…'}</p>`;
+  const e = sgEnergie(), pose = E && n >= 1 ? Number(E.pose) || n : n, cout = pose + S.n, manque = e !== null && cout > e;
+  const refus = n < 2 ? '' : (S.err || (E && E.refus) || '');
+  const choix = `<div class="sg-energie"><span class="sg-el">Première vague</span><div class="sg-vite">${[5, 10, 20].map(x => `<button type="button" data-off-n="${x}"${x === S.n ? ' class="on"' : ''}>${x}</button>`).join('')}</div>${e !== null ? `<small>Tu as <b>${e} ⚡</b></small>` : ''}</div>`;
+  const bouton = `<button type="button" class="pc-go" data-off="lancer"${n < 2 || !E || refus || manque || S.envoi ? ' disabled' : ''}>${S.envoi ? 'Un instant…' : n < 2 ? 'Ajoute au moins une voisine' : !E && !S.err ? 'Un instant…' : manque ? `Il te faut ${cout} ⚡` : `Lancer l'offensive · ${cout} ⚡`}</button>`;
+  b.innerHTML = `<div class="pc-poignee"></div><div class="pc-titre sg-nom">Ouvrir une offensive</div>
+    <p class="pc-txt sg-sous">2 à ${max} communes de <b>${adv}</b> qui se touchent, attaquées l'une après l'autre.</p>
+    ${lignes}${ajout}${blocMises}${choix}
+    <p class="off-note">Pose ${pose} ⚡ + première vague ${S.n} ⚡. ${adv} est prévenu au lancement.</p>
+    ${refus ? `<p class="sg-err">${echapperTexte(refus)}</p>` : ''}${bouton}
+    <div class="pc-sec"><span></span><button type="button" data-off="fermer">Fermer</button></div>`;
+}
+async function offClic(ev){
+  const S = OFF.sel;
+  if(ev.target === offVoileEl()){ offFermer(); return; }
+  const t = ev.target.closest('[data-off],[data-off-ajouter],[data-off-n]');
+  if(!t || t.disabled || !S) return;
+  if(t.dataset.offAjouter){ S.codes.push(t.dataset.offAjouter); S.est = null; S.err = ''; offSelRendre(); offEstimer(); return; }
+  if(t.dataset.offN){ S.n = Number(t.dataset.offN); offSelRendre(); return; }
+  if(t.dataset.off === 'retirer'){ if(S.codes.length > 1){ S.codes.pop(); S.est = null; S.err = ''; offSelRendre(); offEstimer(); } return; }
+  if(t.dataset.off === 'fermer'){ offFermer(); return; }
+  if(t.dataset.off === 'lancer'){
+    if(S.envoi) return;
+    S.envoi = true; S.err = ''; offSelRendre();
+    const { data, error } = await sb.rpc('offensive_lancer', { p_codes: S.codes, p_energie: S.n });
+    S.envoi = false;
+    if(OFF.sel !== S) return;
+    if(error){ S.err = messageLisible(error.message); offSelRendre(); return; }
+    OFF.mienne = data && data.id && !data.fini_le ? data : null;
+    offFermer();
+    notifier({ type: 'succes', titre: 'Offensive lancée', texte: `${(data && data.cibles || []).length} communes visées. Suis-la dans QG › Mon front.` });
+    majEnergie(); sgChargerMes(); offApresLecture();
+    if(data && Number(data.prises) > 0) sgApresFin();
+  }
+}
+// les actions de la carte « Ton offensive »
+document.addEventListener('click', async (ev) => {
+  const t = ev.target.closest('[data-off-vague],[data-off-dissoudre]');
+  if(!t || t.disabled || OFF.envoi) return;
+  const avant = OFF.mienne;
+  if(t.dataset.offVague){
+    OFF.envoi = true; t.disabled = true;
+    const { data, error } = await sb.rpc('offensive_vague', { p_energie: Number(t.dataset.offVague) });
+    OFF.envoi = false;
+    if(error){ notifier({ type: 'erreur', titre: 'Offensive', texte: messageLisible(error.message) }); t.disabled = false; return; }
+    const o = data || {}, pris = (Number(o.prises) || 0) > (avant ? Number(avant.prises) || 0 : 0);
+    OFF.mienne = o.id && !o.fini_le ? o : null;
+    if(o.fini_le) notifier({ type: 'succes', titre: o.resultat === 'victoire' ? 'Offensive réussie !' : 'Offensive terminée', texte: `${o.prises || 0} commune${o.prises > 1 ? 's' : ''} prise${o.prises > 1 ? 's' : ''}.` });
+    else if(pris) notifier({ type: 'succes', titre: 'Une commune de plus !', texte: `${o.prises} / ${(o.cibles || []).length} · ton énergie passe à la suivante.` });
+    else if(avant && avant.contre && !o.contre) notifier({ type: 'succes', titre: 'Contre-offensive repoussée', texte: 'Ce qui dépassait est reparti à l\'attaque.' });
+    else notifier({ type: 'info', titre: avant && avant.contre ? 'Tu le repousses' : 'Vague envoyée', texte: o.tete && Number(o.tete.attente) > 0 ? `${o.tete.attente} ⚡ attendent leur tour.` : '' });
+    majEnergie(); sgChargerMes(); offApresLecture();
+    if(pris || o.fini_le) sgApresFin();
+    return;
+  }
+  if(!confirm('Dissoudre ton offensive ? Tu gardes ce que tu as pris, l\'énergie en attente te revient.')) return;
+  OFF.envoi = true;
+  const { error } = await sb.rpc('offensive_dissoudre');
+  OFF.envoi = false;
+  if(error){ notifier({ type: 'erreur', titre: 'Offensive', texte: messageLisible(error.message) }); return; }
+  OFF.mienne = null;
+  notifier({ type: 'info', titre: 'Offensive dissoute' });
+  majEnergie(); sgChargerMes(); offApresLecture();
+});
+// la carte à plat : les numéros de mes cibles, un losange sur mes communes mises en jeu
+function offDessinerCanvas(ctx, liste){
+  const o = OFF.mienne;
+  if(!o || !offActif() || zoomRel() < 3) return;
+  const m = new Map();
+  (o.cibles || []).forEach((c, i) => { if(c.etat !== 'sautee') m.set(String(c.code), { t: c.etat === 'prise' ? '✓' : String(i + 1), fond: c.etat === 'prise' ? '#2BD48B' : c.etat === 'en_cours' ? '#F0B429' : '#0A1428', txt: c.etat === 'a_venir' ? '#F0B429' : '#0A1428' }); });
+  (o.mises || []).forEach(c => { if(c.etat === 'en_jeu' || c.etat === 'attaquee') m.set(String(c.code), { jeu: true, coul: c.etat === 'attaquee' ? '#F0606A' : '#7FD0FF' }); });
+  if(!m.size) return;
+  const vue = vueCarteUnites(24), u = 1 / (echelleCarte() * mapZoom);
+  for(const c of liste){
+    const e = m.get(String(c.code));
+    if(!e || c.x < vue[0] || c.x > vue[2] || c.y < vue[1] || c.y > vue[3]) continue;
+    ctx.save();
+    if(e.jeu){   // un losange bleu (rouge si elle est attaquée) : assez petit pour des communes voisines
+      const r = 6.5 * u;
+      r3T(c.x, c.y, r + 3 * u);
+      ctx.beginPath(); ctx.moveTo(c.x, c.y - r); ctx.lineTo(c.x + r, c.y); ctx.lineTo(c.x, c.y + r); ctx.lineTo(c.x - r, c.y); ctx.closePath();
+      ctx.fillStyle = '#0A1428'; ctx.fill(); ctx.strokeStyle = e.coul; ctx.lineWidth = 2 * u; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(c.x, c.y, 1.9 * u, 0, Math.PI * 2); ctx.fillStyle = e.coul; ctx.fill();
+    } else {   // le numéro, au centre (dans l'anneau du siège pour la commune de tête)
+      const r = 7 * u;
+      r3T(c.x, c.y, r + 3 * u);
+      ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = e.fond; ctx.fill(); ctx.strokeStyle = e.fond === '#0A1428' ? '#F0B429' : '#0A1428'; ctx.lineWidth = 1.5 * u; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `800 ${9.5 * u}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = e.txt; ctx.fillText(e.t, c.x, c.y + 0.5 * u);
+    }
+    ctx.restore();
+  }
 }
 
 // ---------- patch406 : le siège sur la fiche de la carte, la vague animée, « Comment c'est calculé » ----------

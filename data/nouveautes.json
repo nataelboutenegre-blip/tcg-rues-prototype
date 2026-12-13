@@ -10,7 +10,9 @@
    "⛰️ En relief, les bâtiments sont maintenant debout, en pixel art, et tes sièges en cours apparaissent en flèches dorées au-dessus des montagnes (en rouge : les sièges contre toi).",
    "🌊 Les fleuves et les rivières sont sur la carte : les grands fleuves de loin (Loire, Rhin, Rhône, Danube, Pô, Tage, Èbre…), les rivières en zoomant. En relief, ils suivent leurs vallées."
   ],
-  "correctifs": []
+  "correctifs": [
+   "Carte : la frontière entre les Pays-Bas et l'Allemagne est maintenant dessinée en entier (il n'y avait que des bouts de trait). Merci Arkhannou."
+  ]
  },
  {
   "date": "2026-12-12",

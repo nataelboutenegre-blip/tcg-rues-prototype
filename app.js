@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '6de17a8f2028';
+const VERSION_JEU = '55dc6dea7906';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -1398,6 +1398,40 @@ function loadOutline(){
 
 // patch331 : le fond de la saison 3 (Suisse, lacs, frontière, voisins ; patch544 : voisins.json en v2)
 let FOND_S3 = null;
+// patch600 : les fleuves (Natural Earth) : quatre rangs, du plus grand (0) au plus petit (3)
+let FLEUVES = null, FLEUVES_CH = null;
+const FLEUVES_PRES = [27, 35];   // zoom (ramené à la carte d'avant) où ils commencent à s'effacer, puis disparaissent
+async function chargerFleuves(){
+  try{ const r = await fetch('data/fleuves.json?v=1', { cache: 'force-cache' }); if(r.ok){ FLEUVES = await r.json(); FLEUVES_CH = null; if(typeof demanderDessin === 'function'){ CV.fond = null; demanderDessin(); } } }catch(e){}
+}
+function cheminsFleuves(){
+  if(!FLEUVES || !mapBounds) return null;
+  if(FLEUVES_CH) return FLEUVES_CH;
+  const ch = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+  for(const [rang, , pts] of FLEUVES){
+    // une courbe qui passe par les milieux : le tracé reste souple quand on zoome
+    const P = pts.map(([lon, lat]) => { const p = project(lat, lon); return [p.x * MAP_W, p.y * MAP_H]; });
+    const c = ch[rang]; c.moveTo(P[0][0], P[0][1]);
+    for(let i = 1; i < P.length - 1; i++){ const mx = (P[i][0] + P[i + 1][0]) / 2, my = (P[i][1] + P[i + 1][1]) / 2; c.quadraticCurveTo(P[i][0], P[i][1], mx, my); }
+    const d = P[P.length - 1]; c.lineTo(d[0], d[1]);
+  }
+  return FLEUVES_CH = ch;
+}
+function dessinerFleuves(ctx, trait){
+  const ch = cheminsFleuves(); if(!ch) return;
+  const z = zoomRel();
+  const a = z <= FLEUVES_PRES[0] ? 1 : z >= FLEUVES_PRES[1] ? 0 : 1 - (z - FLEUVES_PRES[0]) / (FLEUVES_PRES[1] - FLEUVES_PRES[0]);   // de très près, ils s'effacent
+  if(a <= 0) return;
+  const larg = [z < 2 ? 1.9 : z < 8 ? 2.6 : 3.6, z < 2 ? 1.3 : z < 8 ? 2 : 2.9, z < 2 ? 0 : z < 8 ? 1.4 : 2.2, z < 3.5 ? 0 : z < 8 ? 1 : 1.7];
+  ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = ctx.lineCap = 'round';
+  for(const passe of [0, 1]) for(let r = 3; r >= 0; r--){
+    if(!larg[r]) continue;
+    ctx.strokeStyle = passe ? (r <= 1 ? '#5DB4F0' : '#4C9FDD') : 'rgba(6,14,30,.6)';
+    ctx.lineWidth = trait(passe ? larg[r] : larg[r] + 1.8);
+    ctx.stroke(ch[r]);
+  }
+  ctx.restore();
+}
 async function chargerFondSuisse(){
   try {
     // patch576 : tous les fichiers du fond partent en même temps (avant : un pays après l'autre, quatre allers-retours)
@@ -1455,6 +1489,7 @@ async function chargerContourFrance(){
   const res = await fetch('data/france-outline.json');
   FRANCE_OUTLINE = await res.json();
   if(SUISSE) await chargerFondSuisse();   // patch331
+  chargerFleuves();   // patch600
   computeMapBounds();
   renderFranceOutline();
   if(MODE_CANVAS){
@@ -3304,6 +3339,8 @@ function dessinerTerritoiresCanvas(ctx, trait, k){
     ctx.fillStyle = '#0D2240'; ctx.fill(s3.lacs);
     ctx.strokeStyle = 'rgba(169,188,212,0.25)'; ctx.lineWidth = trait(0.8); ctx.stroke(s3.lacs);
   }
+  dessinerFleuves(ctx, trait);   // patch600
+  if(s3){ ctx.fillStyle = '#0D2240'; ctx.fill(s3.lacs); }   // les lacs par-dessus : le fleuve y entre et en sort
   dessinerFrontieres(ctx, trait, mode === 'contours');
   if(s3){   // patch331 : la frontière suisse, comme une limite de région, plus épaisse
     ctx.strokeStyle = 'rgba(7,17,31,0.6)'; ctx.lineWidth = trait(4.6); ctx.stroke(s3.frontiere);   // patch461 : plus fine (6,6 → 4,6)

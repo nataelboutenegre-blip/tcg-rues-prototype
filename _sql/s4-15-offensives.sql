@@ -301,7 +301,7 @@ begin
   if o.id is null then return; end if;
   if s.attaquant = o.attaquant then
     select c.nom into v_nom from front_sieges f join communes c on c.code = f.commune_code where f.offensive_id = o.id and f.attaquant = o.defenseur and f.fini_le is null;
-    if v_nom is not null and coalesce(current_setting('terrafront.offensive_vague', true), '') <> '1' then
+    if v_nom is not null then
       raise exception 'Ton adversaire pousse sur % : repousse-le d''abord, depuis ton offensive', v_nom; end if;
   else
     select c.nom into v_nom from front_sieges f join communes c on c.code = f.commune_code where f.offensive_id = o.id and f.attaquant = o.attaquant and f.fini_le is null and f.degats > 0;
@@ -395,7 +395,7 @@ language plpgsql security definer set search_path to 'public' as $f$
 declare v_uid uuid := auth.uid(); o front_offensives; t front_sieges; k front_sieges;
 begin
   if v_uid is null then raise exception 'Non connecté'; end if;
-  select * into o from front_offensives where attaquant = v_uid and fini_le is null for update;
+  select * into o from front_offensives where attaquant = v_uid and fini_le is null;   -- pas de verrou ici : les sièges d'abord, l'offensive ensuite
   if o.id is null then raise exception 'Tu n''as pas d''offensive en cours'; end if;
   select * into t from front_sieges where offensive_id = o.id and attaquant = v_uid and fini_le is null;
   select * into k from front_sieges where offensive_id = o.id and attaquant = o.defenseur and fini_le is null;
@@ -416,7 +416,10 @@ language plpgsql security definer set search_path to 'public' as $f$
 declare v_uid uuid := auth.uid(); o front_offensives;
 begin
   if v_uid is null then raise exception 'Non connecté'; end if;
-  select * into o from front_offensives where attaquant = v_uid and fini_le is null for update;
+  select * into o from front_offensives where attaquant = v_uid and fini_le is null;
+  if o.id is null then raise exception 'Tu n''as pas d''offensive en cours'; end if;
+  perform 1 from front_sieges where offensive_id = o.id and fini_le is null order by id for update;   -- les sièges d'abord, l'offensive ensuite
+  select * into o from front_offensives where id = o.id and fini_le is null for update;
   if o.id is null then raise exception 'Tu n''as pas d''offensive en cours'; end if;
   if exists (select 1 from front_sieges where offensive_id = o.id and attaquant = o.defenseur and fini_le is null) then
     raise exception '% pousse sur ta commune : repousse sa contre-offensive avant de te retirer', coalesce((select pseudo from joueurs where id = o.defenseur), 'Le défenseur'); end if;

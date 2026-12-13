@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '88ae11850c6e';
+const VERSION_JEU = 'abc1272a07a2';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -1401,7 +1401,7 @@ let FOND_S3 = null;
 async function chargerFondSuisse(){
   try {
     // patch576 : tous les fichiers du fond partent en même temps (avant : un pays après l'autre, quatre allers-retours)
-    const lire = (f) => fetch('data/' + f + (['voisins.json', 'espagne-terre.json', 'espagne-frontiere.json', 's4-terre.json', 's4-frontiere.json', 'voisins-s4.json'].includes(f) ? '?v=2' : '?v=1'), { cache: 'force-cache' })   /* patch547 */.then(r => { if(!r.ok) throw new Error(f); return r.json(); });
+    const lire = (f) => fetch('data/' + f + (f === 'voisins-s4.json' ? '?v=3' : ['voisins.json', 'espagne-terre.json', 'espagne-frontiere.json', 's4-terre.json', 's4-frontiere.json', 'voisins-s4.json'].includes(f) ? '?v=2' : '?v=1'), { cache: 'force-cache' })   /* patch547 */.then(r => { if(!r.ok) throw new Error(f); return r.json(); });
     const lot = (voulu, fichiers) => voulu ? Promise.all(fichiers.map(lire)).catch(() => null) : Promise.resolve(null);
     const [base, be, lu, es, s4] = await Promise.all([
       Promise.all(['suisse-terre.json', 'suisse-frontiere.json', 'lacs-suisse.json', 'voisins.json'].map(lire)),

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '6fd6a194dff9';
+const VERSION_JEU = '88ae11850c6e';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -62,7 +62,7 @@ const ESPAGNE = ESPAGNE_OUVERTE || (() => {
   } catch(e){ return /[?&]espagne=test\b/.test(location.search); }
 })();
 // patch576 : saison 4 — Italie, Allemagne, Pays-Bas, Portugal : SAISON4_OUVERTE le jour de l'ouverture, ?saison4=test pour essayer.
-const SAISON4_OUVERTE = false;
+const SAISON4_OUVERTE = true;   // 13/12/2026 : la saison 4 (patch595)
 const SAISON4 = SAISON4_OUVERTE || (() => {
   try {
     if(/[?&]saison4=test\b/.test(location.search)) sessionStorage.setItem('tf-saison4-test', '1');
@@ -70,7 +70,7 @@ const SAISON4 = SAISON4_OUVERTE || (() => {
   } catch(e){ return /[?&]saison4=test\b/.test(location.search); }
 })();
 // patch586 : la Vue relief (carte inclinée). RELIEF_OUVERT le jour de l'ouverture, ?relief=test pour essayer.
-const RELIEF_OUVERT = false;
+const RELIEF_OUVERT = true;   // 13/12/2026 : la vue relief, au bouton (patch595)
 const RELIEF = RELIEF_OUVERT || (() => {
   try {
     if(/[?&]relief=test\b/.test(location.search)) sessionStorage.setItem('tf-relief-test', '1');
@@ -4414,7 +4414,11 @@ async function reliefBasculer(oui){
   if(oui == null) oui = !(window.R3 && R3.actif);
   if(b) b.classList.add('charge');
   try{
-    if(oui){ await reliefCharger(); fermerPanneau(); if(RG.actif) rgBasculer(false); await R3.activer(true); }
+    if(oui){
+      try{ localStorage.setItem('tf-relief-vu', '1'); }catch(e){}   // patch595 : la pastille s'en va une fois le relief ouvert
+      if(b){ b.classList.remove('neuf'); b.querySelector('.map-relief-pastille')?.remove(); b.removeAttribute('aria-label'); }
+      await reliefCharger(); fermerPanneau(); if(RG.actif) rgBasculer(false); await R3.activer(true);
+    }
     else if(window.R3) R3.activer(false);
   }catch(e){
     console.warn('relief', e);
@@ -4432,6 +4436,8 @@ function reliefBouton(){
   const b = document.createElement('button');
   b.type = 'button'; b.id = 'mapReliefBtn'; b.className = 'map-relief-btn'; b.setAttribute('aria-pressed', 'false');
   b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5L9 7.5l4 7 2.5-3.5 6 8.5z"/></svg>Relief';
+  let vu = false; try{ vu = localStorage.getItem('tf-relief-vu') === '1'; }catch(e){}
+  if(!vu){ b.classList.add('neuf'); b.insertAdjacentHTML('beforeend', '<span class="map-relief-pastille" aria-hidden="true"></span>'); b.setAttribute('aria-label', 'Relief : nouveau'); }   // patch595
   muet(b); b.addEventListener('click', (e) => { e.stopPropagation(); reliefBasculer(); });
   wrap.appendChild(b);
   const n = document.createElement('button');
@@ -34141,7 +34147,7 @@ function sgRepartition(n){
   const maintenant = Math.min(utile, Math.max(0, passe - att));
   const total = Math.min(att + n, besoin);
   const minutes = rythme ? Math.max(0, (envoyes + total * pts - plafond) / rythme * 60) : 0;
-  return { maintenant, attend: utile - maintenant, trop, att, besoin, finit: att + n >= besoin, minutes };
+  return { maintenant, attend: utile - maintenant, trop, att, besoin, finit: att + n >= besoin, minutes, aa: sgAvecAssaut(s) };   // patch597
 }
 // patch497 : le plafond du siège monte avec le temps ; le serveur l'a donné au moment de la lecture
 function sgRythmeMin(){   // points par minute, ou null si la jauge n'a pas de rythme (éclair sans durée minimale)
@@ -34158,6 +34164,7 @@ function sgPlafondMaintenant(){
 }
 // patch497 : le minuteur sous la jauge
 const SG_ASSAUT_MIN = 30;   // patch567 : siege_n('assaut_min') côté serveur (s3-70)
+const sgAvecAssaut = (s) => !!(s && s.long && s.defendu);   // patch597 : sinon elle tombe dès que la jauge est pleine
 function sgMinuteurInfo(){
   const a = SG.ap; if(!a) return null;
   const s = a.siege && !a.siege.resultat ? a.siege : null; if(!s) return null;
@@ -34178,7 +34185,8 @@ function sgMinuteurInfo(){
   const nuit = suffit && sgNuit() && SG_NUIT_MODE !== 'moitie';   // patch510, patch525
   const plein = nuit ? Math.max(Date.now() + min * 60000, Date.now() + sgFinNuitMs()) : Date.now() + min * 60000;
   // patch567 : jauge pleine, puis 30 min d'assaut final avant la chute
-  return { fin: suffit ? plein + SG_ASSAUT_MIN * 60000 : plein, suffit, manque: besoin - att, nuit };
+  const aa = sgAvecAssaut(s);   // patch597
+  return { fin: suffit ? plein + (aa ? SG_ASSAUT_MIN * 60000 : 0) : plein, suffit, manque: besoin - att, nuit, aa };
 }
 function sgFinNuitMs(){   // patch510 : temps avant 7 h, heure de Paris
   try {
@@ -34193,6 +34201,8 @@ function sgMinuteurTexte(i){
     ? `🚨 Assaut final : elle tombe à <b>${sgHeure(new Date(i.fin).toISOString())}</b> (dans <b class="sg-chrono">${sgChrono(ms)}</b>), si personne ne repousse ta jauge.`
     : '🚨 Assaut final : elle tombe au prochain passage (toutes les 5 min), si personne ne repousse ta jauge.';
   const t = ms <= 0 ? 'au prochain passage (toutes les 5 min)' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>';
+  if(i.suffit && i.nuit && !i.aa) return `🌙 Elle peut tomber vers 7 h (${ms <= 0 ? 'au prochain passage' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>'}) : jauge pleine à 7 h, si personne ne renforce.`;   // patch597
+  if(i.suffit && !i.aa) return `⏱️ Elle peut tomber ${t} : elle tombe dès que ta jauge est pleine, si personne ne renforce.`;   // patch597
   if(i.suffit && i.nuit) return `🌙 Elle peut tomber vers 7 h 30 (${ms <= 0 ? 'au prochain passage' : 'dans <b class="sg-chrono">' + sgChrono(ms) + '</b>'}) : jauge pleine à 7 h, puis 30 min d'assaut final, si personne ne renforce.`;   // patch510, patch567
   return i.suffit ? `⏱️ Elle peut tomber ${t} : ta jauge se remplit, puis l'assaut final dure 30 min, si personne ne renforce.`
     : `⏱️ Ton énergie en attente aura fini de partir ${t}. Il manquera ensuite ≈ <b>${i.manque} ⚡</b>.`;
@@ -34204,12 +34214,12 @@ function sgChrono(ms){
 function sgMinuteurHtml(){
   const i = sgMinuteurInfo(); if(!i) return '';
   if(i.fin == null) return `<p class="sg-minuteur">${i.texte}</p>`;
-  return `<p class="sg-minuteur${i.assaut ? ' alerte' : ''}" data-sg-fin="${Math.round(i.fin)}" data-sg-suffit="${i.suffit ? 1 : 0}" data-sg-nuit="${i.nuit ? 1 : 0}" data-sg-assaut="${i.assaut ? 1 : 0}" data-sg-manque="${i.manque}">${sgMinuteurTexte(i)}</p>`;
+  return `<p class="sg-minuteur${i.assaut ? ' alerte' : ''}" data-sg-fin="${Math.round(i.fin)}" data-sg-suffit="${i.suffit ? 1 : 0}" data-sg-nuit="${i.nuit ? 1 : 0}" data-sg-assaut="${i.assaut ? 1 : 0}" data-sg-aa="${i.aa ? 1 : 0}" data-sg-manque="${i.manque}">${sgMinuteurTexte(i)}</p>`;
 }
 function sgTic(){
   const el = document.querySelector('#sgBoite [data-sg-fin]');
   if(!el){ clearInterval(SG.tic); SG.tic = 0; return; }
-  const i = { fin: Number(el.dataset.sgFin), suffit: el.dataset.sgSuffit === '1', nuit: el.dataset.sgNuit === '1', assaut: el.dataset.sgAssaut === '1', manque: Number(el.dataset.sgManque) || 0 };
+  const i = { fin: Number(el.dataset.sgFin), suffit: el.dataset.sgSuffit === '1', nuit: el.dataset.sgNuit === '1', assaut: el.dataset.sgAssaut === '1', manque: Number(el.dataset.sgManque) || 0, aa: el.dataset.sgAa === '1' };   // patch597
   el.innerHTML = sgMinuteurTexte(i);
   if(Date.now() > i.fin + 60000 && !SG.relu){ SG.relu = true; sgCharger(false).then(() => { SG.relu = false; }); }   // une minute après : on relit
 }
@@ -34217,7 +34227,7 @@ function sgRepartitionHtml(n){
   const r = sgRepartition(n); if(!r) return '';
   if(r.att > 0 && r.besoin <= r.att) return `<p class="sg-repart ok">Tes <b>${r.att} ⚡</b> en attente suffisent pour finir : pas besoin d'en renvoyer. Ce qui sera de trop te reviendra à la fin.</p>`;
   if(!r.attend && !r.trop) return '';
-  const quand = r.minutes >= 1 ? (r.finit ? (sgNuit() && SG_NUIT_MODE !== 'moitie' ? 'elle pourra tomber à 7 h au plus tôt' : `elle peut tomber dans ≈ <b>${sgDuree(r.minutes + SG_ASSAUT_MIN)}</b> si personne ne renforce, assaut final compris`) : `≈ <b>${sgDuree(r.minutes)}</b> pour qu'elles partent toutes`) : '';
+  const quand = r.minutes >= 1 ? (r.finit ? (sgNuit() && SG_NUIT_MODE !== 'moitie' ? 'elle pourra tomber à 7 h au plus tôt' : (r.aa ? `elle peut tomber dans ≈ <b>${sgDuree(r.minutes + SG_ASSAUT_MIN)}</b> si personne ne renforce, assaut final compris` : `elle peut tomber dans ≈ <b>${sgDuree(r.minutes)}</b> si personne ne renforce`)) : `≈ <b>${sgDuree(r.minutes)}</b> pour qu'elles partent toutes`) : '';
   const debut = r.maintenant ? `<b>${r.maintenant}</b> part${r.maintenant > 1 ? 'ent' : ''} tout de suite` : 'aucune ne part tout de suite';
   return `<p class="sg-repart">⏳ Sur ces ${n} ⚡ : ${debut}${r.attend ? `, <b>${r.attend}</b> attendront leur tour et partiront toutes seules` : ''}${quand ? ` (${quand})` : ''}.`
     + `${r.trop ? ` <b>${r.trop}</b> de trop${r.att ? ' avec ce qui attend déjà' : ''} : elles te reviendront à la fin du siège.` : ''}</p>`;

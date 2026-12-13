@@ -1,10 +1,22 @@
 [
  {
+  "date": "2026-12-13",
+  "nouveautes": [
+   "🌍 La saison 4 est ouverte ! Quatre nouveaux pays : l'Italie, l'Allemagne, les Pays-Bas et le Portugal (avec les Açores et Madère), plus Saint-Marin, le Vatican (légendaire), le Liechtenstein et Malte. Plus de 19 000 communes à prendre.",
+   "👑 Les capitales (Paris, Madrid, Rome, Berlin, Lisbonne, Amsterdam, Bruxelles, Berne, Luxembourg) rapportent 2 000 points au classement des clans. Paris compte pour le clan qui tient au moins 11 arrondissements.",
+   "⛰️ La carte en relief : touche « Relief » sur la carte pour la pencher et voir les montagnes. Et le relief compte : attaquer en montée coûte plus d'énergie (+10 % par 250 m, jusqu'à +60 %), en descente moins (−5 % par 250 m) ; la zone d'une forteresse va plus loin vers le bas, moins loin vers le haut (idée de H34VEN).",
+   "⚔️ Les troupes : la population de tes communes à 20 km de ta cible renforce ton siège (jusqu'à +30 %). ⚓ Le Port : un par joueur, sur une commune du littoral ; tes troupes autour du Port comptent contre les côtes à portée (150 km, puis 200 et 300 km).",
+   "🎟️ Le pass « Sommets d'hiver » : deux récompenses par niveau, une pour tous et une pour le pass (3,50 €), avec la Collection Cimes dès l'achat. Fin de la saison le dimanche 10 janvier à 10 h."
+  ],
+  "correctifs": []
+ },
+ {
   "date": "2026-12-12",
   "nouveautes": [],
   "correctifs": [
    "Banque : au-delà de 60 lingots, l'intérêt de la nuit était mal affiché (il baissait, puis « Moins de 10 lingots »). Les intérêts versés étaient justes : 10 % jusqu'à la capacité de ta banque. Merci D.C.A.",
-   "Carte : les morceaux détachés d'une commune (enclaves, comme Malancourt-la-Montagne pour Amnéville, ou en Espagne) se sélectionnent maintenant. Merci ASMFCB."
+   "Carte : les morceaux détachés d'une commune (enclaves, comme Malancourt-la-Montagne pour Amnéville, ou en Espagne) se sélectionnent maintenant. Merci ASMFCB.",
+   "Siège : le minuteur ajoutait toujours 30 min d'assaut final. L'assaut final n'a lieu que si le propriétaire a renforcé pendant un siège long ; sinon la commune tombe dès que ta jauge est pleine (5 min au plus tôt pour une commune « commune »). Merci Arkhannou."
   ]
  },
  {

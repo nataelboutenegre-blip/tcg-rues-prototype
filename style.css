@@ -11917,3 +11917,11 @@ body[data-dos^="podium-s3-"] .face-back:not(.bq-dos-apercu .face-back) .dos-embl
 .rs3-c{ display: grid; justify-items: center; gap: 6px; }
 .rs3-c .bq-dos-apercu, .rs3-c .sk-vig{ margin: 0; }
 .rs3-c small{ font-size: .74rem; font-weight: 700; color: var(--brume); }
+
+/* ---------- patch595 : la pastille rouge du bouton Relief (jusqu'à la première ouverture) ---------- */
+.map-relief-btn.neuf{ overflow:visible; }
+.map-relief-pastille{ position:absolute; top:-4px; right:-4px; width:11px; height:11px; border-radius:50%; background:#E5484D;
+  box-shadow:0 0 0 2px #0B1830; pointer-events:none; }
+.map-relief-pastille::after{ content:''; position:absolute; inset:0; border-radius:50%; background:#E5484D; animation:reliefPastille 1.8s ease-out infinite; }
+@keyframes reliefPastille{ 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(2.4); opacity:0; } }
+@media (prefers-reduced-motion: reduce){ .map-relief-pastille::after{ animation:none; display:none; } }

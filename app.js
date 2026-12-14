@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'ca60309b2f48';
+const VERSION_JEU = '85562e3cb548';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -15513,12 +15513,33 @@ let objectifsTout = false;
 let quetesTout = [];
 let quetesRelance = null;   // patch535 : { terra: bool, front: bool } — une quête à changer par jour et par mode
 const QUETES_FIXES = ['f_cdj', 'f_conquete', 't_bonus', 'f_bonus'];
+// patch608 : une quête Terra finie (que des TP, sans plafond) se réclame toute seule ; celles du Front (énergie plafonnée) restent à la main
+var QAUTO = { vol: false, vus: new Set() };
+function quetesAuto(){
+  if(QAUTO.vol) return false;
+  const l = (quetesTout || []).filter(q => q.mode === 'terra' && q.reclamable && !q.reclame && !(Number(q.energie) > 0) && q.id !== 'f_bonus'
+                                     && !QAUTO.vus.has(q.id + '|' + q.categorie + '|' + (q.categorie === 'jour' ? new Date().toDateString() : '')));
+  if(!l.length) return false;
+  QAUTO.vol = true;
+  (async () => {
+    let tp = 0; const noms = [];
+    for(const q of l){
+      QAUTO.vus.add(q.id + '|' + q.categorie + '|' + (q.categorie === 'jour' ? new Date().toDateString() : ''));
+      try{ const { data, error } = await sb.rpc('reclamer_quete', { p_id: q.id }); if(!error){ tp += Number(data && data[0] && data[0].points) || 0; noms.push(q.titre); } }catch(e){}
+    }
+    QAUTO.vol = false;
+    if(noms.length) notifier({ type: 'succes', titre: noms.length > 1 ? `${noms.length} quêtes Terra accomplies` : 'Quête Terra accomplie', texte: (tp ? `+${tp.toLocaleString('fr-FR')} TP reçus. ` : '') + (noms.length > 1 ? '' : noms[0]) });
+    await loadQuetes();
+  })();
+  return true;
+}
 async function loadQuetes(){
   sb.rpc('quetes_relance_etat').then(({ data, error }) => { quetesRelance = error ? null : data; if(!error) renderObjectifs(); });
   const { data, error } = await sb.rpc('quetes');
   const bloc = document.getElementById('objectifs');
   if(error){ if(bloc) bloc.hidden = true; return; }
   quetesTout = (data || []).map(q => nomsS3() && q.detail ? { ...q, detail: String(q.detail).replace('Dans le QG', 'Dans l’Arcade').replace('dans le QG', 'dans l’Arcade') } : q);   // patch455
+  if(quetesAuto()) return;   // patch608 : les quêtes Terra finies se réclament seules, la liste est relue ensuite
   renderObjectifs();
   if(passEtat) chargerPass();   // patch502 : une quête finie fait avancer le pass
   invCharger();   // patch350
@@ -32652,6 +32673,7 @@ const ROUE_STYLE = {
   gros:    { c1: '#FF7A7E', c2: '#B92D33', puce: '#E5484D', ic: 'e', fort: true },
   coffre:  { c1: '#C29BFF', c2: '#6E3BD6', puce: '#9A6BF0', ic: 'l', fort: true },
   terra:   { c1: '#4BE09A', c2: '#178553', puce: '#2FBF78', ic: 't', muet: true, fort: true },
+  paquet:  { c1: '#3B5C9C', c2: '#0F1F42', puce: '#F0B429', ic: 'f', muet: true, fort: true },   // patch608 : le paquet du Front
   jackpot: { c1: '#FF6FA0', c2: '#C2124F', puce: '#E8306F', ic: 's', muet: true, fort: true },
   tp:       { c1: '#62E3F0', c2: '#147C8C', puce: '#2FB9CC', ic: 'tp' },                           // patch351
   cagnotte: { c1: '#FFF0A8', c2: '#B78A10', puce: '#E6BE2E', ic: 'tp', fort: true },
@@ -32690,7 +32712,7 @@ function roueCases(){
 function roueStyle(k){
   const e = Number(k.energie) > 0, l = Number(k.lingots) > 0;
   return ROUE_STYLE[k.id] || { c1: '#8A9BB4', c2: '#3D4B60', puce: '#8A9BB4',
-    ic: e && l ? 'el' : e ? 'e' : l ? 'l' : Number(k.terra) > 0 ? 't' : Number(k.tp) > 0 ? 'tp' : Number(k.relance) ? 'r' : 's' };   // patch351
+    ic: e && l ? 'el' : e ? 'e' : l ? 'l' : Number(k.paquet) > 0 ? 'f' : Number(k.terra) > 0 ? 't' : Number(k.tp) > 0 ? 'tp' : Number(k.relance) ? 'r' : 's' };   // patch351, patch608
 }
 function roueAngles(){
   const L = roueCases(), tot = L.reduce((s, k) => s + Number(k.poids), 0) || 1;
@@ -32706,6 +32728,7 @@ function roueIcone(ic, s){
   if(ic === 'el') return eclair(-9 * s, 0, s * .85) + lingot(9 * s, 1, s * .85);
   if(ic === 'tp') return `<g transform="scale(${s})"><circle r="10" fill="#E9FBFF" stroke="#0d5560" stroke-width="1.5"/><circle r="7.4" fill="none" stroke="#2FB9CC" stroke-width="1"/><text y="0.5" font-size="8.6" font-weight="900" text-anchor="middle" dominant-baseline="middle" fill="#0d5560">TP</text></g>`;   // patch351
   if(ic === 'r') return `<g transform="scale(${s})"><path d="M7.5 -3.2 A8 8 0 1 0 8.2 3" fill="none" stroke="#2F3A4C" stroke-width="2.6" stroke-linecap="round"/><path d="M9.8 -8.6 L8.4 -1.6 L1.8 -4.4 Z" fill="#2F3A4C"/></g>`;
+  if(ic === 'f') return `<g transform="scale(${s})"><rect x="-6.5" y="-9" width="13" height="18" rx="2.5" fill="#FFF6DC" stroke="#7a4f0e" stroke-width="1.4"/><rect x="-4" y="-6.5" width="8" height="7" rx="1" fill="#F0B429"/><path d="M-3.6 3.2 H3.6 M0 3.2 V7" stroke="#7a4f0e" stroke-width="1.5" stroke-linecap="round"/></g>`;   // patch608
   if(ic === 't') return `<g transform="scale(${s})"><rect x="-6.5" y="-9" width="13" height="18" rx="2.5" fill="#E9FFF3" stroke="#0e5c37" stroke-width="1.4"/><rect x="-4" y="-6.5" width="8" height="7" rx="1" fill="#3DD68C"/></g>`;
   return `<g transform="scale(${s})"><path d="M0 -10 L2.9 -3.2 10 -3.1 4.3 1.4 6.3 8.4 0 4.3 -6.3 8.4 -4.3 1.4 -10 -3.1 -2.9 -3.2Z" fill="#FFE27A" stroke="#7a4f0e" stroke-width="1.2"/></g>`;
 }
@@ -32715,9 +32738,9 @@ function roueTexteCase(k){
   return e && l ? `+${e} · +${l}` : e ? `+${e}` : l ? `+${l}` : tp ? `+${tp}` : '';   // patch351
 }
 function roueGainsTexte(k){
-  const e = Number(k.energie) || 0, l = Number(k.lingots) || 0, t = Number(k.terra) || 0, tp = Number(k.tp) || 0;
+  const e = Number(k.energie) || 0, l = Number(k.lingots) || 0, t = Number(k.terra) || 0, tp = Number(k.tp) || 0, pf = Number(k.paquet) || 0;   // patch608
   if(Number(k.relance)) return Number(k.relance) > 1 ? `Tour rendu + ${Number(k.relance) - 1} offert${Number(k.relance) > 2 ? 's' : ''}` : 'Tour rendu';   // patch351, patch385, patch588
-  return [e ? `+${e}<span class="rdf-e">${ICONE_ENERGIE}</span>` : '', l ? `+${l} lingot${l > 1 ? 's' : ''}` : '', t ? `${t} paquet${t > 1 ? 's' : ''} Terra` : '',
+  return [e ? `+${e}<span class="rdf-e">${ICONE_ENERGIE}</span>` : '', l ? `+${l} lingot${l > 1 ? 's' : ''}` : '', t ? `${t} paquet${t > 1 ? 's' : ''} Terra` : '', pf ? `${pf} paquet${pf > 1 ? 's' : ''} Front` : '',
           tp ? `+${tp} TP` : '']
     .filter(Boolean).join(' ');
 }
@@ -32951,6 +32974,8 @@ function roueGainMontrer(d){
   if(rep){ if(l) parts.push(`+${l}${ICONE_LINGOT}`); parts.push(`+${rep} TP`); }
   else if(lp) parts.push(`+${lp}${ICONE_LINGOT}`);
   if(t) parts.push(`+${t} paquet${t > 1 ? 's' : ''} Terra`);
+  const pf = Number(d.paquet) || 0;   // patch608
+  if(pf) parts.push(`+${pf} paquet${pf > 1 ? 's' : ''} Front`);
   let note;
   if(rep) note = l ? `Réserve de lingots pleine : ${chg} lingot${chg > 1 ? 's' : ''} changé${chg > 1 ? 's' : ''} en ${rep} TP`
                    : `Ta réserve de lingots est pleine : ${chg > 1 ? `tes ${chg} lingots deviennent` : 'ton lingot devient'} ${rep} TP`;
@@ -32961,12 +32986,13 @@ function roueGainMontrer(d){
   else if(lp) note = `Tes lingots : ${d.lingots_total}`;
   else if(offert) note = nOff > 1 ? `Ce tour ne t’a rien coûté, et ${nOff - 1 > 1 ? nOff - 1 + ' tours offerts s’ajoutent' : 'un tour offert s’ajoute'} à ta réserve${Number(d.offerts) > 0 ? ` (${d.offerts} en réserve)` : ''}` /* patch588, patch594 */   /* patch389 */ : 'Ton tour est rendu : il ne compte pas dans la journée';   // patch351, patch385
   else if(tp) note = d.solde != null ? `Tes TerraPoints : ${Number(d.solde).toLocaleString('fr-FR')}` : 'Ajoutés à tes TerraPoints';
+  else if(pf) note = '5 cartes à tirer dans Tirage';   // patch608
   else note = 'À ouvrir dans Terra';
   const g = document.getElementById('rdfGain'), el = document.getElementById('roueFront');
   if(!g || !el) return;
-  g.className = 'rdf-gain' + (parts.length > 1 || t ? ' long' : '');
+  g.className = 'rdf-gain' + (parts.length > 1 || t || pf ? ' long' : '');
   g.style.setProperty('--rdf-c', seg ? roueStyle(k).puce : '#F0B429');
-  g.innerHTML = `<div class="k">${echapperTexte(k.nom || '')} !</div><div class="v">${parts.join(' ')}</div><div class="n">${note}</div>${t ? '<button type="button" class="rdf-gain-go" data-rdf="terra">Aller dans Terra</button>' : ''}`;
+  g.innerHTML = `<div class="k">${echapperTexte(k.nom || '')} !</div><div class="v">${parts.join(' ')}</div><div class="n">${note}</div>${t ? '<button type="button" class="rdf-gain-go" data-rdf="terra">Aller dans Terra</button>' : pf ? '<button type="button" class="rdf-gain-go" data-rdf="paquet">Ouvrir le paquet</button>' : ''}`;
   g.hidden = false;
   if(seg){
     el.classList.add('gagne');
@@ -33022,6 +33048,7 @@ document.getElementById('roueFront')?.addEventListener('click', (e) => {
     return;
   }
   if(e.target.closest('[data-rdf="terra"]')){ roueGainCacher(); ncAller('terra', 'tirage'); return; }
+  if(e.target.closest('[data-rdf="paquet"]')){ roueGainCacher(); ncAller('front', 'tirage'); setTimeout(() => { if(typeof verifierTiragesEnAttente === 'function') verifierTiragesEnAttente(); }, 400); return; }   // patch608
   if(e.target.closest('#rdfGain')) roueGainCacher();
 });
 setInterval(siVisible(() => { if(roueActive()) renderRoueInfos(); }), 1000);
@@ -37873,16 +37900,16 @@ function cofHtml(){
   else if(C.retrait_des) retrait = `<p class="s3c-p">Tu pourras retirer ${C.anciennete_h} h après ton arrivée dans le clan : dans <b>${formatDuree(new Date(C.retrait_des).getTime() - Date.now())}</b>.</p>`;
   else retrait = `<div class="s3c-dons"><span>Retirer</span>${[5, 10, 15].map(n => bt('r', n, '−' + n, n > peutRetirer)).join('')}</div>
       <p class="clan-note">${resteJour ? `Encore ${resteJour} ${ICONE_LINGOT} à retirer aujourd’hui.` : 'Tu as retiré ton maximum aujourd’hui.'}${placePerso < resteJour ? ` Ta réserve est presque pleine : ${placePerso} de place.` : ''}</p>`;
-  const sens = { depot: 'a déposé', retrait: 'a retiré', blocage: 'a bloqué les retraits', deblocage: 'a rouvert les retraits' };
+  const sens = { depot: 'a déposé', retrait: 'a retiré', blocage: 'a bloqué les retraits', deblocage: 'a rouvert les retraits', interets: 'de la nuit' };   // patch608
   const J = C.journal || [];
-  const journal = J.length ? `<details class="cof-journal"><summary>Journal du coffre · ${J.length}</summary><ul>${J.map(x => `<li><b>${x.moi ? 'Toi' : echapperHtml(x.pseudo || '?')}</b> ${sens[x.sens] || x.sens}${x.lingots ? ` <b>${x.lingots}</b> ${ICONE_LINGOT}` : ''}<small>${new Date(x.le).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></li>`).join('')}</ul></details>` : '';
+  const journal = J.length ? `<details class="cof-journal"><summary>Journal du coffre · ${J.length}</summary><ul>${J.map(x => `<li><b>${x.sens === 'interets' ? '🌙 Intérêts' : x.moi ? 'Toi' : echapperHtml(x.pseudo || '?')}</b> ${sens[x.sens] || x.sens}${x.lingots ? ` <b>${x.lingots}</b> ${ICONE_LINGOT}` : ''}<small>${new Date(x.le).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></li>`).join('')}</ul></details>` : '';
   return `<div class="s3-carte cof"><h3><span class="cob-ic">🏦</span>Coffre du clan <small>${C.retrait_jour} ${ICONE_LINGOT} par jour et par membre</small></h3>
     <div class="s3c-caisse"><div class="s3c-barre"><i style="width:${pct}%"></i></div><b>${C.contenu} / ${C.max}</b>${ICONE_LINGOT}</div>
     <div class="s3c-dons"><span>Déposer</span>${deposer}<small>tu as ${C.mes_lingots}</small></div>
     ${retrait}
     ${C.chef ? `<button type="button" class="cof-chef" data-cof="bloquer">${C.bloque ? 'Rouvrir les retraits' : 'Bloquer les retraits'}</button>` : ''}
     ${journal}
-    <p class="clan-note">Tout le clan voit qui dépose et qui retire. Ce que tu déposes reste au clan si tu pars. Le coffre repart à zéro avec la saison.</p></div>`;
+    <p class="clan-note">${Number(C.interet) > 0 ? `🌙 Chaque nuit, le coffre rapporte <b>${Math.round(Number(C.interet) * 100)} %</b> de ce qu’il contient (arrondi en dessous), jusqu’à ${C.max} ${ICONE_LINGOT}. ` : ''}Tout le clan voit qui dépose et qui retire. Ce que tu déposes reste au clan si tu pars. Le coffre repart à zéro avec la saison.</p></div>`;   // patch608
 }
 (function(){
   const avant = s3ClanHtml;

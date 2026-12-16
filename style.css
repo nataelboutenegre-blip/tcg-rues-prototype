@@ -11978,3 +11978,14 @@ body[data-dos^="podium-s3-"] .face-back:not(.bq-dos-apercu .face-back) .dos-embl
 .off-note{ font-size:.76rem; color:var(--brume); margin:7px 0 0; line-height:1.35; }
 .off-boite .sg-energie{ margin:12px 0 0; }
 .off-boite .pc-go{ margin-top:12px; }
+
+/* ---------- patch609 : les paquets du soir ---------- */
+.ps{ display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid rgba(240,180,41,.55);
+  background:linear-gradient(135deg, rgba(41,56,110,.95), rgba(14,24,52,.95)); box-shadow:0 8px 24px rgba(0,0,0,.35); text-align:left; }
+.ps[hidden]{ display:none; }
+.ps-lune{ flex:none; width:42px; height:42px; border-radius:50%; background:rgba(240,180,41,.16); display:flex; align-items:center; justify-content:center; font-size:22px; }
+.ps-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ps-t b{ font:800 1.15rem/1.05 var(--titre); letter-spacing:.03em; text-transform:uppercase; color:#FFD98A; }
+.ps-t span{ font-size:.8rem; color:#C9D6EA; }
+.ps-go{ flex:none; min-height:44px; max-width:44%; border:0; border-radius:12px; background:#F0B429; color:#0A1428; font:800 .95rem/1.1 var(--titre); letter-spacing:.02em; padding:6px 12px; cursor:pointer; }
+.ps-go:disabled{ opacity:.6; }

@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '85562e3cb548';
+const VERSION_JEU = 'deffee4f5de6';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -32680,7 +32680,41 @@ const ROUE_STYLE = {
   relance:  { c1: '#EEF2F8', c2: '#7C889C', puce: '#B7C2D4', ic: 'r', muet: true },
 };
 const ROUE_BOLT = 'M13.2 2.5 5.5 13.2h5.3l-1 8.3 7.7-10.7h-5.3z';
+// ---------- patch609 : les paquets du soir (de 21 h à minuit, une fois par soir) ----------
+var PS = { etat: null, lu: 0, vol: false, minuteur: null };
+async function psCharger(){
+  if(typeof sb === 'undefined' || !SAISON2) return;
+  try{ const { data, error } = await sb.rpc('paquets_soir_etat'); PS.etat = error ? null : data; PS.lu = Date.now(); }catch(e){ PS.etat = null; }
+  psRendre();
+}
+function psRendre(){
+  const el = document.getElementById('paquetsSoir');
+  if(!el) return;
+  const E = PS.etat;
+  const voir = !!(E && E.actif && E.ouvert && !E.deja && E.possible && !(typeof enTerra === 'function' && enTerra()));
+  el.hidden = !voir;
+  if(!voir){ el.innerHTML = ''; return; }
+  const n = Number(E.paquets) || 15, fin = E.ferme_le ? new Date(E.ferme_le).getTime() - Date.now() : 0;
+  el.innerHTML = `<div class="ps-lune">🌙</div><div class="ps-t"><b>Les paquets du soir</b><span>${n} paquets offerts${fin > 0 ? ` · encore ${formatDuree(fin)}` : ''}</span></div>
+    <button type="button" class="ps-go" data-ps="1"${PS.vol ? ' disabled' : ''}>${PS.vol ? 'Un instant…' : `Récupérer mes ${n} paquets`}</button>`;
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-ps]');
+  if(!b || b.disabled || PS.vol) return;
+  PS.vol = true; psRendre();
+  const { data, error } = await sb.rpc('paquets_soir_recuperer');
+  PS.vol = false;
+  if(error){ notifier({ type: 'erreur', titre: 'Paquets du soir', texte: messageLisible(error.message) }); await psCharger(); return; }
+  if(PS.etat) PS.etat.deja = true;
+  psRendre();
+  const n = Number(data && data.paquets) || 15;
+  notifier({ type: 'succes', titre: `${n} paquets du soir !`, texte: `${n * 5} cartes à tirer. Ouvre-les ici, un paquet après l'autre.` });
+  if(typeof loadPackStatus === 'function') await loadPackStatus();
+  if(typeof verifierTiragesEnAttente === 'function') verifierTiragesEnAttente();
+});
+setInterval(() => { if(document.visibilityState === 'visible' && Date.now() - PS.lu > 55000) psCharger(); }, 60000);
 async function chargerRoue(){
+  psCharger();   // patch609
   if(!SAISON2) return;
   if(roueTourne) return;   // l'état arrive avec le tour en cours
   try{

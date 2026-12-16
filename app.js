@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = 'deffee4f5de6';
+const VERSION_JEU = '5aeba71d9aa7';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -10313,6 +10313,14 @@ function majPaquetPret(dispo){
 }
 
 // Paquet paye mais pas encore ouvert (page fermee ou rechargee) : on le represente
+// patch610 : au retour sur le jeu (appli du téléphone restée ouverte), un paquet en attente se montre
+var TAE_LU = 0;
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState !== 'visible' || Date.now() - TAE_LU < 60000) return;
+  if(typeof modeJeu !== 'undefined' && modeJeu !== 'front') return;
+  TAE_LU = Date.now();
+  if(!paquetEnCours && typeof verifierTiragesEnAttente === 'function') verifierTiragesEnAttente();
+});
 async function verifierTiragesEnAttente(){
   if(paquetEnCours) return;
   if(typeof roueRemplace === 'function' && roueRemplace()) return;   // patch355, patch445 : la roue cache les paquets, les tirages restent gardés
@@ -33010,6 +33018,7 @@ function roueGainMontrer(d){
   if(t) parts.push(`+${t} paquet${t > 1 ? 's' : ''} Terra`);
   const pf = Number(d.paquet) || 0;   // patch608
   if(pf) parts.push(`+${pf} paquet${pf > 1 ? 's' : ''} Front`);
+  if(pf) setTimeout(() => { if(typeof verifierTiragesEnAttente === 'function' && !paquetEnCours) verifierTiragesEnAttente(); }, 2500);   // patch610 : le paquet se montre même sans toucher « Ouvrir le paquet »
   let note;
   if(rep) note = l ? `Réserve de lingots pleine : ${chg} lingot${chg > 1 ? 's' : ''} changé${chg > 1 ? 's' : ''} en ${rep} TP`
                    : `Ta réserve de lingots est pleine : ${chg > 1 ? `tes ${chg} lingots deviennent` : 'ton lingot devient'} ${rep} TP`;

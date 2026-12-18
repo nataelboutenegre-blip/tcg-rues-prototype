@@ -7,7 +7,7 @@ const CURRENT_SEASON = 'saison-1';
 // config_jeu 'clans_ouverts' cote serveur).
 const CLANS = true;   // patch173 : ouverts le 25 octobre
 document.documentElement.classList.toggle('clans-ouverts', CLANS);
-const VERSION_JEU = '5aeba71d9aa7';
+const VERSION_JEU = '5183c99c787f';
 
 // les taux de tirage ne sont plus ecrits ici : ils suivent le stock restant
 // et se lisent avec taux_actuels(), cote base
@@ -34391,10 +34391,12 @@ function sgRendre(){
   const n = Math.max(1, Math.min(Number(a.vague_max) || 60, SG.n));
   const cout = n + pose;
   const manque = e !== null && cout > e;
-  const multPct = Math.round((mult - 1) * 100);
+  const nuitM = sgNuit() && SG_NUIT_MODE === 'moitie' ? 0.5 : 1;   // patch611 : la nuit a sa ligne, les troupes gardent leur effet seul
+  const multPct = Math.round((mult / nuitM - 1) * 100);
   const proches = Number(a.proches) || 0;
   const procheTxt = proches <= 0 ? 'aucune à moins de 20 km' : `<b>${proches}</b> à moins de 20 km`;
   const multTxt = multPct ? `<b class="${multPct > 0 ? 'sg-plus' : 'sg-moins'}">${multPct > 0 ? '+' : '−'}${Math.abs(multPct)} % de dégâts</b>` : 'dégâts normaux';
+  const nuitLigne = nuitM < 1 ? `<div class="sg-l"><span>🌙 Nuit (jusqu’à 7 h)</span><span><b class="sg-moins">−50 % de dégâts</b></span></div>` : '';
   // les trois chiffres
   const etat = long
     ? `<b class="sg-long">Long</b><span>${s && s.rythme_h ? '≈ ' + (Math.round(rythmeE * 10) / 10).toString().replace('.', ',') + ' ⚡ par heure au plus' : sgDuree(dureeLong) + ' au plus tôt'}</span>`
@@ -34417,7 +34419,7 @@ function sgRendre(){
       </div>`;   // patch497 : le minuteur
   }
   const lignes = `<div class="sg-lignes">
-      ${typeof s4SiegeLigne === 'function' ? s4SiegeLigne(a, procheTxt, multTxt) : `<div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>`}
+      ${typeof s4SiegeLigne === 'function' ? s4SiegeLigne(a, procheTxt, multTxt, nuitM) : `<div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>`}${nuitLigne}
       ${typeof s4PenteLigne === 'function' ? s4PenteLigne(a) : ''}
       ${typeof s3SiegeLigne === 'function' ? s3SiegeLigne(a) : ''}
       <div class="sg-l"><span>Garnison</span><span>${bcl > 0 ? `bouclier de <b>${sgNb(bcl)}</b> points` : 'aucune'}</span></div>
@@ -36709,9 +36711,9 @@ function s4PenteLigne(a){
   const effet = pct ? `<b class="${pct > 0 ? 'sg-moins' : 'sg-plus'}">${sgn(pct)}${Math.abs(pct)} % d’énergie</b>` : 'pas d’effet';
   return `<div class="sg-l s4-pente"><span>Relief</span><span>${nbFr(p.cible_alt)} m, depuis ${echapperHtml(p.depart_nom || '')} (${nbFr(p.depart_alt)} m) : ${d ? `${sgn(d)}${nbFr(Math.abs(d))} m · ` : ''}${effet}</span></div>`;
 }
-function s4SiegeLigne(a, procheTxt, multTxt){
+function s4SiegeLigne(a, procheTxt, multTxt, nuitM){
   if(a.pente && Number(a.pente.cout) > 0){   // patch590 : la pente a sa ligne ; celle des troupes garde son effet sans elle
-    const m = Math.round((Number(a.mult) * Number(a.pente.cout) - 1) * 100);
+    const m = Math.round((Number(a.mult) * Number(a.pente.cout) / (nuitM || 1) - 1) * 100);   // patch611 : sans la nuit
     multTxt = m ? `<b class="${m > 0 ? 'sg-plus' : 'sg-moins'}">${m > 0 ? '+' : '−'}${Math.abs(m)} % de dégâts</b>` : 'dégâts normaux';
   }
   if(!a.troupes_actives) return `<div class="sg-l"><span>Tes communes proches</span><span>${procheTxt} · ${multTxt}</span></div>`;
